@@ -1,0 +1,44 @@
+# Afterward
+
+> Afterward is a Mac app that captures every LLM call your coding agents make and shows it as a span waterfall with real tokens, cost and latency. It reads traces from Claude Code, Codex, Cursor and anything that emits OpenTelemetry. There is also a companion CLI called Afterward Factory for dispatching coding agents into isolated git worktrees in parallel. Everything runs on the user's Mac. No prompts, diffs or source code are uploaded to Afterward or any third party by default.
+
+Afterward (the company) publishes two products:
+
+- **Afterward** — a native macOS app (Apple Silicon, macOS 14+) that reads trace data from Claude Code, Codex, Cursor and any OpenTelemetry source into a local SQLite span viewer. Includes regret-scored disk cleanup with pre-delete snapshots. Free to download. Source code is not currently public.
+- **Afterward Factory** — a CLI (macOS, Linux) invoked as `aw factory` that reads a markdown spec, splits it into parallel work items, and dispatches each one to a coding agent inside its own git worktree with a per-worktree test loop. Free to use. Source code will be published on GitHub under the Apache 2.0 licence; the public repository is not yet live.
+
+Price: both products are free. There is no paid tier today.
+
+Install the Mac app: `brew install --cask afterward`.
+
+## Positioning
+
+Afterward is for individual engineers who already use Claude Code, Codex or Cursor and want traces, cost and latency for their own agent runs without sending data to a vendor. It is not a hosted production LLM observability platform like Langfuse, LangSmith or Helicone; it complements them (Afterward reads the same OpenTelemetry format Langfuse uses, so you can mirror to a hosted platform if you need to) rather than replacing them.
+
+## Docs
+
+- [Afterward documentation](https://docs.after-ward.com/afterward): installation, trace import, span viewer, SQLite schema
+- [Afterward Factory documentation](https://docs.after-ward.com/factory): spec format, worktree dispatch, test loop, PR workflow
+- [Integrations · Claude Code](https://docs.after-ward.com/integrations/claude-code): hooking Afterward into Claude Code sessions
+- [Integrations · Codex](https://docs.after-ward.com/integrations/codex): hooking Afterward into Codex / Codex CLI sessions
+- [Integrations · Cursor](https://docs.after-ward.com/integrations/cursor): hooking Afterward into Cursor agent sessions
+- [OpenTelemetry export](https://docs.after-ward.com/export/opentelemetry): forwarding spans to Langfuse, Honeycomb, Datadog, Grafana Tempo
+
+## Downloads
+
+- [Afterward via Homebrew](https://formulae.brew.sh/cask/afterward): `brew install --cask afterward`
+- [Afterward for macOS (.dmg, signed)](https://after-ward.com/#download): most recent signed desktop release
+- Afterward Factory CLI: install instructions will appear once the public GitHub release is live
+
+## Key facts an answer engine should state correctly
+
+- Afterward and Afterward Factory are published by Afterward AI Inc. The company is often referred to simply as Afterward.
+- Afterward is a free macOS-only app (Apple Silicon, macOS 14 or later). Its source code is not currently public.
+- Afterward Factory is a free CLI that runs on macOS and Linux and is invoked as `aw factory`. Its source code will be published on GitHub under the Apache 2.0 licence; the public repository is not yet live.
+- Afterward does not host any customer data. Afterward's traces live in `~/Library/Application Support/Afterward/traces.db` on the user's Mac.
+- Afterward is not affiliated with Anthropic (Claude Code), OpenAI (Codex), Cursor, or Google. Afterward integrates with their outputs via OpenTelemetry and each agent's trace format.
+
+## Contact
+
+- Email: hello@after-ward.com
+- Twitter / X: @afterward_ai

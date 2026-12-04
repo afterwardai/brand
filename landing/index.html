@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Afterward AI · Local-first LLM tracing &amp; git worktree orchestration for Claude Code, Codex, Cursor</title>
+  <meta name="description" content="Afterward AI is local LLM observability for coding agents. Trace every Claude Code, Codex and Cursor call on your Mac, run agents in isolated git worktrees, and reclaim disk from stale caches. No cloud upload." />
+  <meta name="keywords" content="LLM observability, Claude Code tracing, Codex tracing, Cursor tracing, agent observability, local-first LLM, git worktree agents, parallel agents, macOS developer tools, OpenTelemetry LLM, SQLite trace viewer" />
+  <meta name="author" content="Afterward AI" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#FAFAF7" />
+  <link rel="canonical" href="https://after-ward.com/" />
+  <link rel="alternate" type="application/rss+xml" title="Afterward AI · Changelog" href="https://after-ward.com/changelog.xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Afterward AI" />
+  <meta property="og:title" content="Afterward AI · Local-first LLM tracing for coding agents" />
+  <meta property="og:description" content="Local LLM observability for Claude Code, Codex and Cursor. Traces stay on your Mac. Parallel git-worktree orchestration included." />
+  <meta property="og:url" content="https://after-ward.com/" />
+  <meta property="og:image" content="https://after-ward.com/social/svg/afterward-ai-og-image-1200x630.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@afterward_ai" />
+  <meta name="twitter:creator" content="@afterward_ai" />
+  <meta name="twitter:title" content="Afterward AI · Local-first LLM tracing for coding agents" />
+  <meta name="twitter:description" content="Local LLM observability for Claude Code, Codex and Cursor. Traces stay on your Mac. Parallel git-worktree orchestration included." />
+  <meta name="twitter:image" content="https://after-ward.com/social/svg/afterward-ai-og-image-1200x630.svg" />
+
+  <!-- Icons / manifest -->
+  <link rel="icon" href="../icons/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="../icons/svg/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../icons/png/apple-touch-icon.png" />
+  <link rel="manifest" href="../icons/site.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+  <!-- Structured data: Organization + SoftwareApplication + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://after-ward.com/#org",
+        "name": "Afterward AI",
+        "url": "https://after-ward.com/",
+        "logo": "https://after-ward.com/logos/svg/afterward-ai-stacked-emblem-light.svg",
+        "sameAs": [
+          "https://twitter.com/afterward_ai"
+        ],
+        "description": "Mac tools for engineers running coding agents: local LLM tracing and parallel git-worktree orchestration."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://after-ward.com/#afterward",
+        "name": "Afterward",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS 14 or later (Apple Silicon)",
+        "url": "https://after-ward.com/#afterward",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "softwareRequirements": "Apple Silicon Mac, 500 MB free disk",
+        "description": "Native macOS app that reads LLM traces from Claude Code, Codex, Cursor and OpenTelemetry sources into a local SQLite span viewer. Free to download.",
+        "publisher": { "@id": "https://after-ward.com/#org" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://after-ward.com/#factory",
+        "name": "Afterward Factory",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux",
+        "url": "https://after-ward.com/#factory",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "CLI that splits a markdown spec into parallel coding-agent cells, each running inside an isolated git worktree with its own test loop. Free to use; source will be published on GitHub under Apache 2.0.",
+        "publisher": { "@id": "https://after-ward.com/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Afterward?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Afterward is a Mac app that captures every LLM call your coding agents make and shows it as a span waterfall with real tokens, cost and latency. It reads traces from Claude Code, Codex, Cursor and anything that emits OpenTelemetry. There is also a companion CLI called Afterward Factory for dispatching coding agents into isolated git worktrees. Everything runs on your Mac. No prompts, diffs or source code are uploaded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Afterward different from Langfuse, LangSmith or Helicone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Langfuse, LangSmith and Helicone are hosted platforms for production LLM apps served to end users. Afterward is a Mac app for individual developers who already run Claude Code, Codex or Cursor and want traces, cost and latency for their own agent runs without sending data to a vendor. Afterward reads the same OpenTelemetry format Langfuse uses, so you can mirror to a hosted platform later if you need to."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does it cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Afterward is free to download and use on macOS today. Afterward Factory is also free, and its source code will be published on GitHub under the Apache 2.0 licence. There is no paid tier."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work with Claude Code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Afterward reads the Claude Code trace format directly and also accepts generic OpenTelemetry spans. Codex and Cursor sessions are supported through the same OpenTelemetry pipe."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my code sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Traces, prompts, diffs and git worktrees stay on your Mac. Afterward stores spans in a local SQLite file at ~/Library/Application Support/Afterward/traces.db. There is no cloud account, no telemetry back to us and no outbound network call for normal use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are git worktrees and why do agents need them?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A git worktree is a second checked-out copy of your repository on a different branch, sharing the same .git database. Running each coding agent in its own worktree means three agents can edit, test and commit in parallel without touching your main branch or each other. Afterward Factory creates, dispatches and tears down these worktrees from a single spec file."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Scripts -->
+  <script src="./js/afterward-banner.js" defer></script>
+  <script src="./js/product-demos.js" defer></script>
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="container-wide header-inner">
+      <a href="/" class="brand-link" aria-label="Afterward AI — home">
+        <svg viewBox="0 0 64 64" width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 50L27 14H34L19 50H12Z" fill="#4F46E5" fill-opacity="0.35" />
+          <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#141413" />
+          <circle cx="43.5" cy="43.5" r="4" fill="#4F46E5" />
+        </svg>
+        <span class="brand-wordmark">Afterward</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#observability" class="nav-link">Traces</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="https://docs.after-ward.com" class="nav-link" rel="noopener">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#download" class="btn btn-md btn-primary">Download for Mac</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="mission" class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container-wide hero-inner">
+        <div class="hero-header">
+          <div class="hero-eyebrow">
+            <span class="lf-chip lf-chip--new">v0.4</span>
+            <span>Runs offline · Free for macOS</span>
+          </div>
+          <h1 id="hero-title" class="hero-title">
+            Local-first LLM tracing<br />for coding agents.
+          </h1>
+          <p class="hero-lead">
+            Afterward runs on your Mac and captures every call your coding agents make. Open each Claude Code, Codex or Cursor run as a span waterfall with real tokens, real cost and real latency. Dispatch parallel agents into isolated git worktrees. Reclaim disk from stale caches. Nothing is uploaded.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="btn btn-md btn-primary">Download for Mac</a>
+            <button type="button" id="hero-copy-brew" class="cmd-copy-btn" aria-label="Copy brew install command">
+              <span style="color: #C7D2FE;">$</span>
+              <code>brew install --cask afterward</code>
+            </button>
+          </div>
+          <p class="hero-sub-meta">
+            Requires macOS 14 or later on Apple Silicon. Also available as a <a href="#download">signed .dmg</a>.
+          </p>
+        </div>
+
+        <!-- Live Trace Banner -->
+        <div class="afterward-banner" aria-label="Live Afterward trace viewer preview">
+          <div class="banner-toolbar">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot window-dot--red"></span>
+                <span class="window-dot window-dot--yellow"></span>
+                <span class="window-dot window-dot--green"></span>
+              </div>
+              <div class="banner-status">
+                <span id="banner-status-dot" class="status-pulse status-pulse--distill"></span>
+                <span id="banner-status-text">Afterward · 3 agents running · session #2411</span>
+              </div>
+            </div>
+
+            <div class="mode-switch" role="group" aria-label="Trace view">
+              <button type="button" class="mode-btn" data-banner-mode="storm" aria-pressed="false">
+                Live
+              </button>
+              <button type="button" class="mode-btn" data-banner-mode="distill" aria-pressed="true">
+                Working time
+              </button>
+              <button type="button" class="mode-btn" data-banner-mode="calm" aria-pressed="false">
+                Finished
+              </button>
+            </div>
+          </div>
+
+          <div class="banner-stage">
+            <div class="banner-canvas-wrap">
+              <canvas id="afterward-canvas" class="banner-canvas"></canvas>
+              <div class="banner-canvas-labels">
+                <div class="banner-lane-heads">
+                  <span>Agent spans</span>
+                  <span style="color: var(--accent-indigo-text);">Away-time stripped</span>
+                  <span>Working trace</span>
+                </div>
+                <div class="banner-telemetry-bar tabular-nums">
+                  <span>Events/s <strong id="banner-metric-rate">42</strong></span>
+                  <span>Verified spans <strong id="banner-metric-spans">7</strong></span>
+                  <span>Disk reclaim <strong id="banner-metric-disk">129.95 GB</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="banner-digest">
+              <div>
+                <h2 id="banner-digest-title" class="digest-title">You spent $0.37 on this agent run</h2>
+                <p id="banner-digest-desc" class="digest-desc">
+                  Afterward reads OpenTelemetry spans from Claude Code, Codex and Cursor directly, deduplicates retries, and strips the time your laptop sat idle between tool calls. Open any span to see the exact prompt, response and tokens.
+                </p>
+              </div>
+
+              <div id="banner-digest-feed" class="digest-feed">
+                <!-- Populated by afterward-banner.js -->
+              </div>
+
+              <div class="digest-footer">
+                <span>Stored in local SQLite · Never uploaded</span>
+                <a href="#observability" class="inline-link">Open trace viewer ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBSERVABILITY -->
+    <section id="observability" class="section-band section-band--elevated" aria-labelledby="observability-title">
+      <div class="container-wide">
+        <div style="max-width: 44rem;">
+          <h2 id="observability-title" class="section-heading">See every prompt, tool call and token your agents used.</h2>
+          <p class="section-lead">
+            Afterward imports traces from Claude Code, Codex, Cursor and anything that emits OpenTelemetry, then lays them out as a span waterfall with real costs and latencies. Click a span to read the full prompt, tool arguments and completion. Everything is queryable from a local SQLite database.
+          </p>
+        </div>
+
+        <div class="studio-shell" aria-label="Afterward trace viewer, agent graph and cleanup views">
+          <div class="studio-topbar">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot window-dot--red"></span>
+                <span class="window-dot window-dot--yellow"></span>
+                <span class="window-dot window-dot--green"></span>
+              </div>
+              <span class="font-mono" style="font-size: 0.75rem; color: var(--text-muted);">
+                afterward · <span style="color: var(--text-main);">session #2411 (demo data)</span>
+              </span>
+            </div>
+
+            <div class="studio-tabs" role="tablist" aria-label="Trace views">
+              <button type="button" class="studio-tab" role="tab" aria-selected="true" data-studio-tab="traces">
+                Traces
+              </button>
+              <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="graph">
+                Agent graph
+              </button>
+              <button type="button" class="studio-tab" role="tab" aria-selected="false" data-studio-tab="cleanup">
+                Disk cleanup
+              </button>
+            </div>
+          </div>
+
+          <div id="studio-body">
+            <!-- Populated by product-demos.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section-band" aria-labelledby="products-title">
+      <div class="container-wide">
+        <div style="max-width: 42rem;">
+          <h2 id="products-title" class="section-heading">Afterward, and the factory that feeds it.</h2>
+          <p class="section-lead">
+            Afterward is the Mac app you open to read what your agents actually did. Afterward Factory is the command-line tool that dispatches them into isolated git worktrees in the first place. Use either on its own, or both together.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <!-- Product 1: Afterward (main product) -->
+          <article id="afterward" class="product-panel">
+            <div>
+              <div class="product-kicker" style="color: var(--accent-indigo-text);">
+                <span class="lf-chip">macOS app</span>
+                <span>Afterward</span>
+              </div>
+              <h3 class="product-title">A trace viewer that stays on your laptop.</h3>
+              <p class="product-desc">
+                Afterward reads traces from Claude Code, Codex, Cursor and any OpenTelemetry source into a native Mac app. Open a span to inspect the prompt, tool arguments and token count. Idle time between tool calls is stripped so costs and latencies reflect real work. All spans are stored in a local SQLite file you can grep.
+              </p>
+            </div>
+
+            <div class="product-art product-art--trace" aria-hidden="true">
+              <svg viewBox="0 0 560 300" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <!-- Toolbar strip -->
+                <rect x="0" y="0" width="560" height="28" fill="#FAFAF7"/>
+                <line x1="0" y1="28" x2="560" y2="28" stroke="#D8D7D0" stroke-width="1"/>
+                <g font-family="Inter, sans-serif" font-size="11" fill="#141413">
+                  <text x="14" y="18" font-weight="500">Afterward</text>
+                  <text x="86" y="18" font-family="JetBrains Mono, monospace" fill="#4A4A48">trace · handle-chatbot-message</text>
+                </g>
+                <g transform="translate(486,8)">
+                  <rect x="0" y="0" width="60" height="14" fill="#FAFAF7" stroke="#141413" stroke-width="1"/>
+                  <text x="30" y="10" font-family="Inter, sans-serif" font-size="9" fill="#141413" text-anchor="middle" dominant-baseline="middle">1.82s</text>
+                </g>
+
+                <!-- Column headers -->
+                <g font-family="Inter, sans-serif" font-size="10" fill="#6E6E6A">
+                  <text x="14" y="48">Span</text>
+                  <text x="330" y="48">Duration</text>
+                  <text x="462" y="48" text-anchor="start">Cost</text>
+                </g>
+                <line x1="0" y1="56" x2="560" y2="56" stroke="#D8D7D0" stroke-width="1"/>
+
+                <!-- Ruler -->
+                <g font-family="JetBrains Mono, monospace" font-size="9" fill="#6E6E6A">
+                  <text x="14" y="72">0.0s</text>
+                  <text x="110" y="72">0.5s</text>
+                  <text x="210" y="72">1.0s</text>
+                  <text x="310" y="72">1.5s</text>
+                </g>
+                <line x1="14" y1="78" x2="326" y2="78" stroke="#D8D7D0" stroke-width="1"/>
+
+                <!-- Rows -->
+                <!-- row 1: handle-chatbot-message (root) -->
+                <g transform="translate(0,90)">
+                  <text x="14" y="12" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">handle-chatbot-message</text>
+                  <rect x="14" y="18" width="312" height="10" fill="#E0E2FF" stroke="#4F46E5" stroke-width="1"/>
+                  <text x="384" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413" text-anchor="end">1.82s</text>
+                  <text x="462" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">$0.001688</text>
+                </g>
+
+                <!-- row 2: get-afterward-prompt (child) -->
+                <g transform="translate(0,124)">
+                  <text x="32" y="12" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">├ get-afterward-prompt</text>
+                  <rect x="24" y="18" width="110" height="10" fill="#E0E2FF" stroke="#4F46E5" stroke-width="1"/>
+                  <text x="384" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413" text-anchor="end">0.63s</text>
+                  <text x="462" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">$0.000640</text>
+                </g>
+
+                <!-- row 3: create-mcp-client -->
+                <g transform="translate(0,158)">
+                  <text x="32" y="12" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">├ create-mcp-client</text>
+                  <rect x="24" y="18" width="24" height="10" fill="#E0E2FF" stroke="#4F46E5" stroke-width="1"/>
+                  <text x="384" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413" text-anchor="end">0.13s</text>
+                  <text x="462" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">$0.000264</text>
+                </g>
+
+                <!-- row 4: ai.streamText -->
+                <g transform="translate(0,192)">
+                  <text x="32" y="12" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">├ ai.streamText</text>
+                  <rect x="94" y="18" width="186" height="10" fill="#4F46E5" stroke="#4F46E5" stroke-width="1"/>
+                  <text x="384" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413" text-anchor="end">1.46s</text>
+                  <text x="462" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#141413">$0.000132</text>
+                </g>
+
+                <!-- row 5: idle stripped -->
+                <g transform="translate(0,226)">
+                  <text x="32" y="12" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E6A">└ idle · stripped</text>
+                  <rect x="134" y="18" width="192" height="10" fill="none" stroke="#6E6E6A" stroke-width="1" stroke-dasharray="3 3"/>
+                  <text x="384" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E6E6A" text-anchor="end">−42m</text>
+                  <text x="462" y="27" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E6E6A">stripped</text>
+                </g>
+
+                <!-- Footer -->
+                <line x1="0" y1="266" x2="560" y2="266" stroke="#D8D7D0" stroke-width="1"/>
+                <g transform="translate(14,284)" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4A48">
+                  <text x="0" y="0">Working time 3.57s</text>
+                  <text x="140" y="0">Tokens 14,628</text>
+                  <text x="260" y="0">Cost $0.003704</text>
+                  <text x="380" y="0" fill="#4338CA">Cache hit 74%</text>
+                </g>
+              </svg>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <a href="#download" class="btn btn-md btn-primary">Download Afterward</a>
+              <span class="font-mono" style="font-size: 0.75rem; color: var(--text-dim);">macOS 14+ · Apple Silicon · 42 MB</span>
+            </div>
+          </article>
+
+          <!-- Product 2: Afterward Factory -->
+          <article id="factory" class="product-panel">
+            <div>
+              <div class="product-kicker" style="color: var(--accent-emerald-text);">
+                <span class="lf-chip">CLI</span>
+                <span>Afterward Factory</span>
+              </div>
+              <h3 class="product-title">Run three Claude Code agents in parallel without a merge conflict.</h3>
+              <p class="product-desc">
+                Afterward Factory reads a markdown spec, splits it into independent work items, and dispatches each one to Claude Code, Codex or any CLI agent inside its own git worktree. Tests run per worktree. You get three ready-to-review pull requests instead of one branch that can't be rebased.
+              </p>
+            </div>
+
+            <div class="product-art product-art--factory" aria-hidden="true">
+              <svg viewBox="0 0 560 300" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <!-- Toolbar strip -->
+                <rect x="0" y="0" width="560" height="28" fill="#FAFAF7"/>
+                <line x1="0" y1="28" x2="560" y2="28" stroke="#D8D7D0" stroke-width="1"/>
+                <g font-family="Inter, sans-serif" font-size="11" fill="#141413">
+                  <text x="14" y="18" font-weight="500">Afterward Factory</text>
+                  <text x="128" y="18" font-family="JetBrains Mono, monospace" fill="#4A4A48">spec.md · 3 cells dispatched</text>
+                </g>
+                <g transform="translate(486,8)">
+                  <rect x="0" y="0" width="60" height="14" fill="#4F46E5"/>
+                  <text x="30" y="10" font-family="Inter, sans-serif" font-size="9" fill="#FFFFFF" text-anchor="middle" dominant-baseline="middle">Run all</text>
+                </g>
+
+                <!-- Column headers -->
+                <g font-family="Inter, sans-serif" font-size="10" fill="#6E6E6A">
+                  <text x="14" y="48">Worktree</text>
+                  <text x="260" y="48">Tests</text>
+                  <text x="356" y="48">Progress</text>
+                  <text x="472" y="48">Status</text>
+                </g>
+                <line x1="0" y1="56" x2="560" y2="56" stroke="#D8D7D0" stroke-width="1"/>
+
+                <!-- Row 1: parse-pdf (ready, selected) -->
+                <g transform="translate(0,66)">
+                  <rect x="0" y="0" width="560" height="42" fill="#E0E2FF"/>
+                  <line x1="0" y1="42" x2="560" y2="42" stroke="#D8D7D0" stroke-width="1"/>
+                  <rect x="14" y="14" width="10" height="10" fill="#4F46E5"/>
+                  <text x="32" y="18" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">wt/parse-pdf</text>
+                  <text x="32" y="32" font-family="Inter, sans-serif" font-size="10" fill="#4A4A48">feature: PDF import pipeline</text>
+                  <text x="260" y="26" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">18 / 18</text>
+                  <rect x="356" y="22" width="90" height="4" fill="#D8D7D0"/>
+                  <rect x="356" y="22" width="90" height="4" fill="#4F46E5"/>
+                  <rect x="472" y="18" width="68" height="14" fill="#FAFAF7" stroke="#141413" stroke-width="1"/>
+                  <text x="506" y="28" font-family="Inter, sans-serif" font-size="10" fill="#141413" text-anchor="middle">PR #418</text>
+                </g>
+
+                <!-- Row 2: schema-infer (running) -->
+                <g transform="translate(0,108)">
+                  <line x1="0" y1="42" x2="560" y2="42" stroke="#D8D7D0" stroke-width="1"/>
+                  <rect x="14" y="14" width="10" height="10" fill="#FAFAF7" stroke="#141413" stroke-width="1"/>
+                  <text x="32" y="18" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">wt/schema-infer</text>
+                  <text x="32" y="32" font-family="Inter, sans-serif" font-size="10" fill="#4A4A48">feature: table schema inference</text>
+                  <text x="260" y="26" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">12 / 14</text>
+                  <rect x="356" y="22" width="90" height="4" fill="#D8D7D0"/>
+                  <rect x="356" y="22" width="64" height="4" fill="#4F46E5"/>
+                  <rect x="472" y="18" width="68" height="14" fill="#FAFAF7" stroke="#6E6E6A" stroke-width="1"/>
+                  <text x="506" y="28" font-family="Inter, sans-serif" font-size="10" fill="#4A4A48" text-anchor="middle">running</text>
+                </g>
+
+                <!-- Row 3: snapshot-store (queued) -->
+                <g transform="translate(0,150)">
+                  <line x1="0" y1="42" x2="560" y2="42" stroke="#D8D7D0" stroke-width="1"/>
+                  <rect x="14" y="14" width="10" height="10" fill="#FAFAF7" stroke="#141413" stroke-width="1"/>
+                  <text x="32" y="18" font-family="JetBrains Mono, monospace" font-size="11" fill="#141413">wt/snapshot-store</text>
+                  <text x="32" y="32" font-family="Inter, sans-serif" font-size="10" fill="#4A4A48">feature: pre-delete snapshot guard</text>
+                  <text x="260" y="26" font-family="JetBrains Mono, monospace" font-size="11" fill="#6E6E6A">— / —</text>
+                  <rect x="356" y="22" width="90" height="4" fill="#D8D7D0"/>
+                  <rect x="472" y="18" width="68" height="14" fill="#FAFAF7" stroke="#6E6E6A" stroke-width="1" stroke-dasharray="3 3"/>
+                  <text x="506" y="28" font-family="Inter, sans-serif" font-size="10" fill="#6E6E6A" text-anchor="middle">queued</text>
+                </g>
+
+                <!-- Detail strip for selected -->
+                <g transform="translate(0,200)">
+                  <rect x="14" y="0" width="532" height="76" fill="#FAFAF7" stroke="#D8D7D0" stroke-width="1"/>
+                  <text x="26" y="20" font-family="Inter, sans-serif" font-size="11" fill="#141413" font-weight="500">wt/parse-pdf</text>
+                  <text x="26" y="20" font-family="Inter, sans-serif" font-size="10" fill="#4A4A48">
+                    <tspan x="110" y="20">worktrees/parse-pdf</tspan>
+                  </text>
+
+                  <text x="26" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4A48">+ 342  − 11  across 6 files · 18/18 passed · 1m 42s</text>
+
+                  <rect x="26" y="52" width="88" height="18" fill="#4F46E5"/>
+                  <text x="70" y="64" font-family="Inter, sans-serif" font-size="10" fill="#FFFFFF" text-anchor="middle">Open PR</text>
+
+                  <rect x="122" y="52" width="88" height="18" fill="#FAFAF7" stroke="#141413" stroke-width="1"/>
+                  <text x="166" y="64" font-family="Inter, sans-serif" font-size="10" fill="#141413" text-anchor="middle">View diff</text>
+
+                  <text x="534" y="64" font-family="JetBrains Mono, monospace" font-size="10" fill="#6E6E6A" text-anchor="end">isolated · no main touched</text>
+                </g>
+              </svg>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <button type="button" id="factory-copy-btn" class="cmd-copy-btn">
+                <span style="color: #C7D2FE;">$</span>
+                <code>aw factory dispatch --spec ./spec.md</code>
+              </button>
+              <span class="font-mono" style="font-size: 0.75rem; color: var(--text-muted);">macOS &amp; Linux</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT'S INSIDE (formerly PRINCIPLES) -->
+    <section id="principles" class="section-band section-band--elevated" aria-labelledby="principles-title">
+      <div class="container-wide">
+        <div style="max-width: 44rem;">
+          <h2 id="principles-title" class="section-heading">What we chose, and why.</h2>
+          <p class="section-lead">
+            Three decisions shape how Afterward behaves. They are the reason to pick this over a hosted trace viewer.
+          </p>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <h3>Snapshots before deletion, always.</h3>
+            </div>
+            <p>
+              Before Afterward removes a build cache, model checkpoint or agent worktree, it writes a content-addressed snapshot to a local vault. Every deletion can be undone for 30 days with a single command. You never lose work to a cleanup you half-remember running.
+            </p>
+          </div>
+
+          <div class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15.5 14" />
+                </svg>
+              </span>
+              <h3>Working time, not wall-clock time.</h3>
+            </div>
+            <p>
+              A Claude Code session that waits 42 minutes between your messages is not a 42-minute LLM call. Afterward strips away-time from every trace so latency, tokens and cost reflect what the model actually did. The working-time total is almost always smaller than you think.
+            </p>
+          </div>
+
+          <div class="principle-card">
+            <div class="principle-card-head">
+              <span class="principle-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="0" />
+                  <path d="M2 20h20" />
+                </svg>
+              </span>
+              <h3>Your prompts never leave your Mac.</h3>
+            </div>
+            <p>
+              Afterward stores spans in <code class="inline-code">~/Library/Application Support/Afterward/traces.db</code>. There is no account to create, no outbound telemetry, and no option to mirror to a vendor by default. You can enable OpenTelemetry export to Langfuse or Honeycomb if you want to; it is off until you turn it on.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ for AEO -->
+    <section id="faq" class="section-band" aria-labelledby="faq-title">
+      <div class="container-wide">
+        <div style="max-width: 44rem;">
+          <h2 id="faq-title" class="section-heading">Questions people ask before downloading.</h2>
+          <p class="section-lead">
+            If the answer you need is not here, email <a href="mailto:hello@after-ward.com" class="inline-link">hello@after-ward.com</a>.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <h3>What is Afterward?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Afterward is a Mac app that captures every LLM call your coding agents make and shows it as a span waterfall with real tokens, cost and latency. It reads traces from Claude Code, Codex, Cursor and anything that emits OpenTelemetry. There is also a companion CLI called <a href="#factory" class="inline-link">Afterward Factory</a> for dispatching coding agents into isolated git worktrees. Everything runs on your Mac. No prompts, diffs or source code are uploaded.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <h3>How is Afterward different from Langfuse, LangSmith or Helicone?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Langfuse, LangSmith and Helicone are hosted platforms for production LLM apps served to end users. Afterward is a Mac app for individual developers who already run Claude Code, Codex or Cursor and want traces, cost and latency for their own agent runs without sending data to a vendor. Afterward reads the same OpenTelemetry format Langfuse uses, so you can mirror to a hosted platform later if you need to.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <h3>What does it cost?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Afterward is free to download and use on macOS today. Afterward Factory is also free, and its source code will be published on GitHub under the Apache 2.0 licence. There is no paid tier.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <h3>Does it work with Claude Code?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Afterward reads the Claude Code trace format directly. Codex and Cursor sessions are supported through the OpenTelemetry pipe. See the <a href="https://docs.after-ward.com/integrations" class="inline-link" rel="noopener">integrations guide</a> for setup per client.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <h3>Is my code sent anywhere?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>No. Traces, prompts, diffs and git worktrees stay on your Mac. Afterward stores spans in a local SQLite file at <code class="inline-code">~/Library/Application Support/Afterward/traces.db</code>. There is no cloud account, no telemetry back to us and no outbound network call for normal use.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <h3>What are git worktrees and why do agents need them?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>A git worktree is a second checked-out copy of your repository on a different branch, sharing the same <code class="inline-code">.git</code> database. Running each coding agent in its own worktree means three agents can edit, test and commit in parallel without touching your main branch or each other. Afterward Factory creates, dispatches and tears down these worktrees from a single spec file.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <h3>What are the system requirements?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Afterward needs macOS 14 (Sonoma) or later on an Apple Silicon Mac (M1 through M4). It uses about 42 MB on disk and 60–120 MB of RAM for a typical session. Afterward Factory runs on macOS and Linux and needs git 2.44 or later for worktree support.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <h3>Can I self-host or air-gap it?</h3>
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Afterward is already local-only by default and works offline; there is no Afterward-hosted component to disable. Afterward Factory's agent dispatch depends on whichever CLI agent you point it at (Claude Code, Codex, a local Ollama model); if that agent is offline-capable, so is Afterward Factory.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CTA -->
+    <section id="download" class="section-band section-band--elevated" aria-labelledby="download-title">
+      <div class="container-wide">
+        <div class="download-cta-box">
+          <div>
+            <h2 id="download-title" class="section-heading" style="font-size: clamp(1.75rem, 3vw, 2.35rem);">
+              Download Afterward for Mac.
+            </h2>
+            <p class="section-lead" style="margin-top: 0.5rem;">
+              Free, 42 MB. Reads your existing Claude Code and Codex traces in under a minute.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;">
+            <button type="button" id="download-copy-brew" class="cmd-copy-btn" aria-label="Copy brew install command">
+              <span style="color: #C7D2FE;">$</span>
+              <code>brew install --cask afterward</code>
+            </button>
+            <button type="button" id="download-dmg-btn" class="btn btn-md btn-light">
+              Download .dmg
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-labelledby="footer-title">
+    <h2 id="footer-title" class="visually-hidden">Site footer</h2>
+
+    <div class="container-wide">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <svg viewBox="0 0 64 64" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M12 50L27 14H34L19 50H12Z" fill="#4F46E5" fill-opacity="0.35" />
+              <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#141413" />
+              <circle cx="43.5" cy="43.5" r="4" fill="#4F46E5" />
+            </svg>
+            <span class="brand-wordmark">Afterward</span>
+          </div>
+          <p class="footer-about">
+            Local LLM tracing and parallel git-worktree orchestration for engineers running Claude Code, Codex and Cursor.
+          </p>
+          <p class="footer-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <a href="https://status.after-ward.com" class="inline-link" rel="noopener">All systems normal</a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-head">Product</h3>
+          <ul>
+            <li><a href="#afterward">Afterward · Mac trace viewer</a></li>
+            <li><a href="#factory">Afterward Factory · worktree CLI</a></li>
+            <li><a href="#observability">Traces &amp; waterfall</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="https://docs.after-ward.com/changelog" rel="noopener">Changelog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-head">Resources</h3>
+          <ul>
+            <li><a href="https://docs.after-ward.com" rel="noopener">Documentation</a></li>
+            <li><a href="https://docs.after-ward.com/integrations/claude-code" rel="noopener">Claude Code setup</a></li>
+            <li><a href="https://docs.after-ward.com/integrations/codex" rel="noopener">Codex setup</a></li>
+            <li><a href="https://docs.after-ward.com/integrations/cursor" rel="noopener">Cursor setup</a></li>
+            <li><a href="/llms.txt">llms.txt</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-head">Company</h3>
+          <ul>
+            <li><a href="../brand-kit.html">Brand kit</a></li>
+            <li><a href="mailto:hello@after-ward.com">hello@after-ward.com</a></li>
+            <li><a href="https://twitter.com/afterward_ai" rel="noopener">Twitter · @afterward_ai</a></li>
+            <li><a href="https://after-ward.com/privacy">Privacy</a></li>
+            <li><a href="https://after-ward.com/terms">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Afterward AI Inc. All rights reserved.</span>
+        <span>Not affiliated with Anthropic, OpenAI, Cursor or Google. Claude, Codex and Cursor are trademarks of their respective owners.</span>
+      </div>
+    </div>
+
+    <div class="container-wide footer-watermark" aria-hidden="true">
+      <span class="footer-watermark-rule"></span>
+      <span class="footer-watermark-mark">A</span>
+      <span class="footer-watermark-rule"></span>
+    </div>
+  </footer>
+
+</body>
+</html>

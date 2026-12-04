@@ -1,0 +1,26 @@
+# Afterward AI — robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://after-ward.com/sitemap.xml
+
+# LLM content guide (see llmstxt.org)
+# llms.txt: https://after-ward.com/llms.txt
+
+# Honour AI crawlers that respect the proposed Crawl-Delay / Allow conventions
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /

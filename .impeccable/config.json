@@ -1,0 +1,83 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "landing/styles/main.css:.footer-watermark"
+        ],
+        "createdAt": "2026-12-04T10:04:56.917Z",
+        "reason": "Decorative aria-hidden footer watermark: a near-canvas emboss by design; not readable text. Agent decision based on element intent."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "landing/index.html:.footer-watermark"
+        ],
+        "createdAt": "2026-12-04T10:09:02.178Z",
+        "reason": "Same decorative aria-hidden footer watermark element flagged in CSS; token-coherent emboss by design, not readable text."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-04T10:12:36.670Z",
+        "reason": "User-confirmed body face in this session's design-system fine-tune (echoing Langfuse)."
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-04T10:12:36.689Z",
+        "reason": "User-confirmed display face in this session's design-system fine-tune."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-04T10:12:36.705Z",
+        "reason": "User-confirmed mono face in this session's design-system fine-tune."
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "landing/index.html"
+        ],
+        "createdAt": "2026-12-04T10:12:44.820Z",
+        "reason": "User explicitly chose Fraunces italic in the design-system question; editorial intent is deliberate."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "landing/index.html"
+        ],
+        "createdAt": "2026-12-04T10:12:44.842Z",
+        "reason": "Detector flags section-band children as flush against colored bg, but .section-band uses explicit padding-block: 4.5rem (72px); false positive on background-only sections with no visible border."
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "landing/index.html"
+        ],
+        "createdAt": "2026-12-04T10:12:52.716Z",
+        "reason": "Violet is declared in the generated tokens.css (brand-wide gradient token for the brand-kit page). It is not applied to any landing UI; detector flags on declaration. Confirmed unused via grep."
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-04T12:11:48.148Z",
+        "reason": "User explicitly chose Geist Sans (display) + Inter (body) + Geist Mono in this session's design-system question, to echo Langfuse's F37 Analog display face with a free alternative."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-04T12:29:38.958Z",
+        "reason": "Agent decision in this session's /frontend-design pass: picked Instrument Sans precisely because it sits outside the Inter/Roboto/Fraunces/Geist/Plus Jakarta/Space Grotesk herd the detector names, while reading as a calm humanist-geometric sans in Langfuse's F37 Analog vernacular. Documented in the design plan."
+      }
+    ]
+  }
+}
