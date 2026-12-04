@@ -77,6 +77,132 @@
         "value": "instrument sans",
         "createdAt": "2026-12-04T12:29:38.958Z",
         "reason": "Agent decision in this session's /frontend-design pass: picked Instrument Sans precisely because it sits outside the Inter/Roboto/Fraunces/Geist/Plus Jakarta/Space Grotesk herd the detector names, while reading as a calm humanist-geometric sans in Langfuse's F37 Analog vernacular. Documented in the design plan."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Trace.html:.row"
+        ],
+        "createdAt": "2026-12-04T14:48:03.844Z",
+        "reason": "Hairline-divided data table rows: 44px min-height, flex-centered children, horizontal padding on parent. Standard Keeper v2 / Langfuse / Linear dense-table pattern. No actual edge collision."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Trace.html:.nv"
+        ],
+        "createdAt": "2026-12-04T14:48:03.865Z",
+        "reason": "Sidebar nav item: 32px height, flex-centered children; vertical rhythm from height, not padding. Same pattern as every macOS sidebar."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Trace.html:.seg"
+        ],
+        "createdAt": "2026-12-04T14:48:03.892Z",
+        "reason": "Segmented control: 28px height, 2px inner padding, flex-centered children. False positive on macOS-standard segmented chrome."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Trace.html:.stat"
+        ],
+        "createdAt": "2026-12-04T14:48:03.914Z",
+        "reason": "KPI stat column in a divided strip: inner 20px padding on the strip, 1px border-left between columns. Detector flags the divider but the inset is real."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Trace.html:.ruler"
+        ],
+        "createdAt": "2026-12-04T14:48:03.936Z",
+        "reason": "Working-time ruler: fixed 24px height, tick marks and idle segments positioned absolutely by design. No text sits on the border."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Today.html:.today-kpi"
+        ],
+        "createdAt": "2026-12-04T14:48:03.957Z",
+        "reason": "KPI cell in a 4-column divided strip: 20px/24px inner padding, 1px border-right as divider. Detector flags divider as 'flush'; actual padding is 20-24px."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Today.html:.live-row"
+        ],
+        "createdAt": "2026-12-04T14:48:03.979Z",
+        "reason": "Hairline-divided live-session row: 56px min-height, flex-centered, 12-16px inner padding, horizontal 16px padding on parent."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Today.html:.cat-row"
+        ],
+        "createdAt": "2026-12-04T14:48:04.004Z",
+        "reason": "Cleanup-category row: same hairline-divided pattern as live-row."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Today.html:.ch"
+        ],
+        "createdAt": "2026-12-04T14:48:04.027Z",
+        "reason": "Card header strip: 44px fixed height with 16px horizontal padding, flex-centered children, bottom border is the card divider not a content boundary."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Traces.html:.nv"
+        ],
+        "createdAt": "2026-12-04T14:48:04.046Z",
+        "reason": "Sidebar nav item: see Trace.html rationale."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Traces.html:.seg"
+        ],
+        "createdAt": "2026-12-04T14:48:04.073Z",
+        "reason": "Segmented control: see Trace.html rationale."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Traces.html:.trow-head"
+        ],
+        "createdAt": "2026-12-04T14:48:04.101Z",
+        "reason": "Table header row: 32px fixed height, flex-centered, 16px horizontal padding. Column labels do not sit on the border."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/next/Traces.html:.trace-row"
+        ],
+        "createdAt": "2026-12-04T14:48:04.122Z",
+        "reason": "Hairline-divided data table row: 52px min-height, flex-centered children, 16px horizontal padding. Standard dense-table pattern."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "designs/index.html:.thumb"
+        ],
+        "createdAt": "2026-12-04T14:48:04.143Z",
+        "reason": "Gallery thumbnail: aspect-ratio 16/10 media container holding a scaled-down iframe that correctly fills its box edge-to-edge. Edge contact is the thumbnail pattern, not cramped padding."
       }
     ]
   }
