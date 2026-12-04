@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none" role="img" aria-label="Afterward AI app icon — dark">
+<title>Afterward AI app icon — dark</title>
+<defs><linearGradient id="aw-mac-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27272A"/><stop offset="100%" stop-color="#09090B"/></linearGradient><filter id="aw-mac-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="80"/></filter><clipPath id="aw-mac-clip"><rect x="13" y="13" width="998" height="998" rx="268.6"/></clipPath></defs>
+<rect width="1024" height="1024" rx="281.6" fill="url(#aw-mac-rim)"/>
+<rect x="13" y="13" width="998" height="998" rx="268.6" fill="#09090B"/>
+<g clip-path="url(#aw-mac-clip)"><circle cx="901.12" cy="122.88" r="204.8" fill="#4F46E5" fill-opacity="0.3" filter="url(#aw-mac-blur)"/></g>
+<svg x="230.39999999999998" y="230.39999999999998" width="563.2" height="563.2" viewBox="0 0 64 64"><defs><linearGradient id="aw-mac-mark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs><path d="M12 50L27 14H34L19 50H12Z" fill="#06B6D4" fill-opacity="0.45"/><path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="url(#aw-mac-mark)"/><circle cx="43.5" cy="43.5" r="4.0" fill="#FAFAFA"/></svg>
+</svg>

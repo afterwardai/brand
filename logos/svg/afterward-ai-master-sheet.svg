@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" fill="none" role="img" aria-label="Afterward AI master logo sheet">
+<title>Afterward AI master logo sheet</title>
+<rect y="0" width="1160" height="220" fill="#FAFAFA"/>
+<svg x="40" y="70.0" width="360" height="80" viewBox="0 0 360 80"><defs><linearGradient id="aw-light-ph-grad" x1="16" y1="14" x2="64" y2="66" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs>
+<path d="M16 66L33 14H41.5L24.5 66H16Z" fill="#06B6D4" fill-opacity="0.32"/>
+<path d="M29 66L46 14H55.5L68 66H58L51 37L39 66H29Z" fill="url(#aw-light-ph-grad)"/>
+<circle cx="53.5" cy="57.5" r="4.8" fill="#06B6D4"/>
+<text x="84" y="51" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="34" letter-spacing="-1.1" fill="#09090B">afterward<tspan fill="#4F46E5">.ai</tspan></text>
+</svg>
+<svg x="430" y="30.0" width="240" height="160" viewBox="0 0 240 160"><defs><linearGradient id="aw-light-st-grad" x1="84" y1="18" x2="156" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+<path d="M84 86L106 18H117L95 86H84Z" fill="#06B6D4" fill-opacity="0.32"/>
+<path d="M101 86L123 18H135.5L152 86H139L129.5 48L114 86H101Z" fill="url(#aw-light-st-grad)"/>
+<circle cx="133" cy="75" r="6" fill="#06B6D4"/>
+<text x="120" y="122" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="28" letter-spacing="-0.8" fill="#09090B">afterward</text>
+<text x="120" y="142" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="11" letter-spacing="3.5" fill="#4F46E5">INTELLIGENCE</text>
+</svg>
+<svg x="700" y="50.0" width="120" height="120" viewBox="0 0 120 120"><defs><linearGradient id="aw-light-mono-grad" x1="22" y1="20" x2="98" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+<path d="M22 100L48 20H61L35 100H22Z" fill="#06B6D4" fill-opacity="0.35"/>
+<path d="M42 100L68 20H82.5L102 100H86.5L75.5 55L57 100H42Z" fill="url(#aw-light-mono-grad)"/>
+<circle cx="79.5" cy="87" r="7.5" fill="#06B6D4"/>
+</svg>
+<svg x="850" y="74.0" width="300" height="72" viewBox="0 0 300 72"><text x="150" y="47" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="38" letter-spacing="-1.3" fill="#09090B">afterward<tspan fill="#4F46E5">.ai</tspan></text>
+<rect x="218" y="55" width="38" height="3.5" rx="1.75" fill="#06B6D4"/>
+</svg>
+<rect y="220" width="1160" height="220" fill="#09090B"/>
+<svg x="40" y="290.0" width="360" height="80" viewBox="0 0 360 80"><defs><linearGradient id="aw-dark-ph-grad" x1="16" y1="14" x2="64" y2="66" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs>
+<path d="M16 66L33 14H41.5L24.5 66H16Z" fill="#06B6D4" fill-opacity="0.42"/>
+<path d="M29 66L46 14H55.5L68 66H58L51 37L39 66H29Z" fill="#FAFAFA"/>
+<circle cx="53.5" cy="57.5" r="4.8" fill="#06B6D4"/>
+<text x="84" y="51" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="34" letter-spacing="-1.1" fill="#FAFAFA">afterward<tspan fill="#06B6D4">.ai</tspan></text>
+</svg>
+<svg x="430" y="250.0" width="240" height="160" viewBox="0 0 240 160"><defs><linearGradient id="aw-dark-st-grad" x1="84" y1="18" x2="156" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+<path d="M84 86L106 18H117L95 86H84Z" fill="#06B6D4" fill-opacity="0.45"/>
+<path d="M101 86L123 18H135.5L152 86H139L129.5 48L114 86H101Z" fill="#FAFAFA"/>
+<circle cx="133" cy="75" r="6" fill="#06B6D4"/>
+<text x="120" y="122" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="28" letter-spacing="-0.8" fill="#FAFAFA">afterward</text>
+<text x="120" y="142" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="11" letter-spacing="3.5" fill="#06B6D4">INTELLIGENCE</text>
+</svg>
+<svg x="700" y="270.0" width="120" height="120" viewBox="0 0 120 120"><defs><linearGradient id="aw-dark-mono-grad" x1="22" y1="20" x2="98" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+<path d="M22 100L48 20H61L35 100H22Z" fill="#06B6D4" fill-opacity="0.45"/>
+<path d="M42 100L68 20H82.5L102 100H86.5L75.5 55L57 100H42Z" fill="#FAFAFA"/>
+<circle cx="79.5" cy="87" r="7.5" fill="#06B6D4"/>
+</svg>
+<svg x="850" y="294.0" width="300" height="72" viewBox="0 0 300 72"><text x="150" y="47" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="38" letter-spacing="-1.3" fill="#FAFAFA">afterward<tspan fill="#06B6D4">.ai</tspan></text>
+<rect x="218" y="55" width="38" height="3.5" rx="1.75" fill="#06B6D4"/>
+</svg>
+<rect y="440" width="1160" height="220" fill="#4F46E5"/>
+<svg x="40" y="510.0" width="360" height="80" viewBox="0 0 360 80"><defs><linearGradient id="aw-indigo-ph-grad" x1="16" y1="14" x2="64" y2="66" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs>
+<path d="M16 66L33 14H41.5L24.5 66H16Z" fill="#FAFAFA" fill-opacity="0.35"/>
+<path d="M29 66L46 14H55.5L68 66H58L51 37L39 66H29Z" fill="#FAFAFA"/>
+<circle cx="53.5" cy="57.5" r="4.8" fill="#06B6D4"/>
+<text x="84" y="51" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="34" letter-spacing="-1.1" fill="#FAFAFA">afterward<tspan fill="#06B6D4">.ai</tspan></text>
+</svg>
+<svg x="430" y="470.0" width="240" height="160" viewBox="0 0 240 160"><defs><linearGradient id="aw-indigo-st-grad" x1="84" y1="18" x2="156" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+<path d="M84 86L106 18H117L95 86H84Z" fill="#FAFAFA" fill-opacity="0.35"/>
+<path d="M101 86L123 18H135.5L152 86H139L129.5 48L114 86H101Z" fill="#FAFAFA"/>
+<circle cx="133" cy="75" r="6" fill="#06B6D4"/>
+<text x="120" y="122" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="28" letter-spacing="-0.8" fill="#FAFAFA">afterward</text>
+<text x="120" y="142" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="11" letter-spacing="3.5" fill="#A5F3FC">INTELLIGENCE</text>
+</svg>
+<svg x="700" y="490.0" width="120" height="120" viewBox="0 0 120 120"><defs><linearGradient id="aw-indigo-mono-grad" x1="22" y1="20" x2="98" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+<path d="M22 100L48 20H61L35 100H22Z" fill="#FAFAFA" fill-opacity="0.38"/>
+<path d="M42 100L68 20H82.5L102 100H86.5L75.5 55L57 100H42Z" fill="#FAFAFA"/>
+<circle cx="79.5" cy="87" r="7.5" fill="#06B6D4"/>
+</svg>
+<svg x="850" y="514.0" width="300" height="72" viewBox="0 0 300 72"><text x="150" y="47" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="38" letter-spacing="-1.3" fill="#FAFAFA">afterward<tspan fill="#06B6D4">.ai</tspan></text>
+<rect x="218" y="55" width="38" height="3.5" rx="1.75" fill="#06B6D4"/>
+</svg>
+</svg>

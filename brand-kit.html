@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afterward AI — Brand Identity &amp; Design System</title>
+  <meta name="description" content="Afterward AI brand identity system: logo suite, colour palette, typography, app icons and usage guidelines." />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cg transform='translate(4 4) scale(.875)'%3E%3Cpath d='M12 50L27 14H34L19 50H12Z' fill='%2306B6D4' fill-opacity='.5'/%3E%3Cpath d='M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z' fill='%23FAFAFA'/%3E%3Ccircle cx='43.5' cy='43.5' r='4.5' fill='%2306B6D4'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Tailwind CSS (Play CDN: fine for this reference page, not for production apps — use tokens/tailwind.preset.js there) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#18181B',
+            alabaster: '#FAFAFA',
+            indigoBrand: '#4F46E5',
+            cyanSignal: '#06B6D4',
+            violetPulse: '#7C3AED',
+            mutedAsh: '#71717A',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :focus-visible { outline: 2px solid #4F46E5; outline-offset: 2px; border-radius: 8px; }
+    [id] { scroll-margin-top: 5rem; }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top" class="bg-alabaster text-obsidian font-sans antialiased selection:bg-indigoBrand selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-alabaster/85 border-b border-zinc-200/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Anchor -->
+      <a href="#top" class="flex items-center gap-2.5 group" aria-label="Afterward AI brand kit — back to top">
+        <div class="w-8 h-8 rounded-lg bg-obsidian flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 64 64" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 50L27 14H34L19 50H12Z" fill="#06B6D4" fill-opacity="0.45"/>
+            <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#FAFAFA"/>
+            <circle cx="43.5" cy="43.5" r="4" fill="#06B6D4"/>
+          </svg>
+        </div>
+        <span class="font-display font-bold tracking-tight text-lg text-obsidian">
+          afterward<span class="text-indigoBrand">.ai</span>
+        </span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-zinc-200/70 text-zinc-700">
+          v2.4 Brand Kit
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-zinc-600" aria-label="Sections">
+        <a href="#strategy" class="nav-link hover:text-obsidian transition-colors">Strategy</a>
+        <a href="#logos" class="nav-link hover:text-obsidian transition-colors">Logos</a>
+        <a href="#usage" class="nav-link hover:text-obsidian transition-colors">Usage</a>
+        <a href="#colors" class="nav-link hover:text-obsidian transition-colors">Colour</a>
+        <a href="#typography" class="nav-link hover:text-obsidian transition-colors">Type</a>
+        <a href="#applications" class="nav-link hover:text-obsidian transition-colors">Applications</a>
+        <a href="#assets" class="nav-link hover:text-obsidian transition-colors">Assets</a>
+      </nav>
+
+      <!-- Global Surface Preview Switcher -->
+      <div class="flex items-center gap-1.5 bg-zinc-200/80 p-1 rounded-xl border border-zinc-300/60" role="group" aria-label="Preview every logo on surface">
+        <button type="button" onclick="setGlobalSurface('light')" data-global-surface="light" aria-pressed="true" class="global-surface-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-white text-obsidian shadow-sm">
+          Light
+        </button>
+        <button type="button" onclick="setGlobalSurface('dark')" data-global-surface="dark" aria-pressed="false" class="global-surface-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-zinc-600 hover:text-obsidian">
+          Dark
+        </button>
+        <button type="button" onclick="setGlobalSurface('indigo')" data-global-surface="indigo" aria-pressed="false" class="global-surface-btn px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-zinc-600 hover:text-obsidian">
+          Indigo
+        </button>
+      </div>
+    </div>
+    <!-- Compact section nav for small screens -->
+    <nav class="lg:hidden no-scrollbar overflow-x-auto border-t border-zinc-200/80" aria-label="Sections">
+      <div class="flex gap-5 px-4 sm:px-6 h-10 items-center text-xs font-medium text-zinc-600 whitespace-nowrap">
+        <a href="#strategy" class="hover:text-obsidian">Strategy</a>
+        <a href="#logos" class="hover:text-obsidian">Logos</a>
+        <a href="#usage" class="hover:text-obsidian">Usage</a>
+        <a href="#colors" class="hover:text-obsidian">Colour</a>
+        <a href="#typography" class="hover:text-obsidian">Type</a>
+        <a href="#applications" class="hover:text-obsidian">Applications</a>
+        <a href="#assets" class="hover:text-obsidian">Assets</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Showcase Section -->
+  <section class="relative overflow-hidden border-b border-zinc-200 bg-white">
+    <!-- Subtle Architectural Grid Background -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+    <div class="absolute -top-32 right-0 w-96 h-96 bg-indigoBrand/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-80 h-80 bg-cyanSignal/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Narrative -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigoBrand/10 border border-indigoBrand/20 text-indigoBrand text-xs font-mono font-semibold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-cyanSignal animate-pulse"></span>
+            Identity System &amp; Guidelines
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-obsidian leading-[1.08]">
+            Temporal Intelligence for what comes <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigoBrand via-violetPulse to-cyanSignal">next.</span>
+          </h1>
+
+          <p class="text-lg text-zinc-600 max-w-2xl leading-relaxed">
+            The official visual identity system for <strong class="font-semibold text-obsidian">Afterward AI</strong>. Engineered around forward momentum, precision geometry, and the clarity of post-event intelligence.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#logos" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-obsidian text-white font-medium text-sm hover:bg-zinc-800 transition-all shadow-sm">
+              Explore &amp; Export SVGs
+            </a>
+            <button type="button" onclick="downloadAllPack()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-obsidian border border-zinc-300 font-medium text-sm hover:bg-zinc-50 transition-all">
+              <svg class="w-4 h-4 text-indigoBrand" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              Download Master Sheet (.svg)
+            </button>
+            <a href="#assets" class="inline-flex items-center justify-center px-3 py-3 text-sm font-medium text-indigoBrand hover:text-obsidian transition-colors">
+              Full asset library →
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Mark Blueprint Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-obsidian p-6 sm:p-8 border border-zinc-800 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-6">
+              <span>FIG 01. ECHO VECTOR GEOMETRY</span>
+              <span class="text-cyanSignal">22.5° INCLINE</span>
+            </div>
+
+            <!-- Precision Geometric Blueprint Display -->
+            <div class="relative aspect-[16/10] rounded-xl bg-charcoal/90 border border-zinc-800/90 flex items-center justify-center p-6">
+              <!-- Construction Grid Lines -->
+              <svg viewBox="0 0 360 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Construction figure: echo vector, forward-leaning A ribbon and catalyst node beside the afterward wordmark">
+                <defs>
+                  <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4F46E5" />
+                    <stop offset="55%" stop-color="#7C3AED" />
+                    <stop offset="100%" stop-color="#06B6D4" />
+                  </linearGradient>
+                </defs>
+                <!-- Subtle Construction Guides -->
+                <line x1="20" y1="30" x2="340" y2="30" stroke="#27272A" stroke-dasharray="4 4" />
+                <line x1="20" y1="150" x2="340" y2="150" stroke="#27272A" stroke-dasharray="4 4" />
+                <line x1="95" y1="15" x2="45" y2="165" stroke="#4F46E5" stroke-opacity="0.35" stroke-dasharray="3 3" />
+                <line x1="132" y1="15" x2="82" y2="165" stroke="#06B6D4" stroke-opacity="0.35" stroke-dasharray="3 3" />
+
+                <!-- Trailing Echo Vector Ribbon -->
+                <path d="M52 150L102 30H123L73 150H52Z" fill="#06B6D4" fill-opacity="0.32" />
+                <!-- Primary Forward-Leaning 'A' Ribbon -->
+                <path d="M86 150L136 30H162L196 150H169L149 74L115 150H86Z" fill="url(#heroGrad)" />
+                <!-- Temporal Catalyst Node -->
+                <circle cx="155" cy="129" r="12" fill="#06B6D4" />
+
+                <!-- Wordmark Lockup Preview -->
+                <text x="212" y="102" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="28" fill="#FAFAFA" letter-spacing="-0.8">afterward</text>
+                <text x="213" y="130" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="14" fill="#06B6D4" letter-spacing="2">INTELLIGENCE</text>
+              </svg>
+            </div>
+
+            <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5">
+                <div class="text-[11px] font-mono text-zinc-500">ECHO OFFSET</div>
+                <div class="text-sm font-mono font-semibold text-zinc-200 mt-0.5">34px / 22.5°</div>
+              </div>
+              <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5">
+                <div class="text-[11px] font-mono text-zinc-500">NODE RATIO</div>
+                <div class="text-sm font-mono font-semibold text-cyanSignal mt-0.5">1 : 1.618</div>
+              </div>
+              <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5">
+                <div class="text-[11px] font-mono text-zinc-500">CLEARSPACE</div>
+                <div class="text-sm font-mono font-semibold text-zinc-200 mt-0.5">1.5x Node</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Brand Strategy & Anatomy -->
+  <section id="strategy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-zinc-200">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigoBrand">01 / Brand Strategy</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-obsidian mt-2">
+        The Architecture of Continuity
+      </h2>
+      <p class="text-zinc-600 mt-3 text-base leading-relaxed">
+        Most AI brands visualize the moment of generation—sparks, magic wands, or neural webs. Afterward AI focuses on the <strong>downstream impact</strong>: turning raw events, meetings, and workflows into structured momentum.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-white p-6 border border-zinc-200/90 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-indigoBrand/10 text-indigoBrand flex items-center justify-center font-mono font-bold text-sm mb-4">
+          01
+        </div>
+        <h3 class="font-display font-bold text-lg text-obsidian">The Echo Vector</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          The translucent left-hand slash represents the initiating event—a conversation, signal, or dataset—casting a forward shadow into the primary structure.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white p-6 border border-zinc-200/90 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-violetPulse/10 text-violetPulse flex items-center justify-center font-mono font-bold text-sm mb-4">
+          02
+        </div>
+        <h3 class="font-display font-bold text-lg text-obsidian">Forward-Leaning Ribbon</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          Angled at a crisp 22.5° incline, the geometric "A" embodies velocity, synthesized clarity, and decisive forward execution without visual clutter.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white p-6 border border-zinc-200/90 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-cyanSignal/10 text-cyanSignal flex items-center justify-center font-mono font-bold text-sm mb-4">
+          03
+        </div>
+        <h3 class="font-display font-bold text-lg text-obsidian">The Catalyst Node</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+          Replacing a traditional horizontal crossbar, the circular Signal Cyan node anchors the letterform—symbolizing the distilled insight ready for action.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Logo Suite & SVG Exporter -->
+  <section id="logos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-zinc-200">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigoBrand">02 / Logo Suite</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-obsidian mt-2">
+          Master Lockups &amp; Vector Assets
+        </h2>
+        <p class="text-zinc-600 mt-3 text-base">
+          Switch surfaces on any lockup to verify contrast across Light (<code class="font-mono text-xs bg-zinc-200/70 px-1.5 py-0.5 rounded">#FAFAFA</code>), Dark (<code class="font-mono text-xs bg-zinc-200/70 px-1.5 py-0.5 rounded">#09090B</code>), and Brand Indigo (<code class="font-mono text-xs bg-zinc-200/70 px-1.5 py-0.5 rounded">#4F46E5</code>). Export production-ready SVG files directly.
+        </p>
+      </div>
+
+      <!-- Global Switcher Mirror -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-mono text-zinc-500">ALL SURFACES:</span>
+        <div class="inline-flex rounded-xl bg-zinc-200/80 p-1 border border-zinc-300/60">
+          <button type="button" aria-pressed="true" onclick="setGlobalSurface('light')" data-global-surface="light" class="global-surface-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-white text-obsidian shadow-sm">Light</button>
+          <button type="button" aria-pressed="false" onclick="setGlobalSurface('dark')" data-global-surface="dark" class="global-surface-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-zinc-600 hover:text-obsidian">Dark</button>
+          <button type="button" aria-pressed="false" onclick="setGlobalSurface('indigo')" data-global-surface="indigo" class="global-surface-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-zinc-600 hover:text-obsidian">Indigo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2x2 Logo Lockup Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="logo-cards-grid">
+      <!-- Populated dynamically via JavaScript for crisp, state-synced SVG rendering & export -->
+    </div>
+
+    <p class="mt-6 text-xs text-zinc-500 leading-relaxed max-w-3xl">
+      <span class="font-mono font-semibold text-zinc-700">LIVE TEXT</span> — exports marked this way set “afterward” in Plus Jakarta Sans as editable text and only display correctly where that font is installed.
+      For vendors, print and press, use the outlined files in <code class="font-mono bg-zinc-200/70 px-1 py-0.5 rounded">logos/outlined/</code> (see <a class="text-indigoBrand underline underline-offset-2" href="fonts/README.md">fonts/README.md</a>).
+    </p>
+  </section>
+
+  <!-- Section 2b: Usage Rules -->
+  <section id="usage" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-zinc-200">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigoBrand">03 / Usage</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-obsidian mt-2">
+        Clearspace, Sizing &amp; Misuse
+      </h2>
+      <p class="text-zinc-600 mt-3 text-base leading-relaxed">
+        Give the mark room, keep it legible, and never alter its geometry. The gradient ribbon belongs on light surfaces only. On dark and Indigo, the ribbon goes solid Alabaster.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+      <!-- Clearspace diagram -->
+      <div class="lg:col-span-7 rounded-2xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-mono text-zinc-400 uppercase tracking-wider">Clearspace</span>
+        <h3 class="font-display font-bold text-xl text-obsidian mt-1">1.5× node diameter, all sides</h3>
+        <div class="mt-6 rounded-xl bg-alabaster border border-zinc-200 p-4 flex items-center justify-center">
+          <svg viewBox="0 0 440 150" class="w-full max-w-lg" fill="none" role="img" aria-label="Primary lockup with a dashed clearspace boundary equal to one and a half node diameters">
+            <defs>
+              <linearGradient id="cs-grad" x1="16" y1="14" x2="64" y2="66" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+              <pattern id="cs-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#06B6D4" stroke-opacity="0.25" stroke-width="2"/>
+              </pattern>
+            </defs>
+            <!-- clearspace band (positions refined at runtime from the artwork's real bounds) -->
+            <path id="cs-band" fill-rule="evenodd" fill="url(#cs-hatch)" d="M71.6 34.6H373.4V115.4H71.6Z M86 49H359V101H86Z"/>
+            <rect id="cs-outer" x="71.6" y="34.6" width="301.8" height="80.8" stroke="#06B6D4" stroke-dasharray="4 4"/>
+            <rect id="cs-inner" x="86" y="49" width="273" height="52" stroke="#A1A1AA" stroke-opacity="0.6" stroke-dasharray="2 3"/>
+            <g id="cs-art" transform="translate(70 35)">
+              <path d="M16 66L33 14H41.5L24.5 66H16Z" fill="#06B6D4" fill-opacity="0.32"/>
+              <path d="M29 66L46 14H55.5L68 66H58L51 37L39 66H29Z" fill="url(#cs-grad)"/>
+              <circle cx="53.5" cy="57.5" r="4.8" fill="#06B6D4"/>
+              <text x="84" y="51" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="34" letter-spacing="-1.1" fill="#09090B">afterward<tspan fill="#4F46E5">.ai</tspan></text>
+            </g>
+            <!-- node-diameter callout -->
+            <g font-family="'JetBrains Mono', monospace" font-size="10" fill="#71717A">
+              <line id="cs-callout" x1="71.6" y1="24" x2="86" y2="24" stroke="#06B6D4" stroke-width="1.5"/>
+              <text id="cs-callout-label" x="92" y="27">1.5 × node ⌀</text>
+            </g>
+          </svg>
+        </div>
+        <p class="text-sm text-zinc-600 mt-4 leading-relaxed">No type, edges, imagery or other logos inside the hatched zone. Measure from the Catalyst Node at the size you're using the lockup.</p>
+      </div>
+
+      <!-- Minimum sizes -->
+      <div class="lg:col-span-5 rounded-2xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-mono text-zinc-400 uppercase tracking-wider">Minimum sizes</span>
+        <h3 class="font-display font-bold text-xl text-obsidian mt-1">Stay legible at every scale</h3>
+        <table class="w-full mt-5 text-sm">
+          <thead>
+            <tr class="text-left text-[11px] font-mono uppercase tracking-wider text-zinc-400 border-b border-zinc-200">
+              <th class="py-2 font-medium">Lockup</th><th class="py-2 font-medium">Digital</th><th class="py-2 font-medium">Print</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-100 text-zinc-700">
+            <tr><td class="py-2.5 font-medium text-obsidian">Primary Horizontal</td><td class="font-mono text-xs">120 px</td><td class="font-mono text-xs">30 mm</td></tr>
+            <tr><td class="py-2.5 font-medium text-obsidian">Stacked Emblem</td><td class="font-mono text-xs">80 px</td><td class="font-mono text-xs">20 mm</td></tr>
+            <tr><td class="py-2.5 font-medium text-obsidian">Wordmark</td><td class="font-mono text-xs">90 px</td><td class="font-mono text-xs">22 mm</td></tr>
+            <tr><td class="py-2.5 font-medium text-obsidian">Monogram</td><td class="font-mono text-xs">16 px</td><td class="font-mono text-xs">6 mm</td></tr>
+          </tbody>
+        </table>
+        <div class="mt-5 rounded-xl bg-zinc-50 border border-zinc-200 p-4 flex items-center gap-4">
+          <div class="flex items-end gap-3 shrink-0" aria-hidden="true">
+            <img alt="" width="16" height="16" class="w-4 h-4" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cg transform='translate(4 4) scale(.875)'%3E%3Cpath d='M12 50L27 14H34L19 50H12Z' fill='%2306B6D4' fill-opacity='.5'/%3E%3Cpath d='M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z' fill='%23FAFAFA'/%3E%3Ccircle cx='43.5' cy='43.5' r='4.5' fill='%2306B6D4'/%3E%3C/g%3E%3C/svg%3E" />
+            <img alt="" width="32" height="32" class="w-8 h-8" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cg transform='translate(4 4) scale(.875)'%3E%3Cpath d='M12 50L27 14H34L19 50H12Z' fill='%2306B6D4' fill-opacity='.5'/%3E%3Cpath d='M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z' fill='%23FAFAFA'/%3E%3Ccircle cx='43.5' cy='43.5' r='4.5' fill='%2306B6D4'/%3E%3C/g%3E%3C/svg%3E" />
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed">Below 32 px, use the favicon artwork. It has a brighter echo (50%) and a larger node (r 4.5) so the mark survives pixel snapping.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Don'ts (rendered from monogram geometry) -->
+    <div>
+      <h3 class="font-display font-bold text-lg text-obsidian mb-4">Don't</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="donts-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Color System -->
+  <section id="colors" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-zinc-200">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigoBrand">04 / Colour System</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-obsidian mt-2">
+        High-Contrast Precision Palette
+      </h2>
+      <p class="text-zinc-600 mt-3 text-base">
+        Anchored by deep neutral surfaces and illuminated by high-energy spectral accents. Click any value to copy its HEX, RGB or CSS custom property (defined in <code class="font-mono text-xs bg-zinc-200/70 px-1.5 py-0.5 rounded">tokens/tokens.css</code>).
+        Contrast ratios are calculated live from each HEX against Alabaster and Obsidian.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="color-swatches-grid">
+      <!-- Swatches injected via JS -->
+    </div>
+
+    <!-- Accessible text pairings -->
+    <div class="mt-10 rounded-2xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigoBrand font-semibold">Accessibility</span>
+          <h3 class="font-display font-bold text-lg text-obsidian mt-0.5">Text-safe pairings</h3>
+        </div>
+        <p class="text-xs font-mono text-zinc-500">AA ≥ 4.5 : 1 body · AA Large ≥ 3 : 1 (24px+, or 19px+ bold)</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="rounded-xl bg-alabaster border border-zinc-200 p-4 space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">On light</div>
+          <p class="text-obsidian">Obsidian body copy</p>
+          <p class="text-indigoBrand font-medium">Electric Indigo links &amp; accents</p>
+          <p class="text-mutedAsh">Muted Ash secondary text</p>
+          <p class="text-cyan-700 font-medium font-mono text-xs">CYAN-700 #0E7490 FOR TELEMETRY. NEVER SIGNAL CYAN AS TEXT ON LIGHT (2.3 : 1)</p>
+        </div>
+        <div class="rounded-xl bg-obsidian border border-zinc-800 p-4 space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">On dark</div>
+          <p class="text-alabaster">Alabaster body copy</p>
+          <p class="text-indigo-400 font-medium">Indigo-400 #818CF8 links (Electric Indigo is 3.2 : 1 here)</p>
+          <p class="text-zinc-400">Zinc-400 #A1A1AA secondary text</p>
+          <p class="text-cyanSignal font-medium font-mono text-xs">SIGNAL CYAN TELEMETRY · 8.2 : 1</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Typography System -->
+  <section id="typography" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-b border-zinc-200">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigoBrand">05 / Typography</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-obsidian mt-2">
+        Type Hierarchy &amp; Live Scale Tester
+      </h2>
+      <p class="text-zinc-600 mt-3 text-base">
+        A purposeful pairing of geometric display authority (<strong class="text-obsidian">Plus Jakarta Sans</strong>), neutral UI clarity (<strong class="text-obsidian">Inter</strong>), and technical telemetry (<strong class="text-obsidian">JetBrains Mono</strong>).
+      </p>
+    </div>
+
+    <!-- Typeface Specimens -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+      <!-- Display Font -->
+      <div class="rounded-2xl bg-white p-6 border border-zinc-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigoBrand/10 text-indigoBrand font-semibold">Display &amp; Headings</span>
+            <span class="text-xs font-mono text-zinc-400">600 / 700 / 800</span>
+          </div>
+          <div class="font-display text-5xl font-extrabold tracking-tight text-obsidian my-4">Aa Bb Cc</div>
+          <h3 class="font-display font-bold text-xl text-obsidian">Plus Jakarta Sans</h3>
+          <p class="text-sm text-zinc-600 mt-2">
+            Geometric proportions with tight tracking (-0.02em to -0.03em) for authoritative headlines and product wordmarks.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-zinc-100 font-display text-sm text-zinc-500">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>0123456789 !@#$%&amp;*()
+        </div>
+      </div>
+
+      <!-- Body Font -->
+      <div class="rounded-2xl bg-white p-6 border border-zinc-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 font-semibold">UI &amp; Body Copy</span>
+            <span class="text-xs font-mono text-zinc-400">400 / 500 / 600</span>
+          </div>
+          <div class="font-sans text-5xl font-semibold tracking-tight text-obsidian my-4">Aa Bb Cc</div>
+          <h3 class="font-sans font-bold text-xl text-obsidian">Inter</h3>
+          <p class="text-sm text-zinc-600 mt-2">
+            Engineered for dense SaaS interfaces, meeting summaries, and long-form analytical reports with high x-height legibility.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-zinc-100 font-sans text-sm text-zinc-500">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>0123456789 !@#$%&amp;*()
+        </div>
+      </div>
+
+      <!-- Mono Font -->
+      <div class="rounded-2xl bg-white p-6 border border-zinc-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyanSignal/10 text-cyan-700 font-semibold">Code &amp; Telemetry</span>
+            <span class="text-xs font-mono text-zinc-400">400 / 500 / 600</span>
+          </div>
+          <div class="font-mono text-5xl font-semibold tracking-tight text-obsidian my-4">01 &lt;/&gt;</div>
+          <h3 class="font-mono font-bold text-xl text-obsidian">JetBrains Mono</h3>
+          <p class="text-sm text-zinc-600 mt-2">
+            Used for timestamps, confidence scores, API keys, agent execution logs, and token metrics across the platform.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-zinc-100 font-mono text-sm text-zinc-500">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>0123456789 {}[]()=&gt;!=
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Type Tester -->
+    <div class="rounded-2xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigoBrand font-semibold">Interactive Specimen Sandbox</span>
+          <h3 class="font-display font-bold text-lg text-obsidian mt-0.5">Test Live Brand Copy</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-2">
+            <label for="type-size-slider" class="text-xs font-mono text-zinc-500">SIZE:</label>
+            <input id="type-size-slider" type="range" aria-label="Specimen size in pixels" min="20" max="56" value="36" class="accent-indigoBrand cursor-pointer" />
+            <span id="type-size-label" class="text-xs font-mono font-semibold text-obsidian w-10">36px</span>
+          </div>
+          <div class="inline-flex rounded-lg bg-zinc-100 p-1 border border-zinc-200">
+            <button type="button" aria-pressed="true" onclick="setTesterFont('display')" id="btn-font-display" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-obsidian shadow-sm">Display</button>
+            <button type="button" aria-pressed="false" onclick="setTesterFont('sans')" id="btn-font-sans" class="px-2.5 py-1 rounded-md text-xs font-medium text-zinc-600">Inter</button>
+            <button type="button" aria-pressed="false" onclick="setTesterFont('mono')" id="btn-font-mono" class="px-2.5 py-1 rounded-md text-xs font-medium text-zinc-600">Mono</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <div id="live-type-preview" contenteditable="true" spellcheck="false" role="textbox" aria-label="Editable type specimen"
+          class="font-display font-bold text-obsidian tracking-tight outline-none focus:ring-2 focus:ring-indigoBrand/30 rounded-xl p-3 -mx-3 transition-all"
+          style="font-size: 36px; line-height: 1.18;">
+          Every conversation leaves a trail. Afterward turns it into momentum.
+        </div>
+        <p class="text-xs text-zinc-400 mt-2 font-mono">Click the text above to type and test custom headlines.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Real-World Applications -->
+  <section id="applications" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="max-w-3xl mb-12">
+      <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigoBrand">06 / Real-World Applications</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-obsidian mt-2">
+        Brand in Action
+      </h2>
+      <p class="text-zinc-600 mt-3 text-base">
+        How the Afterward AI visual identity scales from a 16px browser favicon up to desktop app icons, social headers, and live SaaS product interfaces.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- App Icons & Browser Favicon Card -->
+      <div class="lg:col-span-5 rounded-2xl bg-white border border-zinc-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-mono text-zinc-400 uppercase tracking-wider">OS &amp; Browser Surfaces</span>
+          <h3 class="font-display font-bold text-xl text-obsidian mt-1">App Icons &amp; Favicon</h3>
+
+          <!-- macOS / iOS Squircle Icons -->
+          <div class="mt-6 grid grid-cols-3 gap-4 items-end">
+            <!-- Dark Squircle -->
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-20 h-20 rounded-[22px] bg-gradient-to-b from-zinc-800 to-obsidian p-[1px] shadow-xl">
+                <div class="w-full h-full rounded-[21px] bg-obsidian flex items-center justify-center relative overflow-hidden">
+                  <div class="absolute -top-6 -right-6 w-16 h-16 bg-indigoBrand/30 rounded-full blur-xl"></div>
+                  <svg viewBox="0 0 64 64" class="w-11 h-11 relative z-10" fill="none">
+                    <defs>
+                      <linearGradient id="appIconGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4F46E5"/>
+                        <stop offset="100%" stop-color="#06B6D4"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M12 50L27 14H34L19 50H12Z" fill="#06B6D4" fill-opacity="0.45"/>
+                    <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="url(#appIconGrad1)"/>
+                    <circle cx="43.5" cy="43.5" r="4" fill="#FAFAFA"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-zinc-500">macOS Dark</span>
+            </div>
+
+            <!-- Indigo Squircle -->
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-20 h-20 rounded-[22px] bg-gradient-to-br from-indigoBrand via-violetPulse to-indigo-700 shadow-xl flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-11 h-11" fill="none">
+                  <path d="M12 50L27 14H34L19 50H12Z" fill="#FAFAFA" fill-opacity="0.38"/>
+                  <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#FAFAFA"/>
+                  <circle cx="43.5" cy="43.5" r="4" fill="#06B6D4"/>
+                </svg>
+              </div>
+              <span class="text-xs font-mono text-zinc-500">iOS Primary</span>
+            </div>
+
+            <!-- Light Squircle -->
+            <div class="flex flex-col items-center gap-2">
+              <div class="w-20 h-20 rounded-[22px] bg-white border border-zinc-200 shadow-lg flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-11 h-11" fill="none">
+                  <path d="M12 50L27 14H34L19 50H12Z" fill="#4F46E5" fill-opacity="0.3"/>
+                  <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#09090B"/>
+                  <circle cx="43.5" cy="43.5" r="4" fill="#06B6D4"/>
+                </svg>
+              </div>
+              <span class="text-xs font-mono text-zinc-500">Light Tile</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Browser Tab Favicon Preview -->
+        <div class="mt-8 pt-6 border-t border-zinc-200">
+          <span class="text-xs font-mono text-zinc-400 block mb-3">BROWSER TAB &amp; FAVICON (16PX / 32PX)</span>
+          <div class="rounded-xl bg-zinc-100 p-2.5 border border-zinc-200">
+            <div class="flex items-center gap-2">
+              <div class="flex gap-1.5 px-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <!-- Active Browser Tab -->
+              <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg shadow-sm border border-zinc-200/80 text-xs font-medium text-obsidian">
+                <div class="w-4 h-4 rounded bg-obsidian flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 64 64" class="w-3 h-3" fill="none">
+                    <path d="M12 50L27 14H34L19 50H12Z" fill="#06B6D4" fill-opacity="0.5"/>
+                    <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#FAFAFA"/>
+                    <circle cx="43.5" cy="43.5" r="4.5" fill="#06B6D4"/>
+                  </svg>
+                </div>
+                <span class="truncate">Afterward AI — Workspace</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Banner & SaaS Dashboard Header Mockup -->
+      <div class="lg:col-span-7 space-y-8">
+        <!-- Social Media Profile & Banner Mockup -->
+        <div class="rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-sm">
+          <!-- Cover Banner -->
+          <div class="h-36 sm:h-40 bg-obsidian relative overflow-hidden flex items-center justify-between px-6 sm:px-8">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#4F46E5_0%,transparent_55%)] opacity-60"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#06B6D4_0%,transparent_50%)] opacity-35"></div>
+            <div class="relative z-10">
+              <div class="text-xs font-mono text-cyanSignal tracking-widest uppercase">POST-MEETING INTELLIGENCE</div>
+              <div class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Turn every interaction into action.</div>
+            </div>
+            <!-- Large Watermark Monogram -->
+            <svg viewBox="0 0 64 64" class="w-24 h-24 opacity-20 relative z-10 hidden sm:block" fill="none">
+              <path d="M12 50L27 14H34L19 50H12Z" fill="#06B6D4"/>
+              <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#FAFAFA"/>
+              <circle cx="43.5" cy="43.5" r="4" fill="#06B6D4"/>
+            </svg>
+          </div>
+          <!-- Social Avatar & Handle Bar -->
+          <div class="px-6 pb-5 pt-3 relative flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex items-end gap-4 relative z-20">
+              <div class="-mt-8 shrink-0 w-16 h-16 rounded-2xl bg-obsidian border-4 border-white shadow-md flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none">
+                  <path d="M12 50L27 14H34L19 50H12Z" fill="#06B6D4" fill-opacity="0.45"/>
+                  <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#FAFAFA"/>
+                  <circle cx="43.5" cy="43.5" r="4" fill="#06B6D4"/>
+                </svg>
+              </div>
+              <div class="pb-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-bold text-base text-obsidian">Afterward AI</span>
+                  <span class="w-4 h-4 rounded-full bg-indigoBrand text-white inline-flex items-center justify-center text-[10px]">✓</span>
+                </div>
+                <div class="text-xs font-mono text-zinc-500">@afterward_ai · afterward.ai</div>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 self-start sm:self-auto">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Social Identity Kit
+            </span>
+          </div>
+        </div>
+
+        <!-- SaaS Dashboard Header Widget Mockup -->
+        <div class="rounded-2xl bg-obsidian border border-zinc-800 p-5 sm:p-6 shadow-xl text-white">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+            <div class="flex items-center gap-3">
+              <!-- Compact App Header Lockup -->
+              <svg viewBox="0 0 64 64" class="w-6 h-6" fill="none">
+                <path d="M12 50L27 14H34L19 50H12Z" fill="#06B6D4" fill-opacity="0.45"/>
+                <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#FAFAFA"/>
+                <circle cx="43.5" cy="43.5" r="4" fill="#06B6D4"/>
+              </svg>
+              <span class="font-display font-bold text-sm tracking-tight">afterward<span class="text-cyanSignal">.ai</span></span>
+              <span class="text-zinc-600">/</span>
+              <span class="text-xs font-mono text-zinc-400 bg-zinc-900 px-2 py-1 rounded-md border border-zinc-800">Q4-Product-Sync</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="hidden sm:inline-block text-[11px] font-mono text-cyanSignal bg-cyanSignal/10 border border-cyanSignal/20 px-2.5 py-0.5 rounded-full">
+                99.4% SYNTHESIZED
+              </span>
+              <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-indigoBrand to-cyanSignal text-[11px] font-bold flex items-center justify-center">
+                AI
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulated Post-Event Intelligence Feed -->
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl bg-charcoal border border-zinc-800/90 p-3.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                <span>ACTION ITEMS EXTRACTED</span>
+                <span class="text-cyanSignal">+04</span>
+              </div>
+              <p class="text-xs text-zinc-200 mt-1.5 leading-relaxed">
+                Auto-dispatched Linear tickets &amp; updated CRM timeline 14s after call completion.
+              </p>
+            </div>
+            <div class="rounded-xl bg-charcoal border border-zinc-800/90 p-3.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                <span>TEMPORAL CONTEXT</span>
+                <span class="text-indigo-400">LINKED</span>
+              </div>
+              <p class="text-xs text-zinc-200 mt-1.5 leading-relaxed">
+                Connected 3 prior architecture decisions to current sprint milestones.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Asset Library -->
+  <section id="assets" class="border-t border-zinc-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-3xl">
+          <span class="text-xs font-mono font-semibold uppercase tracking-widest text-indigoBrand">07 / Asset Library</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-obsidian mt-2">
+            Production Files
+          </h2>
+          <p class="text-zinc-600 mt-3 text-base">
+            Every file below is in this repo, next to this page, and is generated by <code class="font-mono text-xs bg-zinc-200/70 px-1.5 py-0.5 rounded">scripts/build.py</code>. Links work when the page is opened from the <code class="font-mono text-xs bg-zinc-200/70 px-1.5 py-0.5 rounded">brand/</code> folder.
+          </p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <a href="guidelines.md" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-obsidian text-white text-sm font-medium hover:bg-zinc-800 transition-colors">Guidelines</a>
+          <a href="README.md" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-white border border-zinc-300 text-sm font-medium text-obsidian hover:bg-zinc-50 transition-colors">README</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="asset-library"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <svg viewBox="0 0 64 64" class="w-5 h-5" fill="none" aria-hidden="true">
+          <path d="M12 50L27 14H34L19 50H12Z" fill="#4F46E5" fill-opacity="0.35"/>
+          <path d="M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z" fill="#09090B"/>
+          <circle cx="43.5" cy="43.5" r="4" fill="#06B6D4"/>
+        </svg>
+        <span class="font-display font-bold text-sm text-obsidian">afterward.ai</span>
+        <span class="text-xs text-zinc-400 font-mono">Brand Identity &amp; Design System</span>
+      </div>
+      <div class="text-xs text-zinc-500 font-mono">
+        v2.4 · Pure SVG vectors · Fonts: Plus Jakarta Sans, Inter, JetBrains Mono (OFL)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // =========================================================================
+    // 1. LOGO SUITE DEFINITIONS & PURE SVG GENERATOR
+    // =========================================================================
+    const logoDefinitions = [
+      {
+        id: 'primary-horizontal',
+        title: 'Primary Horizontal Lockup',
+        subtitle: 'Monogram + Wordmark · Default navigation, headers, and presentations',
+        filename: 'afterward-ai-primary-horizontal.svg',
+        liveText: true,
+        defaultSurface: 'light',
+        getSvg: (surface) => {
+          const isLight = surface === 'light';
+          const isIndigo = surface === 'indigo';
+          const textPrimary = isLight ? '#09090B' : '#FAFAFA';
+          const domainFill = isIndigo ? '#06B6D4' : (isLight ? '#4F46E5' : '#06B6D4');
+          const echoFill = isIndigo ? '#FAFAFA' : '#06B6D4';
+          const echoOpacity = isIndigo ? '0.35' : (isLight ? '0.32' : '0.42');
+          const ribbonFill = isLight ? 'url(#grad-primary)' : '#FAFAFA';
+          const nodeFill = '#06B6D4';
+
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" fill="none">
+  <defs>
+    <linearGradient id="grad-primary" x1="16" y1="14" x2="64" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <!-- Echo Vector -->
+  <path d="M16 66L33 14H41.5L24.5 66H16Z" fill="${echoFill}" fill-opacity="${echoOpacity}"/>
+  <!-- Primary Forward-Leaning 'A' Ribbon -->
+  <path d="M29 66L46 14H55.5L68 66H58L51 37L39 66H29Z" fill="${ribbonFill}"/>
+  <!-- Catalyst Node -->
+  <circle cx="53.5" cy="57.5" r="4.8" fill="${nodeFill}"/>
+  <!-- Custom Geometric Wordmark -->
+  <text x="84" y="51" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="34" letter-spacing="-1.1" fill="${textPrimary}">afterward<tspan fill="${domainFill}">.ai</tspan></text>
+</svg>`;
+        }
+      },
+      {
+        id: 'stacked-emblem',
+        title: 'Stacked Emblem Lockup',
+        subtitle: 'Centered vertical lockup · Splash screens, cards, and packaging',
+        filename: 'afterward-ai-stacked-emblem.svg',
+        liveText: true,
+        defaultSurface: 'dark',
+        getSvg: (surface) => {
+          const isLight = surface === 'light';
+          const isIndigo = surface === 'indigo';
+          const textPrimary = isLight ? '#09090B' : '#FAFAFA';
+          const subFill = isIndigo ? '#A5F3FC' : (isLight ? '#4F46E5' : '#06B6D4');
+          const echoFill = isIndigo ? '#FAFAFA' : '#06B6D4';
+          const echoOpacity = isIndigo ? '0.35' : (isLight ? '0.32' : '0.45');
+          const ribbonFill = isLight ? 'url(#grad-stacked)' : '#FAFAFA';
+
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" fill="none">
+  <defs>
+    <linearGradient id="grad-stacked" x1="84" y1="18" x2="156" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <!-- Centered Monogram -->
+  <path d="M84 86L106 18H117L95 86H84Z" fill="${echoFill}" fill-opacity="${echoOpacity}"/>
+  <path d="M101 86L123 18H135.5L152 86H139L129.5 48L114 86H101Z" fill="${ribbonFill}"/>
+  <circle cx="133" cy="75" r="6" fill="#06B6D4"/>
+  <!-- Stacked Typography -->
+  <text x="120" y="122" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="28" letter-spacing="-0.8" fill="${textPrimary}">afterward</text>
+  <text x="120" y="142" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="11" letter-spacing="3.5" fill="${subFill}">INTELLIGENCE</text>
+</svg>`;
+        }
+      },
+      {
+        id: 'standalone-monogram',
+        title: 'Geometric "A" Monogram',
+        subtitle: 'Standalone brand mark · App icons, favicons, avatars, and watermarks',
+        filename: 'afterward-ai-monogram.svg',
+        liveText: false,
+        defaultSurface: 'indigo',
+        getSvg: (surface) => {
+          const isLight = surface === 'light';
+          const isIndigo = surface === 'indigo';
+          const echoFill = isIndigo ? '#FAFAFA' : '#06B6D4';
+          const echoOpacity = isIndigo ? '0.38' : (isLight ? '0.35' : '0.45');
+          const ribbonFill = isLight ? 'url(#grad-mono)' : '#FAFAFA';
+
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="grad-mono" x1="22" y1="20" x2="98" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <!-- Echo Vector -->
+  <path d="M22 100L48 20H61L35 100H22Z" fill="${echoFill}" fill-opacity="${echoOpacity}"/>
+  <!-- Forward-Leaning 'A' Ribbon -->
+  <path d="M42 100L68 20H82.5L102 100H86.5L75.5 55L57 100H42Z" fill="${ribbonFill}"/>
+  <!-- Catalyst Node -->
+  <circle cx="79.5" cy="87" r="7.5" fill="#06B6D4"/>
+</svg>`;
+        }
+      },
+      {
+        id: 'wordmark-only',
+        title: 'Wordmark Lockup',
+        subtitle: 'Typographic signature · Co-branding, footers, and tight horizontal spaces',
+        filename: 'afterward-ai-wordmark.svg',
+        liveText: true,
+        defaultSurface: 'light',
+        getSvg: (surface) => {
+          const isLight = surface === 'light';
+          const isIndigo = surface === 'indigo';
+          const textPrimary = isLight ? '#09090B' : '#FAFAFA';
+          const accentFill = isIndigo ? '#06B6D4' : (isLight ? '#4F46E5' : '#06B6D4');
+
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" fill="none">
+  <text x="150" y="47" text-anchor="middle" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="800" font-size="38" letter-spacing="-1.3" fill="${textPrimary}">afterward<tspan fill="${accentFill}">.ai</tspan></text>
+  <!-- Precision Underline Accent -->
+  <rect x="218" y="55" width="38" height="3.5" rx="1.75" fill="#06B6D4"/>
+</svg>`;
+        }
+      }
+    ];
+
+    // Adds an accessible name to every rendered / exported logo
+    function finalSvg(logo, surface) {
+      const label = logo.id === 'standalone-monogram' ? 'Afterward AI monogram' : 'Afterward AI';
+      return logo.getSvg(surface).replace('<svg ', `<svg role="img" aria-label="${label}" `);
+    }
+
+    // Track per-card surface state
+    const cardSurfaces = {};
+    logoDefinitions.forEach(item => {
+      cardSurfaces[item.id] = item.defaultSurface;
+    });
+
+    const surfaceStyles = {
+      light: {
+        bgClass: 'bg-[#FAFAFA]',
+        borderClass: 'border-zinc-200',
+        label: 'Light (#FAFAFA)'
+      },
+      dark: {
+        bgClass: 'bg-[#09090B]',
+        borderClass: 'border-zinc-800',
+        label: 'Dark (#09090B)'
+      },
+      indigo: {
+        bgClass: 'bg-[#4F46E5]',
+        borderClass: 'border-indigo-500',
+        label: 'Indigo (#4F46E5)'
+      }
+    };
+
+    function renderLogoCards() {
+      const grid = document.getElementById('logo-cards-grid');
+      grid.innerHTML = logoDefinitions.map(logo => {
+        const currentSurface = cardSurfaces[logo.id];
+        const style = surfaceStyles[currentSurface];
+        const svgMarkup = finalSvg(logo, currentSurface);
+
+        return `
+          <div class="rounded-2xl bg-white border border-zinc-200/90 shadow-sm overflow-hidden flex flex-col">
+            <!-- Card Header & Per-Card Surface Switcher -->
+            <div class="px-5 py-4 border-b border-zinc-200/80 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display font-bold text-base text-obsidian">${logo.title}</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">${logo.subtitle}</p>
+              </div>
+              <div class="inline-flex rounded-lg bg-zinc-100 p-1 border border-zinc-200/80" role="group" aria-label="Surface theme for ${logo.title}">
+                ${['light', 'dark', 'indigo'].map(surf => `
+                  <button type="button"
+                    onclick="setCardSurface('${logo.id}', '${surf}')"
+                    aria-pressed="${currentSurface === surf}"
+                    class="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium transition-all capitalize ${
+                      currentSurface === surf
+                        ? 'bg-white text-obsidian shadow-sm'
+                        : 'text-zinc-500 hover:text-obsidian'
+                    }">
+                    ${surf}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Interactive Canvas Preview -->
+            <div class="relative h-56 sm:h-64 ${style.bgClass} transition-colors duration-300 flex items-center justify-center p-8 overflow-hidden">
+              <!-- Subtle Dot Grid -->
+              <div class="absolute inset-0 opacity-20 pointer-events-none"
+                style="background-image: radial-gradient(${currentSurface === 'light' ? '#71717A' : '#FFFFFF'} 1px, transparent 1px); background-size: 20px 20px;">
+              </div>
+              <div class="relative z-10 max-w-full flex items-center justify-center transform transition-transform duration-300 hover:scale-[1.03] [&>svg]:max-w-full [&>svg]:h-auto">
+                ${svgMarkup}
+              </div>
+              <span class="absolute bottom-3 left-4 text-[11px] font-mono ${currentSurface === 'light' ? 'text-zinc-400' : 'text-white/50'}">
+                ${style.label}
+              </span>
+            </div>
+
+            <!-- Export Actions Footer -->
+            <div class="px-5 py-3.5 bg-zinc-50/80 border-t border-zinc-200/80 flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-mono text-zinc-500 truncate">${logo.filename.replace('.svg', `-${currentSurface}.svg`)}</span>
+                ${logo.liveText
+                  ? '<span class="shrink-0 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800" title="Uses Plus Jakarta Sans as live text. Use logos/outlined/ for vendors.">LIVE TEXT</span>'
+                  : '<span class="shrink-0 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800" title="Pure geometry, no font dependency">VECTOR</span>'}
+              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button"
+                  onclick="copyLogoSvg('${logo.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-zinc-300 text-xs font-medium text-obsidian hover:bg-zinc-100 active:scale-95 transition-all">
+                  <svg class="w-3.5 h-3.5 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                  </svg>
+                  Copy SVG
+                </button>
+                <button type="button"
+                  onclick="downloadLogoSvg('${logo.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-obsidian text-white text-xs font-medium hover:bg-zinc-800 active:scale-95 transition-all shadow-sm">
+                  <svg class="w-3.5 h-3.5 text-cyanSignal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                  </svg>
+                  Download .SVG
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setCardSurface(logoId, surface) {
+      cardSurfaces[logoId] = surface;
+      renderLogoCards();
+      syncGlobalButtons();
+    }
+
+    // Highlight a global surface only when every card is on it
+    function syncGlobalButtons() {
+      const values = Object.values(cardSurfaces);
+      const shared = values.every(v => v === values[0]) ? values[0] : null;
+      document.querySelectorAll('.global-surface-btn').forEach(btn => {
+        const on = btn.dataset.globalSurface === shared;
+        btn.setAttribute('aria-pressed', String(on));
+        btn.classList.toggle('bg-white', on);
+        btn.classList.toggle('text-obsidian', on);
+        btn.classList.toggle('shadow-sm', on);
+        btn.classList.toggle('text-zinc-600', !on);
+      });
+    }
+
+    function setGlobalSurface(surface) {
+      logoDefinitions.forEach(item => {
+        cardSurfaces[item.id] = surface;
+      });
+      renderLogoCards();
+
+      syncGlobalButtons();
+
+      showToast(`Previewing all lockups on ${surface.charAt(0).toUpperCase() + surface.slice(1)} surface`);
+    }
+
+    function copyLogoSvg(logoId) {
+      const logo = logoDefinitions.find(l => l.id === logoId);
+      if (!logo) return;
+      const svgString = finalSvg(logo, cardSurfaces[logoId]);
+      copyToClipboard(svgString, `Copied ${logo.title} SVG (${cardSurfaces[logoId]} variant)`);
+    }
+
+    function downloadLogoSvg(logoId) {
+      const logo = logoDefinitions.find(l => l.id === logoId);
+      if (!logo) return;
+      const surface = cardSurfaces[logoId];
+      const svgString = finalSvg(logo, surface);
+      const filename = logo.filename.replace('.svg', `-${surface}.svg`);
+      triggerFileDownload(svgString, filename, 'image/svg+xml;charset=utf-8');
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function downloadAllPack() {
+      // One sheet: every lockup on every surface. Each lockup is nested as its own
+      // <svg> (keeps its coordinate system) and gradient ids are namespaced per row.
+      const SURFACE_BG = { light: '#FAFAFA', dark: '#09090B', indigo: '#4F46E5' };
+      const rowH = 220, gap = 30, pad = 40;
+      const sizes = logoDefinitions.map(l => {
+        const m = l.getSvg('light').match(/viewBox="0 0 (\d+) (\d+)"/);
+        return { w: +m[1], h: +m[2] };
+      });
+      const width = pad * 2 + sizes.reduce((a, s) => a + s.w, 0) + gap * (sizes.length - 1);
+      const rows = ['light', 'dark', 'indigo'].map((surface, r) => {
+        let x = pad;
+        const items = logoDefinitions.map((logo, k) => {
+          const { w, h } = sizes[k];
+          const inner = logo.getSvg(surface)
+            .replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '')
+            .replace(/id="grad-/g, `id="${surface}-grad-`).replace(/url\(#grad-/g, `url(#${surface}-grad-`);
+          const el = `<svg x="${x}" y="${r * rowH + (rowH - h) / 2}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
+          x += w + gap;
+          return el;
+        }).join('\n');
+        return `<rect y="${r * rowH}" width="${width}" height="${rowH}" fill="${SURFACE_BG[surface]}"/>\n${items}`;
+      }).join('\n');
+      const sheet = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${rowH * 3}" width="${width}" height="${rowH * 3}" fill="none" role="img" aria-label="Afterward AI master logo sheet">
+<title>Afterward AI master logo sheet</title>
+${rows}
+</svg>`;
+      triggerFileDownload(sheet, 'afterward-ai-master-sheet.svg', 'image/svg+xml;charset=utf-8');
+      showToast('Downloaded afterward-ai-master-sheet.svg');
+    }
+
+    // =========================================================================
+    // 2. COLOR SYSTEM DATA & SWATCH RENDERER
+    // =========================================================================
+    const brandColors = [
+      {
+        name: 'Obsidian',
+        role: 'Primary Dark Canvas & Ink',
+        hex: '#09090B',
+        rgb: '9, 9, 11',
+        cssVar: '--color-obsidian'
+      },
+      {
+        name: 'Slate Charcoal',
+        role: 'Elevated Dark Surfaces',
+        hex: '#18181B',
+        rgb: '24, 24, 27',
+        cssVar: '--color-charcoal'
+      },
+      {
+        name: 'Alabaster',
+        role: 'Primary Light Canvas',
+        hex: '#FAFAFA',
+        rgb: '250, 250, 250',
+        cssVar: '--color-alabaster',
+        border: true
+      },
+      {
+        name: 'Electric Indigo',
+        role: 'Primary Brand Accent',
+        hex: '#4F46E5',
+        rgb: '79, 70, 229',
+        cssVar: '--color-indigo'
+      },
+      {
+        name: 'Signal Cyan',
+        role: 'Catalyst Node & Telemetry',
+        hex: '#06B6D4',
+        rgb: '6, 182, 212',
+        cssVar: '--color-cyan'
+      },
+      {
+        name: 'Violet Pulse',
+        role: 'Gradient Transition Midpoint',
+        hex: '#7C3AED',
+        rgb: '124, 58, 237',
+        cssVar: '--color-violet'
+      },
+      {
+        name: 'Muted Ash',
+        role: 'Secondary UI & Metadata',
+        hex: '#71717A',
+        rgb: '113, 113, 122',
+        cssVar: '--color-ash'
+      }
+    ];
+
+    // WCAG 2.x relative luminance / contrast, computed from the HEX so the
+    // numbers can never drift from the palette.
+    function luminance(hex) {
+      const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map(c => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    function contrastRatio(a, b) {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+    function wcagLabel(ratio) {
+      if (ratio >= 7) return 'AAA';
+      if (ratio >= 4.5) return 'AA';
+      if (ratio >= 3) return 'AA Large';
+      return 'Fail';
+    }
+    function contrastChip(fg, bg, label) {
+      const r = contrastRatio(fg, bg);
+      const verdict = wcagLabel(r);
+      const tone = verdict === 'Fail' ? 'bg-red-50 text-red-700 border-red-200'
+        : verdict === 'AA Large' ? 'bg-amber-50 text-amber-800 border-amber-200'
+        : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border ${tone}" title="${label}: ${r.toFixed(2)}:1">
+        <span class="w-2.5 h-2.5 rounded-sm border border-black/10" style="background:${bg}"></span>${r.toFixed(1)} · ${verdict}</span>`;
+    }
+
+    function renderColorSwatches() {
+      const grid = document.getElementById('color-swatches-grid');
+      const cards = brandColors.map(color => {
+        const lightText = contrastRatio('#FFFFFF', color.hex) >= contrastRatio('#09090B', color.hex);
+        return `
+        <div class="rounded-2xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm flex flex-col">
+          <button type="button"
+            onclick="copyToClipboard('${color.hex}', 'Copied ${color.name} (${color.hex})')"
+            style="background-color: ${color.hex};"
+            aria-label="Copy ${color.name} ${color.hex}"
+            class="h-32 p-4 flex flex-col justify-between text-left cursor-pointer group relative ${color.border ? 'border-b border-zinc-200' : ''}">
+            <span class="flex items-center justify-end w-full">
+              <span class="opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity text-[11px] font-mono px-2 py-0.5 rounded-md ${
+                lightText ? 'bg-white text-obsidian' : 'bg-obsidian text-white'
+              }">Copy HEX</span>
+            </span>
+            <span class="block">
+              <span class="block font-display font-bold text-lg ${lightText ? 'text-white' : 'text-obsidian'}">${color.name}</span>
+              <span class="block text-xs ${lightText ? 'text-white/75' : 'text-obsidian/70'}">${color.role}</span>
+            </span>
+          </button>
+
+          <div class="px-3.5 pt-3 flex flex-wrap gap-1.5 text-[10px] font-mono" aria-label="Contrast as text">
+            ${color.hex !== '#FAFAFA' ? contrastChip(color.hex, '#FAFAFA', 'On Alabaster') : ''}
+            ${color.hex !== '#09090B' ? contrastChip(color.hex, '#09090B', 'On Obsidian') : ''}
+          </div>
+
+          <div class="p-3.5 pt-2 space-y-1.5 text-xs font-mono bg-white">
+            <button type="button" onclick="copyToClipboard('${color.hex}', 'Copied HEX: ${color.hex}')"
+              class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 text-zinc-700 transition-colors">
+              <span class="text-zinc-400">HEX</span>
+              <span class="font-semibold text-obsidian">${color.hex}</span>
+            </button>
+            <button type="button" onclick="copyToClipboard('rgb(${color.rgb})', 'Copied RGB: rgb(${color.rgb})')"
+              class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 text-zinc-700 transition-colors">
+              <span class="text-zinc-400">RGB</span>
+              <span>${color.rgb}</span>
+            </button>
+            <button type="button" onclick="copyToClipboard('var(${color.cssVar})', 'Copied CSS Var: var(${color.cssVar})')"
+              class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 text-zinc-700 transition-colors">
+              <span class="text-zinc-400">VAR</span>
+              <span class="text-indigoBrand truncate ml-2">${color.cssVar}</span>
+            </button>
+          </div>
+        </div>`;
+      });
+
+      // 8th tile: the signature Spectrum gradient
+      const spectrum = 'linear-gradient(90deg, #4F46E5 0%, #7C3AED 55%, #06B6D4 100%)';
+      cards.push(`
+        <div class="rounded-2xl bg-white border border-zinc-200/90 overflow-hidden shadow-sm flex flex-col">
+          <button type="button" onclick="copyToClipboard('${spectrum}', 'Copied Spectrum gradient')"
+            aria-label="Copy Spectrum gradient CSS"
+            style="background: ${spectrum};" class="h-32 p-4 flex flex-col justify-end text-left group">
+            <span class="block font-display font-bold text-lg text-white">Spectrum</span>
+            <span class="block text-xs text-white/80">Signature gradient · hero word &amp; monogram only</span>
+          </button>
+          <div class="p-3.5 space-y-1.5 text-xs font-mono bg-white">
+            <div class="flex items-center justify-between px-2.5 py-1.5 text-zinc-700"><span class="text-zinc-400">0%</span><span>#4F46E5</span></div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 text-zinc-700"><span class="text-zinc-400">55%</span><span>#7C3AED</span></div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 text-zinc-700"><span class="text-zinc-400">100%</span><span>#06B6D4</span></div>
+            <button type="button" onclick="copyToClipboard('var(--gradient-spectrum)', 'Copied CSS Var: var(--gradient-spectrum)')"
+              class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-zinc-100 text-zinc-700 transition-colors">
+              <span class="text-zinc-400">VAR</span><span class="text-indigoBrand truncate ml-2">--gradient-spectrum</span>
+            </button>
+          </div>
+        </div>`);
+      grid.innerHTML = cards.join('');
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE TYPOGRAPHY SANDBOX
+    // =========================================================================
+    const sizeSlider = document.getElementById('type-size-slider');
+    const sizeLabel = document.getElementById('type-size-label');
+    const livePreview = document.getElementById('live-type-preview');
+
+    sizeSlider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      sizeLabel.textContent = `${val}px`;
+      livePreview.style.fontSize = `${val}px`;
+    });
+
+    // Keep pasted text plain so the specimen never inherits foreign styles
+    livePreview.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, text);
+    });
+
+    function setTesterFont(fontKey) {
+      livePreview.classList.remove('font-display', 'font-sans', 'font-mono', 'font-bold', 'font-medium');
+      ['display', 'sans', 'mono'].forEach(key => {
+        const btn = document.getElementById(`btn-font-${key}`);
+        btn.setAttribute('aria-pressed', String(key === fontKey));
+        if (key === fontKey) {
+          btn.classList.add('bg-white', 'text-obsidian', 'shadow-sm');
+          btn.classList.remove('text-zinc-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-obsidian', 'shadow-sm');
+          btn.classList.add('text-zinc-600');
+        }
+      });
+
+      if (fontKey === 'display') {
+        livePreview.classList.add('font-display', 'font-bold');
+      } else if (fontKey === 'sans') {
+        livePreview.classList.add('font-sans', 'font-medium');
+      } else {
+        livePreview.classList.add('font-mono', 'font-medium');
+      }
+    }
+
+    // =========================================================================
+    // 4. CLIPBOARD, DOWNLOAD & TOAST UTILITIES
+    // =========================================================================
+    async function copyToClipboard(text, message) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          // Fallback for file:// pages and older browsers
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (!ok) throw new Error('copy failed');
+        }
+        showToast(message || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Unable to copy automatically — select and copy manually');
+      }
+    }
+
+    function triggerFileDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 bg-obsidian text-white text-xs font-mono px-4 py-3 rounded-xl shadow-xl border border-zinc-800 transform transition-all duration-300 translate-y-2 opacity-0';
+      const dot = document.createElement('span');
+      dot.className = 'w-2 h-2 rounded-full bg-cyanSignal shrink-0';
+      const label = document.createElement('span');
+      label.textContent = message;
+      toast.append(dot, label);
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 5. USAGE: DON'TS, CLEARSPACE & ASSET LIBRARY
+    // =========================================================================
+    const M = {
+      echo: 'M22 100L48 20H61L35 100H22Z',
+      ribbon: 'M42 100L68 20H82.5L102 100H86.5L75.5 55L57 100H42Z',
+      node: [79.5, 87, 7.5],
+    };
+    const markGrad = (id) => `<defs><linearGradient id="${id}" x1="22" y1="20" x2="98" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#4F46E5"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>`;
+    const mark = ({ echo = '#06B6D4', echoOp = 0.35, ribbon = '#FAFAFA', node = '#06B6D4', nodePos = M.node, transform = '' } = {}) =>
+      `<g ${transform ? `transform="${transform}"` : ''}><path d="${M.echo}" fill="${echo}" fill-opacity="${echoOp}"/><path d="${M.ribbon}" fill="${ribbon}"/><circle cx="${nodePos[0]}" cy="${nodePos[1]}" r="${nodePos[2]}" fill="${node}"/></g>`;
+
+    const donts = [
+      { label: 'Rotate or flip the mark', bg: '#FAFAFA',
+        art: markGrad('d1') + mark({ ribbon: 'url(#d1)', transform: 'rotate(-18 60 60)' }) },
+      { label: 'Stretch or squash', bg: '#FAFAFA',
+        art: markGrad('d2') + mark({ ribbon: 'url(#d2)', transform: 'translate(-24 18) scale(1.4 0.7)' }) },
+      { label: 'Use the gradient on dark', bg: '#09090B',
+        art: markGrad('d3') + mark({ ribbon: 'url(#d3)', echoOp: 0.45 }) },
+      { label: 'Recolour the node', bg: '#FAFAFA',
+        art: markGrad('d4') + mark({ ribbon: 'url(#d4)', node: '#F59E0B' }) },
+      { label: 'Move the node to a crossbar', bg: '#09090B',
+        art: `<path d="${M.echo}" fill="#06B6D4" fill-opacity="0.45"/><path d="${M.ribbon}" fill="#FAFAFA"/><rect x="58" y="64" width="34" height="9" rx="2" fill="#06B6D4"/>` },
+      { label: 'Place on busy imagery', bg: 'repeating-linear-gradient(45deg,#4F46E5 0 10px,#06B6D4 10px 20px,#F59E0B 20px 30px)',
+        art: mark({ echo: '#06B6D4', echoOp: 0.35, ribbon: '#09090B' }) },
+    ];
+
+    function renderDonts() {
+      document.getElementById('donts-grid').innerHTML = donts.map(d => `
+        <figure class="rounded-2xl bg-white border border-zinc-200 overflow-hidden shadow-sm">
+          <div class="relative aspect-square flex items-center justify-center" style="background:${d.bg}">
+            <svg viewBox="0 0 120 120" class="w-2/3 h-2/3" fill="none" aria-hidden="true">${d.art}</svg>
+            <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </span>
+          </div>
+          <figcaption class="px-3 py-2.5 text-xs font-medium text-zinc-700 border-t border-zinc-100">${d.label}</figcaption>
+        </figure>`).join('');
+    }
+
+    // Fit the clearspace boundary to the lockup's actual rendered bounds
+    function layoutClearspace() {
+      const art = document.getElementById('cs-art');
+      if (!art || !art.getBBox) return;
+      const b = art.getBBox();
+      const t = art.transform.baseVal.consolidate();
+      const ox = t ? t.matrix.e : 0, oy = t ? t.matrix.f : 0;
+      const cs = 1.5 * 2 * 4.8; // 1.5 × node diameter
+      const ix = ox + b.x, iy = oy + b.y, iw = b.width, ih = b.height;
+      const set = (id, a) => { const el = document.getElementById(id); Object.entries(a).forEach(([k, v]) => el.setAttribute(k, v)); };
+      set('cs-inner', { x: ix, y: iy, width: iw, height: ih });
+      set('cs-outer', { x: ix - cs, y: iy - cs, width: iw + cs * 2, height: ih + cs * 2 });
+      document.getElementById('cs-band').setAttribute('d',
+        `M${ix - cs} ${iy - cs}H${ix + iw + cs}V${iy + ih + cs}H${ix - cs}Z M${ix} ${iy}H${ix + iw}V${iy + ih}H${ix}Z`);
+      set('cs-callout', { x1: ix - cs, x2: ix, y1: iy - cs - 10, y2: iy - cs - 10 });
+      set('cs-callout-label', { x: ix + 6, y: iy - cs - 7 });
+    }
+
+    const assetGroups = [
+      { title: 'Logos', note: 'SVG · 4 lockups × light / dark / indigo', items: [
+        ['Primary horizontal — light', 'logos/svg/afterward-ai-primary-horizontal-light.svg'],
+        ['Primary horizontal — dark', 'logos/svg/afterward-ai-primary-horizontal-dark.svg'],
+        ['Stacked emblem — dark', 'logos/svg/afterward-ai-stacked-emblem-dark.svg'],
+        ['Monogram — indigo', 'logos/svg/afterward-ai-monogram-indigo.svg'],
+        ['Wordmark — light', 'logos/svg/afterward-ai-wordmark-light.svg'],
+        ['Master sheet', 'logos/svg/afterward-ai-master-sheet.svg'],
+        ['Construction figure', 'logos/svg/afterward-ai-construction.svg'],
+        ['All logos folder', 'logos/'],
+      ]},
+      { title: 'Icons', note: 'Favicons, PWA & app icons', items: [
+        ['favicon.ico (16/32/48)', 'icons/favicon.ico'],
+        ['favicon.svg', 'icons/svg/favicon.svg'],
+        ['Adaptive favicon (light/dark)', 'icons/svg/favicon-adaptive.svg'],
+        ['Apple touch icon 180', 'icons/png/apple-touch-icon.png'],
+        ['App icon — macOS dark 1024', 'icons/png/app-icon-macos-dark-1024.png'],
+        ['App icon — iOS primary 1024', 'icons/png/app-icon-ios-primary-1024.png'],
+        ['App Store (full-bleed) 1024', 'icons/png/app-icon-ios-primary-fullbleed-1024.png'],
+        ['site.webmanifest', 'icons/site.webmanifest'],
+      ]},
+      { title: 'Social', note: 'Avatar, X header, link preview', items: [
+        ['Avatar 400 (PNG)', 'social/png/afterward-ai-avatar-400.png'],
+        ['Avatar 400 (SVG)', 'social/svg/afterward-ai-avatar-400.svg'],
+        ['X banner 1500×500', 'social/svg/afterward-ai-x-banner-1500x500.svg'],
+        ['OG image 1200×630', 'social/svg/afterward-ai-og-image-1200x630.svg'],
+      ]},
+      { title: 'Tokens', note: 'Colour, type, radius, gradients', items: [
+        ['tokens.css', 'tokens/tokens.css'],
+        ['tokens.scss', 'tokens/tokens.scss'],
+        ['tokens.json (W3C DTCG)', 'tokens/tokens.json'],
+        ['tailwind.preset.js', 'tokens/tailwind.preset.js'],
+        ['AfterwardBrand.swift', 'tokens/AfterwardBrand.swift'],
+        ['Fonts & licences', 'fonts/README.md'],
+      ]},
+    ];
+
+    function renderAssetLibrary() {
+      document.getElementById('asset-library').innerHTML = assetGroups.map(g => `
+        <div class="rounded-2xl bg-alabaster border border-zinc-200 p-5">
+          <h3 class="font-display font-bold text-base text-obsidian">${g.title}</h3>
+          <p class="text-xs text-zinc-500 mt-0.5 mb-3">${g.note}</p>
+          <ul class="space-y-0.5">
+            ${g.items.map(([label, href]) => `
+              <li>
+                <a href="${href}" ${href.endsWith('/') ? '' : 'download'} class="group flex items-center justify-between gap-2 px-2 py-1.5 -mx-2 rounded-lg text-sm text-zinc-700 hover:bg-white hover:text-obsidian transition-colors">
+                  <span class="truncate">${label}</span>
+                  <span class="shrink-0 font-mono text-[10px] text-zinc-400 group-hover:text-indigoBrand">${href.endsWith('/') ? 'OPEN' : href.split('.').pop().toUpperCase()}</span>
+                </a>
+              </li>`).join('')}
+          </ul>
+        </div>`).join('');
+    }
+
+    // Initialize sections on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLogoCards();
+      syncGlobalButtons();
+      renderColorSwatches();
+      renderDonts();
+      renderAssetLibrary();
+      layoutClearspace();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutClearspace);
+    });
+  </script>
+</body>
+</html>

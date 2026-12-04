@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" width="360" height="180" fill="none" role="img" aria-label="Afterward AI construction figure">
+<title>Afterward AI construction figure</title>
+<defs><linearGradient id="aw-fig-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+<rect width="360" height="180" rx="12" fill="#18181B"/>
+<line x1="20" y1="30" x2="340" y2="30" stroke="#27272A" stroke-dasharray="4 4"/>
+<line x1="20" y1="150" x2="340" y2="150" stroke="#27272A" stroke-dasharray="4 4"/>
+<line x1="95" y1="15" x2="45" y2="165" stroke="#4F46E5" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+<line x1="132" y1="15" x2="82" y2="165" stroke="#06B6D4" stroke-opacity="0.35" stroke-dasharray="3 3"/>
+<path d="M52 150L102 30H123L73 150H52Z" fill="#06B6D4" fill-opacity="0.32"/>
+<path d="M86 150L136 30H162L196 150H169L149 74L115 150H86Z" fill="url(#aw-fig-grad)"/>
+<circle cx="155" cy="129" r="12" fill="#06B6D4"/>
+<text x="212" y="102" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="28" letter-spacing="-0.8" fill="#FAFAFA">afterward</text>
+<text x="213" y="130" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="600" font-size="14" letter-spacing="2" fill="#06B6D4">INTELLIGENCE</text>
+</svg>
