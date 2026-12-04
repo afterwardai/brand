@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Confirm cleanup proposed</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=JetBrains+Mono:wght@400;500&family=Jersey+15&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1280px; height: 860px; position: relative;">
+<div class="win" style="filter: brightness(.9);">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="All workspaces" theme="{{theme}}" hint-size="236px,860px"></dc-import></div>
+<div class="main"><div class="bar"><span class="t">All workspaces</span></div></div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,.28); display: grid; place-items: center;">
+<div class="card" style="width: 520px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 0 0 1px var(--border), 0 24px 60px -12px rgba(0,0,0,.4); border-radius: 20px;">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<h2 style="font: 600 20px/26px var(--sans); letter-spacing: -0.4px;">Remove 7 workspaces?</h2>
+<p class="muted" style="font-size: 14px; line-height: 20px;">They go to the Trash, so you can put them back. Build folders inside them are deleted, and the next build recreates them.</p>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px;"><span class="px" style="font-size: 64px;">27</span><span class="px" style="font-size: 24px; color: var(--muted-foreground);">GB</span><span class="muted" style="font-size: 13px; margin-left: 8px;">comes back to you</span></div>
+<div style="border-radius: 12px; background: var(--muted); overflow: hidden;">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="4">
+<div class="row" style="padding: 9px 14px;"><span class="dot blue"></span><span class="grow n" style="font-weight: 500;">{{i.name}}</span><span class="cap">{{i.why}}</span><span class="num" style="width: 60px;">{{i.size}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted-foreground);"><span class="dot ok"></span>Nothing here has unsaved work. 2 workspaces with changes are left out.</div>
+<div style="display: flex; justify-content: flex-end; gap: 10px;"><button class="btn btn-o btn-lg">Cancel</button><button class="btn btn-d btn-lg">Remove 27 GB</button></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme || '', items: [
+{ name: 'refactor-auth', why: 'PR #405 merged', size: '11 GB' },
+{ name: 'feat-search-index', why: 'PR #412 merged', size: '8.6 GB' },
+{ name: 'experiment-graphql', why: 'Merged', size: '2.9 GB' },
+{ name: 'chore-deps-update', why: 'PR #431 closed', size: '1.4 GB' },
+{ name: '3 more', why: 'All merged', size: '3.1 GB' }
+] };
+}
+}
+</script>
+</body>
+</html>

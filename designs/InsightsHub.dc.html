@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insights hub</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Insights" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Insights</span><span class="sp"></span><span class="pill">Last 30 days</span><span class="pill">Compare to previous period</span><button class="btn btn-g">Customize metrics</button></div>
+<div class="tabs"><span>Cost</span><span class="on">Speed</span><span>Reliability</span><span>Context</span><span>Advisor</span></div>
+<div style="flex: 1; min-height: 0; display: flex;">
+<div style="flex: 1; min-width: 0; padding: 16px 24px 24px 32px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+<div class="card kpi" style="padding-bottom: 12px; box-shadow: {{k.ring}};"><div class="l"><span>{{k.label}}</span><span class="delta {{k.tone}}">{{k.delta}}</span></div><div class="v" style="font-size: 24px;">{{k.value}}</div><div class="p">{{k.prior}}</div></div>
+</sc-for>
+</div>
+<div class="card" style="padding: 16px 20px 12px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Time to first edit</span><div style="display: flex; gap: 12px; align-items: center;"><span class="legend"><span><i class="dot" style="background: var(--a-claude)"></i>Claude Code</span><span><i class="dot" style="background: var(--a-codex)"></i>Codex</span><span><i class="dot" style="background: var(--a-conductor)"></i>Conductor</span></span><div class="seg"><span class="on">By agent</span><span>By task</span></div></div></div>
+<svg viewBox="0 0 700 170" preserveAspectRatio="none" style="width: 100%; height: 170px;" role="img" aria-label="Time to first edit over 30 days by agent, with the previous period dashed">
+<g stroke="var(--border)"><line x1="0" y1="30" x2="700" y2="30"></line><line x1="0" y1="90" x2="700" y2="90"></line><line x1="0" y1="150" x2="700" y2="150"></line></g>
+<line x1="470" y1="8" x2="470" y2="160" stroke="var(--reclaim)" stroke-dasharray="2 4"></line>
+<polyline points="{{prev}}" fill="none" stroke="var(--muted-foreground)" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"></polyline>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="3"><polyline points="{{l.p}}" fill="none" stroke="{{l.c}}" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></sc-for>
+</svg>
+<span class="cap">Dotted line: Nov 23, CLAUDE.md edited in api-server. Dashed: the 30 days before.</span>
+</div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div class="th"><span style="flex: 1;">By agent</span><span style="width: 90px; text-align: right;">Sessions</span><span style="width: 100px; text-align: right;">First edit</span><span style="width: 100px; text-align: right;">Turn p95</span><span style="width: 100px; text-align: right;">Failures</span><span style="width: 100px; text-align: right;">Cost</span></div>
+<div class="list"><sc-for list="{{agents}}" as="a" hint-placeholder-count="4"><div class="row" style="padding: 9px 16px;"><span class="grow" style="display: flex; align-items: center; gap: 8px; font-weight: 500;"><i class="dot" style="background: {{a.c}};"></i>{{a.n}}</span><span class="num" style="width: 90px;">{{a.s}}</span><span class="num" style="width: 100px;">{{a.f}}</span><span class="num" style="width: 100px;">{{a.t}}</span><span class="num" style="width: 100px;">{{a.x}}</span><span class="num" style="width: 100px;">{{a.k}}</span></div></sc-for></div>
+</div>
+</div>
+<div class="inspector" style="width: 330px;">
+<div><h2 style="font: 600 15px/20px var(--sans);">Worth changing</h2><p class="muted" style="font-size: 12px; line-height: 17px; margin-top: 2px;">From your last 30 days. Open the Advisor tab for the full picture.</p></div>
+<sc-for list="{{tips}}" as="t" hint-placeholder-count="3"><div style="background: var(--muted); border-radius: 12px; padding: 12px 14px;"><div style="display: flex; justify-content: space-between; gap: 8px;"><span class="n" style="font-weight: 600;">{{t.h}}</span><span class="tag {{t.tone}}" style="flex: none;">{{t.save}}</span></div><div class="muted" style="font-size: 12px; line-height: 17px; margin-top: 3px;">{{t.b}}</div></div></sc-for>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px;"><button class="btn btn-t" style="justify-content: center;">Apply the 2 safe changes</button><button class="btn btn-o" style="justify-content: center;">Set a budget</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const seed = function (i, k) { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+const line = function (k, base, falloff) { const p = []; for (let i = 0; i < 30; i++) { const v = base - i * falloff + (seed(i, k) - 0.5) * 0.18; p.push((i * 24.1).toFixed(0) + ',' + (160 - Math.max(0.08, Math.min(0.95, v)) * 140).toFixed(0)); } return p.join(' '); };
+const K = function (label, value, prior, delta, tone, on) { return { label: label, value: value, prior: prior, delta: delta, tone: tone, ring: on ? '0 0 0 2px var(--primary)' : 'var(--shadow-card)' }; };
+return { theme: this.props.theme || '',
+prev: line(9, 0.62, 0.002),
+lines: [ { p: line(1, 0.6, 0.009), c: 'var(--a-claude)' }, { p: line(2, 0.5, 0.004), c: 'var(--a-codex)' }, { p: line(3, 0.42, 0.003), c: 'var(--a-conductor)' } ],
+kpis: [ K('Time to first edit', '4.8 min', 'vs. 6.9 prior', '−30%', 'up', true), K('Turn time p95', '58 s', 'vs. 63 s prior', '−8%', 'up'), K('Session length', '34 min', 'vs. 38 min prior', '−11%', 'up'), K('Output speed', '71 tok/s', 'vs. 78 prior', '−9%', 'dn'), K('Useful turns', '78%', 'vs. 75% prior', '+3 pts', 'up') ],
+agents: [
+{ c: 'var(--a-claude)', n: 'Claude Code', s: '212', f: '4.1 min', t: '52 s', x: '10.9%', k: '$284.10' },
+{ c: 'var(--a-codex)', n: 'Codex', s: '144', f: '5.9 min', t: '71 s', x: '12.7%', k: '$68.90' },
+{ c: 'var(--a-conductor)', n: 'Conductor', s: '38', f: '5.2 min', t: '60 s', x: '6.1%', k: '$14.70' },
+{ c: 'var(--a-pi)', n: 'Pi', s: '27', f: '7.8 min', t: '88 s', x: '4.0%', k: '$3.60' }
+],
+tips: [
+{ h: 'Send docs to Pi', b: 'Same merged rate as Claude Code at a fifth of the cost.', save: '$18 a month', tone: 'blue' },
+{ h: 'Remove the linear MCP server', b: 'Adds 3.8K tokens to every session and was never called.', save: '$9 a month', tone: 'blue' },
+{ h: 'Start fresh at 70% context', b: 'Long sessions cost 2.3× as much and finish less often.', save: '$18 a month', tone: 'amber' }
+] };
+}
+}
+</script>
+</body>
+</html>

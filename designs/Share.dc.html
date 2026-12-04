@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share with redaction</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px; position: relative;">
+<div class="win" style="filter: brightness(.9);">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Traces" h="900" theme="{{theme}}" hint-size="236px,900px"></dc-import></div>
+<div class="main"><div class="bar"><span class="t">Fix billing retry for failed invoices</span></div></div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,.28); display: grid; place-items: center;">
+<div class="card" style="width: 880px; padding: 0; border-radius: 20px; box-shadow: 0 0 0 1px var(--border), 0 24px 60px -12px rgba(0,0,0,.4); overflow: hidden; display: flex; flex-direction: column;">
+<div style="padding: 24px 28px 16px; display: flex; flex-direction: column; gap: 6px;"><h2 style="font: 600 20px/26px var(--sans); letter-spacing: -0.4px;">Share this trace</h2><p class="muted" style="font-size: 13px; line-height: 19px; max-width: 70ch;">Nothing leaves your Mac until you press Export. AI Keeper found 6 things that look private and hid them. Review them first.</p></div>
+<div style="display: flex; border-top: 1px solid var(--border);">
+<div style="flex: 1; min-width: 0; padding: 8px 0; border-right: 1px solid var(--border);">
+<div style="padding: 8px 28px;"><span class="sec" style="font-size: 13px;">Hidden before sharing</span></div>
+<div class="list">
+<sc-for list="{{found}}" as="f" hint-placeholder-count="6"><div class="row" style="padding: 8px 28px;"><span class="tag {{f.tone}}" style="width: 84px; justify-content: center;">{{f.kind}}</span><span class="code grow" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{f.preview}}</span><span class="cap">{{f.n}}</span><span class="switch on"></span></div></sc-for>
+</div>
+</div>
+<div style="width: 300px; flex: none; padding: 16px 28px; display: flex; flex-direction: column; gap: 14px;">
+<span class="sec" style="font-size: 13px;">Who can see it</span>
+<sc-for list="{{vis}}" as="v" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: {{v.bg}};"><i class="dot {{v.dot}}" style="margin-top: 5px;"></i><div><div class="n" style="font-weight: 600;">{{v.t}}</div><div class="muted" style="font-size: 12px; line-height: 16px;">{{v.s}}</div></div></div></sc-for>
+<div class="kv" style="margin-top: 4px;"><span>Messages</span><span>184</span></div><div class="kv"><span>Files included</span><span>3 of 3</span></div>
+</div>
+</div>
+<div style="padding: 16px 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;"><span class="muted" style="font-size: 12px;">Also available: Markdown file, JSONL, or a private link on your own server.</span><div style="display: flex; gap: 10px;"><button class="btn btn-o btn-lg">Cancel</button><button class="btn btn-p btn-lg">Export redacted copy</button></div></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme || '',
+found: [
+{ kind: 'API key', tone: 'red', preview: 'sk-ant-…••••••••••3f9a', n: '2 places' },
+{ kind: 'Token', tone: 'red', preview: 'ghp_••••••••••••••••c1d2', n: '1 place' },
+{ kind: 'Database', tone: 'amber', preview: 'postgres://billing:••••@localhost/billing_dev', n: '3 places' },
+{ kind: 'Email', tone: 'amber', preview: 'a•••@example.com', n: '4 places' },
+{ kind: 'Home path', tone: 'gray', preview: '/Users/•••••/Developer/api-server', n: '41 places' },
+{ kind: 'Host', tone: 'gray', preview: '10.0.4.•••', n: '2 places' }
+],
+vis: [
+{ t: 'Only me', s: 'Saved as a file you can send yourself.', dot: 'blue', bg: 'var(--primary-tint)' },
+{ t: 'People with the file', s: 'Anyone you send the export to.', dot: 'gray', bg: 'transparent' },
+{ t: 'My team server', s: 'Upload to a server you run. Off until you add one.', dot: 'gray', bg: 'transparent' }
+] };
+}
+}
+</script>
+</body>
+</html>

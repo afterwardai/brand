@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview proposed</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=JetBrains+Mono:wght@400;500&family=Jersey+15&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1280px; height: 860px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Overview" theme="{{theme}}" hint-size="236px,860px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Overview</span><span class="sp"></span><span class="s">Scanned 4 minutes ago</span><button class="btn btn-g">Rescan</button></div>
+<div class="body">
+<div style="display: flex; align-items: flex-end; gap: 40px;">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span class="muted" style="font-size: 14px;">You can get back</span>
+<div style="display: flex; align-items: baseline; gap: 10px;"><span class="px" style="font-size: 112px; color: var(--foreground);">108</span><span class="px" style="font-size: 36px; color: var(--muted-foreground);">GB</span></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom: 6px;">
+<p class="muted" style="font-size: 14px; line-height: 20px; max-width: 46ch;">Mostly build output. The largest is api-server/target at 38 GB, and your next build recreates it.</p>
+<div style="display: flex; gap: 10px; align-items: center;">
+<button class="btn btn-p btn-lg">Clean build folders · 64 GB</button>
+<button class="btn btn-t btn-lg">Review 7 deprecated</button>
+</div>
+</div>
+</div>
+<div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Where your space goes</span><span class="cap">382 GB used · 612 GB free · measured 3 hours ago</span></div>
+<div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px;">
+<span style="flex: 318; background: var(--primary);"></span><span style="flex: 96; background: var(--merged);"></span><span style="flex: 31; background: #5AA0F0;"></span><span style="flex: 22; background: var(--pixel-off);"></span><span style="flex: 18; background: var(--foreground); opacity: .7;"></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;">
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 2px;"><span style="display: flex; align-items: center; gap: 6px; font-weight: 600;"><span class="dot" style="background: {{p.color}};"></span>{{p.name}}</span><span class="cap">{{p.size}}</span></div>
+</sc-for>
+</div>
+</div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div style="padding: 16px 20px 8px; display: flex; justify-content: space-between;"><span class="sec">Biggest items</span><span class="cap">Sorted by size</span></div>
+<div class="list">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<div class="row">
+<div class="ichip {{it.tone}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="{{it.d}}"></path></svg></div>
+<div class="grow"><div class="n">{{it.name}} <span class="mono muted" style="font-weight: 400;">{{it.path}}</span></div><div class="d">{{it.why}}</div></div>
+<div style="width: 90px;"><div class="num">{{it.size}}</div><div class="cap" style="text-align: right;">{{it.pct}}</div></div>
+<button class="btn btn-o" style="width: 74px; justify-content: center;">{{it.action}}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+renderVals() {
+const box = 'M2.5 5.5 8 2.5l5.5 3v5L8 13.5l-5.5-3v-5ZM2.5 5.5 8 8.5l5.5-3M8 8.5v5';
+const trash = 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8';
+return {
+theme: this.props.theme || '',
+parts: [
+{ name: 'Developer', size: '318 GB', color: 'var(--primary)' },
+{ name: 'Library', size: '96 GB', color: 'var(--merged)' },
+{ name: 'Tool folders', size: '31 GB', color: '#5AA0F0' },
+{ name: 'Your files', size: '22 GB', color: 'var(--pixel-off)' },
+{ name: 'Applications', size: '18 GB', color: 'var(--foreground)' }
+],
+items: [
+{ name: 'target', path: '~/Developer/api-server', why: 'Build output. Safe to delete; the next build recreates it.', size: '214 GB', pct: '56% of disk', action: 'Clean', tone: 'amber', d: trash },
+{ name: 'data', path: '~/Library/Group Containers/orbstack', why: 'OrbStack images and Linux VMs. Docker prune frees unused ones.', size: '62 GB', pct: '16% of disk', action: 'Prune', tone: 'violet', d: box },
+{ name: '.claude', path: '~/Developer/api-server', why: 'Claude Code sessions, worktrees and history.', size: '38 GB', pct: '10% of disk', action: 'Explore', tone: 'blue', d: box },
+{ name: 'Application Support', path: '~/Library', why: 'App databases, downloads and settings.', size: '27 GB', pct: '7% of disk', action: 'Explore', tone: '', d: box },
+{ name: '.cache', path: '~', why: 'Tool and model caches. Rebuilt on demand.', size: '9.8 GB', pct: '3% of disk', action: 'Clean', tone: 'amber', d: trash }
+]
+};
+}
+}
+</script>
+</body>
+</html>

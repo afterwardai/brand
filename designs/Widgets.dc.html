@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Widgets and Spotlight</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.wg{background:var(--card);border-radius:22px;box-shadow:var(--shadow-card);padding:16px;display:flex;flex-direction:column;gap:6px;corner-shape:squircle}.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center}.ring span{width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:600 15px/1 var(--sans);font-variant-numeric:tabular-nums}.blk2{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--muted);font-size:13px}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 760px; padding: 36px 48px; display: flex; flex-direction: column; gap: 22px;">
+<div style="max-width: 860px;"><h1 style="font: 600 24px/30px var(--sans); letter-spacing: -0.6px;">Widgets, Spotlight and Shortcuts</h1><p class="muted" style="font-size: 14px; line-height: 20px; margin-top: 4px;">The same three facts, without opening the app. Every widget is one tap to its action, and every action is also a Shortcuts step.</p></div>
+<div style="display: flex; gap: 28px; align-items: flex-start;">
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Small · disk</span>
+<div class="wg" style="width: 170px; height: 170px; justify-content: space-between;"><div style="display: flex; align-items: center; gap: 6px;"><span class="ichip green" style="width: 22px; height: 22px; border-radius: 7px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 13px; height: 13px;"><path d="M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8"></path></svg></span><span class="cap">Reclaim</span></div><div><div style="display: flex; align-items: baseline; gap: 4px;"><span class="px" style="font-size: 40px;">28.0</span><span class="px muted" style="font-size: 15px;">GB</span></div><div class="cap">safe to clear</div></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Small · spend</span>
+<div class="wg" style="width: 170px; height: 170px; align-items: center; justify-content: center; gap: 8px;"><div class="ring" style="background: conic-gradient(var(--primary) 0 63%, var(--pixel-off) 63% 100%);"><span>$25</span></div><div class="cap">63% of $40 today</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Medium · this week</span>
+<div class="wg" style="width: 360px; height: 170px; gap: 10px;"><div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="cap">Spend this week</span><span style="font: 600 18px/22px var(--sans); letter-spacing: -0.4px;">$142</span></div><div class="stack" style="height: 76px;"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><div class="col" style="height: {{d.h}}%;"><i style="flex: 1; background: {{d.c}};"></i></div></sc-for></div><div style="display: flex; justify-content: space-between;" class="cap"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Medium · running</span>
+<div class="wg" style="width: 360px; height: 170px; gap: 8px;"><div style="display: flex; justify-content: space-between;"><span class="cap">Running now</span><span class="cap">5 agents</span></div><sc-for list="{{run}}" as="r" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 8px; font-size: 13px;"><i class="dot {{r.d}}"></i><span style="flex: 1; font-weight: 600;">{{r.n}}</span><span class="muted">{{r.s}}</span></div></sc-for></div></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; flex: 1; min-height: 0;">
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Spotlight</span>
+<div class="sheet" style="padding: 14px; display: flex; flex-direction: column; gap: 10px; border-radius: 18px;">
+<div style="display: flex; align-items: center; gap: 10px; padding: 4px 6px 10px; border-bottom: 1px solid var(--border);"><svg class="i muted" viewBox="0 0 16 16" aria-hidden="true" style="width: 20px; height: 20px;"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.5 10.5 14 14"></path></svg><span style="font: 400 20px/26px var(--sans);">reclaim</span></div>
+<sc-for list="{{spot}}" as="s" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 12px; padding: 8px 8px; border-radius: 10px; background: {{s.bg}};"><span class="ichip {{s.c}}" style="width: 30px; height: 30px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{s.d}}"></path></svg></span><div style="flex: 1;"><div style="font-weight: 600;">{{s.n}}</div><div class="cap">{{s.t}}</div></div><span class="cap">{{s.k}}</span></div></sc-for>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Shortcuts actions</span>
+<div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+<div class="blk2"><span class="ichip green" style="width: 26px; height: 26px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8"></path></svg></span><span style="flex: 1;"><b style="font-weight: 600;">Reclaim space</b> from <span class="tag green">Rebuildable</span> <span class="tag violet">On a remote</span></span></div>
+<div class="blk2"><span class="ichip blue" style="width: 26px; height: 26px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13V8M8 13V3M12.5 13V6"></path></svg></span><span style="flex: 1;"><b style="font-weight: 600;">Get spend</b> for <span class="tag blue">Today</span> by <span class="tag gray">Agent</span></span></div>
+<div class="blk2"><span class="ichip violet" style="width: 26px; height: 26px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h3l2-4.5 3 9 2-4.5h3"></path></svg></span><span style="flex: 1;"><b style="font-weight: 600;">Pause alerts</b> for <span class="tag gray">1 hour</span></span></div>
+<div class="muted" style="font-size: 12px; line-height: 17px;">Example: every weekday at 6 pm, reclaim space, then show a notification with the GB freed.</div>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+const hs = [46, 62, 38, 80, 100, 34, 56];
+return { theme: this.props.theme || '',
+days: hs.map(function (h, i) { return { h: h, c: i === 4 ? 'var(--primary)' : 'var(--primary-tint)' }; }),
+run: [{ n: 'ai-keeper', s: 'working', d: 'blue' }, { n: 'objective-ptolemy', s: 'waiting', d: 'amber' }, { n: 'onboarding-ux', s: 'idle', d: 'gray' }],
+spot: [
+{ bg: 'var(--selected)', c: 'green', d: 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8', n: 'Reclaim 28.0 GB', t: 'AI Keeper · Moves safe items to Trash', k: '↵' },
+{ bg: 'transparent', c: 'blue', d: 'M3.5 13V8M8 13V3M12.5 13V6', n: 'Open Cleanup', t: 'AI Keeper', k: '' },
+{ bg: 'transparent', c: 'violet', d: 'M3 4h10M3 8h10M3 12h6', n: 'reclaim-docker-cache', t: 'Session · Claude Code · yesterday', k: '' }
+] };
+}
+}
+</script>
+</body>
+</html>

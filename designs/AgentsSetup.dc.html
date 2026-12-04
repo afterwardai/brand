@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agents setup</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Agents" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Agents</span><span class="sp"></span><button class="btn btn-o">Pause all</button><button class="btn btn-p">Add agent</button></div>
+<div class="tabs"><span class="on">Tools</span><span>Skills</span><span>MCP servers</span><span>Hooks</span><span>Budgets</span></div>
+<div style="flex: 1; min-height: 0; display: flex;">
+<div style="flex: 1; min-width: 0; padding: 16px 24px 24px 32px; display: flex; flex-direction: column; gap: 14px;">
+<div class="card" style="overflow: hidden;">
+<div class="th"><span style="flex: 1;">Agent</span><span style="width: 90px;">State</span><span style="width: 80px; text-align: right;">Running</span><span style="width: 90px; text-align: right;">Spend today</span><span style="width: 160px;">Daily budget</span><span style="width: 60px;">On</span></div>
+<div class="list"><sc-for list="{{tools}}" as="t" hint-placeholder-count="5"><div class="row {{t.cls}}" style="padding: 10px 16px;"><img class="tool" src="{{t.logo}}" alt="" style="width: 26px; height: 26px; border-radius: 7px;"><div class="grow"><div class="n">{{t.n}}</div><div class="d">{{t.s}}</div></div><span style="width: 90px;"><span class="tag {{t.tone}}">{{t.st}}</span></span><span class="num" style="width: 80px;">{{t.run}}</span><span class="num" style="width: 90px;">{{t.spend}}</span><span style="width: 160px; display: flex; flex-direction: column; gap: 4px;"><span class="cap">{{t.b}}</span><span class="bar2"><i style="width: {{t.w}}%; background: {{t.bar}};"></i></span></span><span style="width: 60px;"><span class="switch {{t.on}}"></span></span></div></sc-for></div>
+</div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div style="padding: 14px 20px 6px; display: flex; justify-content: space-between;"><div><div class="sec">Guardrails</div><div class="cap">Applied to every agent through its own config</div></div></div>
+<div class="list"><sc-for list="{{rules}}" as="r" hint-placeholder-count="4"><div class="row" style="padding: 9px 20px;"><div class="grow"><div class="n" style="font-weight: 500;">{{r.t}}</div><div class="d">{{r.s}}</div></div><span class="cap">{{r.sc}}</span><span class="switch {{r.on}}"></span></div></sc-for></div>
+</div>
+</div>
+<div class="inspector" style="width: 320px;">
+<div style="display: flex; flex-direction: column; gap: 6px;"><h2 style="font: 600 17px/22px var(--sans); letter-spacing: -0.3px;">Claude Code</h2><div style="display: flex; gap: 6px;"><span class="tag blue">3 running</span><span class="tag amber">1 needs you</span></div></div>
+<div><span class="sec" style="font-size: 13px;">Set up on this Mac</span><div class="kv"><span>Version</span><span>2.1</span></div><div class="kv"><span>Skills</span><span>14 loaded, 3 never used</span></div><div class="kv"><span>MCP servers</span><span>github, linear, postgres</span></div><div class="kv"><span>Hooks</span><span>2 on tool use</span></div><div class="kv"><span>Permissions</span><span>Ask before shell</span></div></div>
+<div style="background: var(--reclaim-tint); border-radius: 12px; padding: 12px 14px; font-size: 12px; line-height: 17px;"><b style="color: var(--reclaim-text);">linear</b> was never called in 60 days and adds 3.8K tokens to every session.</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px;"><button class="btn btn-o" style="justify-content: center;">Turn off linear</button><button class="btn btn-o" style="justify-content: center;">Open config folder</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const C = './assets/23c446a19ddd520d59a524f212efc500.png', K = './assets/91614f9eea579249b762811368379378.png', X = './assets/07d8c2f9ab3c694328bd3b9f9a972abc.png', S = './assets/81ac8e4b5c869d26143d6f0bb1aa90b3.png';
+const T = function (logo, n, s, st, tone, run, spend, b, w, bar, cls) { return { logo: logo, n: n, s: s, st: st, tone: tone, run: run, spend: spend, b: b, w: w, bar: bar, on: 'on', cls: cls || '' }; };
+return { theme: this.props.theme || '',
+tools: [
+T(C, 'Claude Code', 'Version 2.1 · 14 skills', 'Active', 'blue', '3', '$17.10', '$17.10 of $20', 85, 'var(--reclaim)', 'sel'),
+T(X, 'Codex', 'Version 0.9 · 6 skills', 'Active', 'blue', '1', '$5.64', '$5.64 of $10', 56, 'var(--primary)'),
+T(K, 'Conductor', 'Version 0.4 · 9 workspaces', 'Idle', 'gray', '1', '$1.90', 'No budget', 0, 'var(--primary)'),
+T(S, 'Superset', 'Version 1.2 · 4 workspaces', 'Idle', 'gray', '0', '$0.00', 'No budget', 0, 'var(--primary)')
+],
+rules: [
+{ t: 'Stop an agent that is idle for 30 minutes', s: 'Frees its worktree for cleanup', sc: 'All agents', on: 'on' },
+{ t: 'Ask before any session spends more than $10', s: 'Pauses the session and notifies you', sc: 'All agents', on: 'on' },
+{ t: 'Block shell commands that touch production databases', s: 'Matches the hosts you list', sc: 'Claude Code, Codex', on: 'on' },
+{ t: 'Remove a workspace after its PR merges', s: 'Moves it to the Trash after 24 hours', sc: 'All agents', on: '' }
+] };
+}
+}
+</script>
+</body>
+</html>

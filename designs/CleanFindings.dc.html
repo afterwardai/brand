@@ -1,0 +1,82 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup findings</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.ak a{color:var(--primary-text);text-decoration:none}.ak a:hover{text-decoration:underline}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px; padding: 40px 48px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 820px;">
+<h1 style="font: 600 30px/36px var(--sans); letter-spacing: -0.8px;">Cleanup should answer one question: what happens if I lose this?</h1>
+<p class="muted" style="font-size: 15px; line-height: 22px;">Today's tab shows a size and a Safe or Check first chip. It never says why, never shows the whole disk, and deleting is final. Here is what the best storage tools do, and what we take from each.</p>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr); gap: 20px; flex: 1; min-height: 0;">
+<div class="card" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;">
+<span class="sec">Where Cleanup falls short now</span>
+<sc-for list="{{gaps}}" as="g" hint-placeholder-count="6">
+<div style="display: flex; gap: 12px;"><span class="ichip red" style="width: 26px; height: 26px; border-radius: 8px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 14px; height: 14px;"><path d="M4 4l8 8M12 4l-8 8"></path></svg></span><div><div style="font-weight: 600;">{{g.h}}</div><div class="muted" style="font-size: 12px; line-height: 17px;">{{g.t}}</div></div></div>
+</sc-for>
+</div>
+<div class="card" style="overflow: hidden; display: flex; flex-direction: column;">
+<div style="padding: 22px 24px 10px;"><span class="sec">What the best tools do</span></div>
+<div class="list" style="flex: 1;">
+<sc-for list="{{refs}}" as="r" hint-placeholder-count="5">
+<div class="row" style="padding: 12px 24px; align-items: flex-start; gap: 12px;"><div class="grow"><div class="n"><a href="{{r.u}}">{{r.n}}</a></div><div class="d" style="white-space: normal; line-height: 17px;">{{r.t}}</div></div><span class="tag violet" style="flex: none; height: auto; padding: 4px 9px; white-space: normal; max-width: 170px; line-height: 14px;">{{r.take}}</span></div>
+</sc-for>
+</div>
+</div>
+<div class="card" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;">
+<span class="sec">What we change</span>
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="6">
+<div style="display: flex; gap: 12px;"><span class="ichip {{m.c}}" style="width: 26px; height: 26px; border-radius: 8px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 14px; height: 14px;"><path d="{{m.d}}"></path></svg></span><div><div style="font-weight: 600;">{{m.h}}</div><div class="muted" style="font-size: 12px; line-height: 17px;">{{m.t}}</div></div></div>
+</sc-for>
+<div style="margin-top: auto; border-radius: 12px; background: var(--muted); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;">
+<div class="ladder"><i style="flex: 9; background: var(--ok);"></i><i style="flex: 19; background: var(--merged);"></i><i style="flex: 16; background: var(--reclaim);"></i></div>
+<div class="legend" style="gap: 12px;"><span><i class="dot green"></i>Rebuildable</span><span><i class="dot violet"></i>On a remote</span><span><i class="dot amber"></i>Only here</span></div>
+</div>
+</div>
+</div>
+<p class="muted" style="font-size: 12px;">Sizes in this board are sample numbers. Findings come from public product pages and docs; vendor comparison pages are marketing, so we took patterns, not claims.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme || '',
+gaps: [
+{ h: 'Two chips, no reasons', t: 'Safe and Check first are a verdict without evidence. You cannot tell whether Check first means unsaved work or just old.' },
+{ h: 'Dead ends', t: 'Containers says Measuring and Duplicates says Not scanned, and neither counts in the big number.' },
+{ h: 'The number has no context', t: '34.95 GB of what? Not the disk, not the share agents own, not how fast it is growing.' },
+{ h: 'Delete is final', t: 'No place to stage a choice, no Trash window, no undo after a bad click.' },
+{ h: 'Five tabs of lists', t: 'Workspaces, Leftovers, Disk, Containers, Removed are the same job split by where the bytes live.' },
+{ h: 'Agent data is invisible', t: 'Transcripts, logs, tool caches and the Docker disk image are never shown, though they grow every day.' },
+{ h: 'Nothing runs by itself', t: 'The alert says disk is filling fast, then waits for you to open the app.' }
+],
+refs: [
+{ n: 'DaisyDisk', u: 'https://macpaw.com/cleanmymac/cleanmymac-vs-daisydisk', t: 'Sunburst map of the whole disk. Does not preselect or label junk; you decide, and removal is manual.', take: 'Show the whole disk as a map' },
+{ n: 'CleanMyMac Smart Scan', u: 'https://cleanmymac.com/blog/daisydisk-review', t: 'One scan, a preselected checklist you can review before anything is removed. Space Lens maps folders.', take: 'Preselect only the safe items' },
+{ n: 'macOS Storage settings', u: 'https://eclecticlight.co/2025/12/20/explainer-storage-settings/', t: 'A category bar, recommendations, one row per kind. Its Developer section is the weakest part.', take: 'Rows per kind, with a plain verdict' },
+{ n: 'Docker Disk Usage extension', u: 'https://hub.docker.com/extensions/docker/disk-usage-extension', t: 'Total and reclaimable per object type. Pruning inside Docker may not shrink the disk image on the host.', take: 'Reclaimable beside total; explain the image' },
+{ n: 'npkill and kondo', u: 'https://flaviocopes.com/npkill/', t: 'List every build folder with size and age, then delete the ones you pick. Deletion is permanent, with a warning mark on risky ones.', take: 'Size plus age per folder; warn, then Trash' }
+],
+moves: [
+{ c: 'green', d: 'M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z', h: 'A trust ladder, not two chips', t: 'Rebuildable, On a remote, Only here. Each row says why and what regret would cost.' },
+{ c: 'blue', d: 'M3 5h10l-1 8H4zM6 5V3.5h4V5', h: 'A basket you review', t: 'Tick rows, see the total, confirm once. Items go to Trash for 30 days.' },
+{ c: 'violet', d: 'M2 3h12v10H2zM2 8h12M7 3v10', h: 'A map of the disk', t: 'Tiles colored by tier. Click a tile to see what it is and what grew.' },
+{ c: 'amber', d: 'M2 4.5h4l1.5 1.5H14v6.5H2z', h: 'Agent data gets its own tab', t: 'Transcripts, logs, caches, Docker. Set how long to keep each.' },
+{ c: 'blue', d: 'M9 2 4 9h4l-1 5 5-7H8z', h: 'Rules with a dry run', t: 'Clear rebuildable folders weekly; see what it would have freed first.' }
+] };
+}
+}
+</script>
+</body>
+</html>

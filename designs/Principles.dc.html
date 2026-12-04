@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What changes</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Jersey+15&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak" style="width: 1280px; height: 780px; padding: 56px 64px; display: flex; flex-direction: column; gap: 36px;">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 60ch;">
+<h1 style="font: 600 40px/44px var(--sans); letter-spacing: -1.2px;">Quieter chrome, louder numbers</h1>
+<p class="muted" style="font-size: 16px; line-height: 24px;">Big figures are set large in the text face, tight and semibold. Everything around them gets calmer, so the one number that matters on each screen is the first thing you see.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;">
+<sc-for list="{{changes}}" as="c" hint-placeholder-count="6">
+<div class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="display: flex; gap: 4px;"><span style="width: 36px; height: 36px; border-radius: 10px; background: {{c.before}}; box-shadow: var(--hairline);"></span><span style="width: 36px; height: 36px; border-radius: 10px; background: {{c.after}}; box-shadow: var(--hairline);"></span></div>
+<span class="sec" style="font-size: 14px;">{{c.title}}</span>
+</div>
+<p class="muted" style="font-size: 13px; line-height: 19px;">{{c.body}}</p>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 28px; margin-top: auto; align-items: baseline;">
+<span class="px" style="font-size: 72px;">108</span><span class="muted" style="font-size: 13px; line-height: 19px; max-width: 52ch;">The system font (SF Pro on Mac) for text and figures, JetBrains Mono for paths. Cobalt marks the primary action and the selection, amber marks what you can reclaim, and nothing else is coloured.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":780}}'>
+class Component extends DCLogic {
+renderVals() {
+return { changes: [
+{ title: 'Sidebar selection', before: '#2F45FF', after: 'rgba(47,69,255,.10)', body: 'A solid cobalt row becomes a quiet tint with cobalt text. The row stays easy to find without competing with the primary button.' },
+{ title: 'Panels', before: '#EFEFF2', after: '#FFFFFF', body: 'White cards with a hairline and a soft shadow sit on the grey ground. No notched corners, no borders on borders.' },
+{ title: 'One primary action', before: '#2F45FF', after: '#2F45FF', body: 'Each screen has a single filled cobalt button. Secondary actions are tinted or outlined, and destructive actions turn red only in the confirm step.' },
+{ title: 'Status as a dot', before: '#FF9F0A', after: '#1F9D55', body: 'Filled status chips become a dot and a word. Git state keeps its small tag, because it is data and not an action.' },
+{ title: 'Lists, not boxes', before: '#EFEFF2', after: '#EFEFF2', body: 'Rows sit on hairlines inside one card. The old grid of boxed rows and per-row buttons goes, and the buttons that stay line up on the right.' },
+{ title: 'Inspector', before: '#FFFFFF', after: '#F5F5F7', body: 'The detail pane becomes a plain panel: a verdict sentence first, facts as label and value pairs, the destructive button last.' }
+] };
+}
+}
+</script>
+</body>
+</html>

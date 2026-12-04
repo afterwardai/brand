@@ -1,0 +1,43 @@
+/* Geode: the Keeper's cave. Storage is a cavern, what you keep is a gem, and the lantern is the one thing you press. */
+.gd{--ink:#fff;--ink2:rgba(255,255,255,.74);--ink3:rgba(255,255,255,.5);--glass:rgba(255,255,255,.09);--glass2:rgba(255,255,255,.16);--edge:rgba(255,255,255,.2);--emerald:#2EE6A6;--amethyst:#B77CFF;--amber:#FFB020;--sapphire:#4C8DFF;--spark:#FF6AD5;
+--display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--text:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
+position:relative;overflow:hidden;font:400 14px/20px var(--text);letter-spacing:-.1px;color:var(--ink);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 620px at 18% 0,#efe8ff 0,transparent 70%),linear-gradient(180deg,#ece7f8,#f8f6fc)}
+.gd,.gd *{box-sizing:border-box}
+.gd h1,.gd h2,.gd h3,.gd p{margin:0}
+.gd .win{position:absolute;left:80px;top:46px;width:1280px;height:790px;border-radius:30px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.35),0 40px 80px -24px rgba(40,10,90,.55),0 12px 24px -8px rgba(30,8,70,.35);background:radial-gradient(900px 620px at 84% -12%,#7d2fe0 0,transparent 62%),radial-gradient(760px 520px at -6% 112%,rgba(46,230,166,.34) 0,transparent 62%),radial-gradient(640px 420px at 104% 108%,rgba(255,176,32,.26) 0,transparent 62%),linear-gradient(160deg,#3a1088,#1b0a48 52%,#0a0527)}
+.gd .tl{position:absolute;left:20px;top:18px;display:flex;gap:8px;z-index:4}.gd .tl i{width:12px;height:12px;border-radius:50%}
+.gd .tl i:nth-child(1){background:#ff5f57}.gd .tl i:nth-child(2){background:#febc2e}.gd .tl i:nth-child(3){background:#28c840}
+.gd .topbar{position:absolute;left:0;right:0;top:0;height:52px;display:flex;align-items:center;justify-content:center;font:500 13px/1 var(--text);color:var(--ink2);z-index:3}
+.gd .back{position:absolute;left:110px;top:0;height:52px;display:flex;align-items:center;gap:8px;color:var(--ink);font:500 13px/1 var(--text)}
+.gd .back svg,.gd .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gd .rail{position:absolute;left:0;top:0;bottom:0;width:84px;padding:74px 0 20px;display:flex;flex-direction:column;align-items:center;gap:10px;border-right:1px solid rgba(255,255,255,.07)}
+.gd .rail .it{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;position:relative}
+.gd .rail .it.on{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 10px 24px -10px rgba(0,0,0,.6)}
+.gd .rail .it .badge{position:absolute;right:6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px #2a0d66,0 0 10px var(--amber)}
+.gd .glassbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 16px;border-radius:12px;font:600 14px/1 var(--text);color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 6px 14px -6px rgba(0,0,0,.5);white-space:nowrap}
+.gd .glassbtn.sm{height:30px;padding:0 14px;font-size:13px;border-radius:10px}
+.gd .glassbtn.hot{background:linear-gradient(180deg,#ff8ae6,#e01fb4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 24px -8px rgba(255,60,200,.7)}
+.gd .glassbtn.amber{background:linear-gradient(180deg,#ffd36b,#ff9a1e);color:#3a1a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -8px rgba(255,150,30,.7)}
+.gd .cd{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(150deg,color-mix(in srgb,var(--t) 42%,transparent),rgba(255,255,255,.04) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17),0 24px 44px -24px rgba(0,0,0,.7)}
+.gd .cd .gem{position:absolute;right:-18px;top:-22px}
+.gd .cd .chk{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:10px;font:500 16px/1 var(--text)}
+.gd .cd .big{position:absolute;left:24px;bottom:50px;font:500 44px/46px var(--display);font-variation-settings:"opsz" 48,"wdth" 92;letter-spacing:-1px}
+.gd .cd .sub{position:absolute;left:24px;bottom:22px;font:400 19px/22px var(--text);color:var(--ink2)}
+.gd .cd .rv{position:absolute;right:16px;bottom:16px}
+.gd .ck{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.gd .ck svg{width:16px;height:16px;stroke-width:2.4}
+.gd .lantern{position:absolute;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;font:600 17px/1 var(--text);color:#3b1800;background:radial-gradient(circle at 36% 28%,#fffbe0 0,#ffe08a 26%,#ffb02e 60%,#d8651a 100%);box-shadow:inset 0 -10px 18px rgba(130,40,0,.5),inset 0 8px 14px rgba(255,255,255,.7),0 0 0 7px rgba(255,190,80,.16),0 0 46px 10px rgba(255,170,50,.55),0 0 120px 40px rgba(255,130,30,.28)}
+.gd .lantern::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px solid rgba(255,200,110,.32)}
+.gd .disp{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 72,"wdth" 90;letter-spacing:-1.2px}
+.gd .l2{color:var(--ink2)}.gd .l3{color:var(--ink3)}
+.gd .num{font-variant-numeric:tabular-nums}
+.gd .glass{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 24px 44px -26px rgba(0,0,0,.7);border-radius:24px;backdrop-filter:blur(24px)}
+.gd .bubble{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:600 13px/16px var(--text);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--t) 22%,transparent) 0,color-mix(in srgb,var(--t) 46%,transparent) 70%,color-mix(in srgb,var(--t) 78%,transparent) 100%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 80%,#fff),inset 0 -14px 28px color-mix(in srgb,var(--t) 70%,transparent),0 0 36px -4px color-mix(in srgb,var(--t) 60%,transparent)}
+.gd .bubble small{font:500 12px/14px var(--text);opacity:.85}
+.gd .bubble.sel{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 6px color-mix(in srgb,var(--t) 70%,#fff),0 0 40px 4px color-mix(in srgb,var(--t) 70%,transparent)}
+.gd .row{display:flex;align-items:center;gap:12px;padding:0 14px;height:46px;border-radius:12px}
+.gd .row.on{background:rgba(255,255,255,.16)}
+.gd .cb{width:20px;height:20px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.gd .cb.on{background:#fff;box-shadow:none;position:relative}
+.gd .cb.on::after{content:"";position:absolute;left:6.5px;top:2.5px;width:5px;height:10px;border:solid #4b1da8;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.gd .crystals{position:absolute;pointer-events:none}

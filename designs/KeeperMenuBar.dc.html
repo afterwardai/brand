@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu bar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="k2.css">
+</head>
+<body>
+<x-dc>
+<helmet><style>body{margin:0}</style></helmet>
+<div class="k2" style="width:1440px;height:900px"><div style="position:absolute;left:0;right:0;top:0;height:28px;background:rgba(255,255,255,.6);display:flex;align-items:center;gap:18px;padding:0 16px;font-weight:500"><b>AI Keeper</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span style="flex:1"></span><span style="display:flex;gap:6px;align-items:center;background:rgba(20,22,31,.08);padding:2px 8px;border-radius:6px"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3.500" y="13" width="17" height="6.500" rx="2"></rect><path d="M5.500 13l2-7.500h9l2 7.500M16.500 16.200h.1"></path></svg><b class="num">612 GB</b></span><span>Sun 29 Nov</span><span>9:41</span></div>
+<div class="pop" style="position:absolute;right:120px;top:36px;width:340px;padding:16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:baseline;gap:8px"><span class="big num">612 GB</span><span class="mut">free</span></div>
+<div class="g" style="height:8px;gap:2px"><i style="flex:74;background:var(--c1)"></i><i style="flex:96;background:var(--c2)"></i><i style="flex:71;background:var(--c3)"></i><i style="flex:42;background:var(--c4)"></i><i style="flex:100;background:var(--bg3)"></i></div>
+<div style="display:flex;align-items:center;gap:8px"><div class="grow"><b class="num" style="font-weight:600">108 GB</b> <span class="mut">safe to clear</span></div><span class="btn pri">Clear</span></div>
+<div style="border-top:1px solid var(--line)"><div class="t2" style="padding:12px 0 2px">Running now</div><div class="row" style="min-height:52px;padding:0 4px"><span class="dot live"></span><div class="grow"><div class="ell" style="font-weight:500">Add retry with backoff</div><div class="cap mut">Claude Code · 12 min</div></div><span class="num mut">$1.80</span></div><div class="row" style="min-height:52px;padding:0 4px"><span class="dot live"></span><div class="grow"><div class="ell" style="font-weight:500">Migrate search to the new index</div><div class="cap mut">Codex · 41 min</div></div><span class="num mut">$3.10</span></div><div class="row" style="min-height:52px;padding:0 4px"><span class="dot live"></span><div class="grow"><div class="ell" style="font-weight:500">Fix flaky checkout test</div><div class="cap mut">Claude Code · 3 min</div></div><span class="num mut">$0.40</span></div></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px"><span class="mut">Spent today</span><b class="num" style="font-weight:600">$5.30</b></div>
+<div style="display:flex;gap:8px"><span class="btn full">Open AI Keeper</span><span class="icb"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="12" cy="12" r="3"></circle><path d="M12 3.500v2.200M12 18.300v2.200M3.500 12h2.200M18.300 12h2.200M6 6l1.600 1.600M16.400 16.400L18 18M6 18l1.600-1.600M16.400 7.600L18 6"></path></svg></span></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

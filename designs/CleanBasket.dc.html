@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup Basket</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px; display: flex;">
+<div style="width: 720px; height: 900px; position: relative; overflow: hidden; border-right: 1px solid var(--border); flex: none;">
+<div style="position: absolute; inset: 0; padding: 40px 40px; display: flex; flex-direction: column; gap: 14px; opacity: .7;">
+<div class="sec">Cleanup · Review</div>
+<div class="card" style="height: 120px;"></div>
+<div class="card" style="flex: 1;"></div>
+</div>
+<div class="scrim"></div>
+<div class="sheet" style="position: absolute; left: 60px; top: 64px; width: 600px; padding: 28px 30px; display: flex; flex-direction: column; gap: 18px;">
+<div style="display: flex; flex-direction: column; gap: 6px;"><h2 style="font: 600 22px/28px var(--sans); letter-spacing: -0.5px;">Move 28.0 GB to Trash?</h2><p class="muted" style="font-size: 13px; line-height: 19px;">You can restore any of it for 30 days. After that it is deleted for good.</p></div>
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="4">
+<div class="kv" style="align-items: center; font-size: 13px; padding: 10px 0;"><span style="color: var(--foreground); display: flex; align-items: center; gap: 10px;"><i class="dot {{l.c}}"></i><span><b style="font-weight: 600;">{{l.n}}</b><span class="muted"> · {{l.t}}</span></span></span><span class="num">{{l.s}}</span></div>
+</sc-for>
+</div>
+<div style="background: var(--muted); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;">
+<div class="cap">What stays</div>
+<div class="step"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>Your source code and branches</div>
+<div class="step"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>9 workspaces with uncommitted changes, 3.5 GB of leftovers</div>
+<div class="step"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>Anything an agent is running in right now</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px;"><div class="seg"><span class="on">Move to Trash</span><span>Delete now</span></div><span class="cap">Delete now cannot be undone.</span></div>
+<div style="display: flex; justify-content: flex-end; gap: 8px;"><button class="btn btn-o">Cancel</button><button class="btn btn-p btn-lg">Move 28.0 GB to Trash</button></div>
+</div>
+</div>
+<div style="flex: 1; padding: 64px 56px; display: flex; flex-direction: column; gap: 18px; justify-content: flex-start;">
+<div class="cap">After you confirm</div>
+<div class="card" style="padding: 24px 26px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; gap: 12px;"><span class="ichip green" style="width: 36px; height: 36px; border-radius: 11px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 20px; height: 20px;"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg></span><div><div style="font: 600 18px/24px var(--sans); letter-spacing: -0.3px;">28.0 GB moved to Trash</div><div class="muted" style="font-size: 12px;">Free space on this Mac: 214 → 242 GB</div></div></div>
+<div class="ladder" style="height: 10px;"><i style="flex: 214; background: var(--pixel-off);"></i><i style="flex: 28; background: var(--ok);"></i><i style="flex: 752; background: var(--muted);"></i></div>
+<div class="legend"><span><i class="dot gray"></i>Free before 214 GB</span><span><i class="dot green"></i>Freed 28 GB</span></div>
+<div style="display: flex; gap: 8px;"><button class="btn btn-o"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3 2.5 5.5 5 8M2.5 5.5H9a4 4 0 0 1 0 8H6"></path></svg>Undo, put it all back</button><button class="btn btn-g">Open Trash</button></div>
+</div>
+<div class="card" style="padding: 18px 22px; display: flex; gap: 12px; align-items: flex-start;">
+<span class="ichip amber"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 13H2zM8 6.5v3M8 11.2v.1"></path></svg></span>
+<div><div style="font-weight: 600;">Docker's disk image shrinks later</div><div class="muted" style="font-size: 12px; line-height: 17px; margin-top: 2px;">1.1 GB of build cache is gone inside Docker. The Docker.raw file on your Mac shrinks after Docker compacts it, usually within a few minutes. Keeper shows the real size when it does.</div></div>
+</div>
+<div class="card" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">In Trash</span><span class="cap">Deleted for good on 27 Dec</span></div>
+<sc-for list="{{trash}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px;"><span style="flex: 1;">{{t.n}}</span><span class="num muted">{{t.s}}</span><button class="btn btn-g" style="height: 26px; padding: 0 8px; color: var(--primary-text);">Restore</button></div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme || '',
+lines: [
+{ c: 'green', n: 'Build folders', t: '14 projects', s: '6.1 GB' },
+{ c: 'green', n: 'pnpm store and Docker build cache', t: 'unused', s: '3.3 GB' },
+{ c: 'violet', n: 'Merged workspaces', t: '71, all pushed', s: '18.6 GB' }
+],
+trash: [
+{ n: 'Build folders · 14 projects', s: '6.1 GB' },
+{ n: 'Merged workspaces · 71', s: '18.6 GB' },
+{ n: 'pnpm store, unused packages', s: '2.2 GB' }
+] };
+}
+}
+</script>
+</body>
+</html>

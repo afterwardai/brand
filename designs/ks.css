@@ -1,0 +1,85 @@
+/* Strata: the Keeper identity. Storage is sediment, so every kind of space has a texture as well as a colour, and every panel is an archive folder with a tab. */
+.ks{--bg:#0A0D10;--plate:#12171C;--plate2:#181E25;--sunk:#0D1115;--line:rgba(236,233,225,.09);--line2:rgba(236,233,225,.17);--ink:#ECE9E1;--ink2:#9BA4A9;--ink3:#6B757C;
+--primary:#5B6CFF;--primary-hi:#8C97FF;--primary-ink:#fff;--sel:rgba(91,108,255,.16);
+--moss:#62D39A;--orchid:#B89CFF;--amber:#FFB547;--red:#FF7A70;--glow:rgba(91,108,255,.17);--glow2:rgba(45,212,191,.07);--grid:rgba(236,233,225,.028);--shadow:0 18px 40px -22px rgba(0,0,0,.8);
+--display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--text:"Geist",-apple-system,"SF Pro Text",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+.ks.light{--bg:#E6EAED;--plate:#FBFCFC;--plate2:#F2F5F6;--sunk:#E9EDEF;--line:rgba(18,26,32,.10);--line2:rgba(18,26,32,.20);--ink:#12181D;--ink2:#58636A;--ink3:#8A949A;--primary:#3F51F5;--primary-hi:#2B3BD0;--sel:rgba(63,81,245,.10);--moss:#16945A;--orchid:#7A55E0;--amber:#C77A00;--red:#D2382D;--glow:rgba(63,81,245,.10);--glow2:rgba(20,160,150,.06);--grid:rgba(18,26,32,.04);--shadow:0 14px 30px -20px rgba(18,26,32,.35)}
+.ks,.ks *{box-sizing:border-box}
+.ks h1,.ks h2,.ks h3,.ks p{margin:0}
+.ks{font:400 13px/18px var(--text);color:var(--ink);-webkit-font-smoothing:antialiased;
+background:radial-gradient(900px 520px at 10% -12%,var(--glow),transparent 62%),radial-gradient(760px 420px at 104% 108%,var(--glow2),transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+.ks .disp{font-family:var(--display);font-weight:700;font-stretch:82%;font-variation-settings:"opsz" 96,"wdth" 82;letter-spacing:-.025em;line-height:.9;font-variant-numeric:tabular-nums}
+.ks .mono{font-family:var(--mono);font-size:12px;letter-spacing:0}
+.ks .cap{font:500 11.5px/15px var(--text);color:var(--ink2)}
+.ks .dim{color:var(--ink2)}.ks .dim3{color:var(--ink3)}
+/* textures: the colour carries the kind, the pattern carries it for everyone */
+.ks .k-apps{--c:#5E8EFF;--tex:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 70%)}
+.ks .k-dev{--c:#2DD4BF;--tex:repeating-linear-gradient(135deg,var(--c) 0 2px,transparent 2px 7px)}
+.ks .k-agent{--c:#9A94FF;--tex:radial-gradient(var(--c) 1.3px,transparent 1.8px) 0 0/7px 7px}
+.ks .k-media{--c:#F472B6;--tex:repeating-linear-gradient(0deg,var(--c) 0 1.5px,transparent 1.5px 5px)}
+.ks .k-docs{--c:#5CC8FF;--tex:linear-gradient(var(--c) 1px,transparent 1px) 0 0/7px 7px,linear-gradient(90deg,var(--c) 1px,transparent 1px) 0 0/7px 7px}
+.ks .k-sys{--c:#9AA2A8;--tex:repeating-linear-gradient(45deg,var(--c) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,var(--c) 0 1px,transparent 1px 6px)}
+.ks .k-moss{--c:var(--moss);--tex:radial-gradient(var(--c) 1.1px,transparent 1.6px) 0 0/5px 5px}
+.ks .k-orchid{--c:var(--orchid);--tex:repeating-linear-gradient(115deg,var(--c) 0 1.5px,transparent 1.5px 6px)}
+.ks .k-amber{--c:var(--amber);--tex:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 70%)}
+.ks .tx{background:var(--tex),color-mix(in srgb,var(--c) 30%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 75%,transparent)}
+.ks .tx.solid{background:var(--tex),color-mix(in srgb,var(--c) 78%,transparent)}
+.ks .sw{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.ks .sw.lg{width:34px;height:34px;border-radius:9px}
+/* the folder: a plate with a tab that carries its name */
+.ks .plate{position:relative;background:var(--plate);border-radius:0 16px 16px 16px;box-shadow:0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.05),var(--shadow);min-width:0}
+.ks.light .plate{box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.ks .plate.sq{border-radius:16px}
+.ks .tabrow{display:flex;gap:2px;align-items:flex-end;height:30px;padding-left:0}
+.ks .ftab{height:30px;padding:0 16px;display:flex;align-items:center;gap:8px;border-radius:10px 10px 0 0;font:500 12.5px/1 var(--text);color:var(--ink2);background:transparent;position:relative}
+.ks .ftab.on{background:var(--plate);color:var(--ink);font-weight:600;box-shadow:-1px 0 0 var(--line),1px 0 0 var(--line),0 -1px 0 var(--line);z-index:2;margin-bottom:-1px;height:31px}
+.ks .ftab.on::after{content:"";position:absolute;left:12px;right:12px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--primary)}
+.ks .ftab em{font-style:normal;font:600 11px/1 var(--text);color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,transparent);border-radius:999px;padding:3px 7px}
+.ks .ptag{position:absolute;left:-1px;top:-26px;height:26px;padding:0 14px;display:flex;align-items:center;font:600 12px/1 var(--text);color:var(--ink);background:var(--plate);border-radius:9px 9px 0 0;box-shadow:-1px 0 0 var(--line),1px 0 0 var(--line),0 -1px 0 var(--line)}
+/* controls */
+.ks .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 15px;border-radius:11px;border:0;font:600 13px/1 var(--text);cursor:pointer;white-space:nowrap;color:var(--ink);background:var(--plate2);box-shadow:0 0 0 1px var(--line2),inset 0 1px 0 rgba(255,255,255,.06)}
+.ks .btn.p{color:var(--primary-ink);background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 82%,#fff),var(--primary));box-shadow:0 0 0 1px color-mix(in srgb,var(--primary) 70%,#000),inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px var(--primary)}
+.ks .btn.g{background:transparent;box-shadow:none;color:var(--ink2)}
+.ks .btn.sm{height:28px;padding:0 11px;font-size:12px;border-radius:9px}
+.ks .btn.lg{height:44px;padding:0 20px;font-size:14px;border-radius:13px}
+.ks .btn svg,.ks .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ks .chip{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px 0 7px;border-radius:7px;font:500 11.5px/1 var(--text);color:var(--ink);background:var(--plate2);box-shadow:0 0 0 1px var(--line)}
+.ks .chip .sw{width:10px;height:10px;border-radius:2.5px}
+.ks .chip.on{box-shadow:0 0 0 1.5px var(--primary);background:var(--sel)}
+.ks .row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid var(--line)}
+.ks .row:first-child{border-top:0}
+.ks .row.sel{background:linear-gradient(90deg,var(--sel),transparent 70%);box-shadow:inset 3px 0 0 var(--primary)}
+.ks .row .n{font:600 13.5px/18px var(--text);letter-spacing:-.1px}
+.ks .row .d{font-size:12px;line-height:16px;color:var(--ink2)}
+.ks .grow{flex:1;min-width:0}
+.ks .num{font:500 13px/18px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.ks .link{color:var(--primary-hi);font:600 12.5px/1 var(--text)}
+.ks .sw-t{width:34px;height:20px;border-radius:999px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line2);position:relative;flex:none}
+.ks .sw-t::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ink3)}
+.ks .sw-t.on{background:var(--primary);box-shadow:none}.ks .sw-t.on::after{left:17px;background:#fff}
+.ks .chk{width:17px;height:17px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1.5px var(--ink3);position:relative}
+.ks .chk.on{background:var(--primary);box-shadow:none}.ks .chk.on::after{content:"";position:absolute;left:5.5px;top:2.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* the gauge: a measuring tape. Segments are textured, free space is the bare ruler. */
+.ks .gauge{position:relative}
+.ks .ruler{height:22px;position:relative;font:500 10.5px/1 var(--mono);color:var(--ink3)}
+.ks .ruler i{position:absolute;top:0;bottom:0;width:1px;background:var(--line2)}
+.ks .ruler i.m{top:12px}
+.ks .ruler b{position:absolute;top:0;font-weight:500;transform:translateX(4px)}
+.ks .tape{display:flex;height:54px;border-radius:9px;overflow:hidden;gap:2px;position:relative}
+.ks .tape>i{display:block;height:100%}
+.ks .tape>i.free{flex:1;background:repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 10.06%),var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.ks .tape>i.purge{background:repeating-linear-gradient(135deg,var(--ink3) 0 1.5px,transparent 1.5px 5px);box-shadow:inset 0 0 0 1px var(--ink3);opacity:.8}
+.ks .tape.sm{height:8px;border-radius:3px;gap:1px}
+.ks .ghost{position:absolute;top:-4px;bottom:-4px;border-radius:11px;border:1.5px dashed var(--moss);background:color-mix(in srgb,var(--moss) 10%,transparent);pointer-events:none}
+.ks .key{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px}
+.ks .key b{font:600 12.5px/16px var(--mono);margin-left:auto}
+.ks .i-chip{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c,var(--ink3)) 16%,transparent);color:var(--c,var(--ink2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--ink3)) 38%,transparent)}
+.ks .nv{display:flex;align-items:center;gap:11px;height:36px;padding:0 11px;border-radius:11px;font:500 13.5px/1 var(--text);color:var(--ink2);position:relative}
+.ks .nv.on{color:var(--ink);background:var(--sel);font-weight:600;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 45%,transparent)}
+.ks .nv.on::before{content:"";position:absolute;left:-10px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--primary)}
+.ks .nv .c{margin-left:auto;font:500 11px/1 var(--mono);color:var(--ink3)}
+.ks .nv .c.hot{color:var(--amber)}
+.ks .win{display:flex;width:100%;height:100%;overflow:hidden}
+.ks .side{width:232px;flex:none;padding:16px 14px 16px 16px;display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.015),transparent)}
+.ks .lights{display:flex;gap:8px;padding:2px 10px 16px}.ks .lights i{width:12px;height:12px;border-radius:50%}
+.ks .main{flex:1;min-width:0;display:flex;flex-direction:column;padding:22px 30px 26px}

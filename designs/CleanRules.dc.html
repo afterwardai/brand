@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup Automate</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.run{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:1px solid var(--border)}.run:first-child{border-top:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Cleanup" safe="96.6" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Cleanup</span><span class="s">Rules that run by themselves, and what they did</span><span class="sp"></span><button class="btn btn-p">New rule</button></div>
+<div class="tabs"><span>Overview</span><span>Clean</span><span>Apps</span><span>Files</span><span>Optimize</span><span class="on">Automate</span></div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 20px; padding: 18px 32px 24px;">
+<div style="display: flex; flex-direction: column; gap: 10px; min-height: 0;">
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="7">
+<div class="card" style="padding: 12px 18px; display: flex; align-items: center; gap: 14px;">
+<span class="ichip {{r.c}}" style="width: 34px; height: 34px; border-radius: 10px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+<div style="flex: 1; min-width: 0;"><div style="font-size: 14px; line-height: 19px;">{{r.t}}</div><div class="muted" style="font-size: 12px;">{{r.s}}</div></div>
+<div style="text-align: right; width: 110px;"><div style="font: 600 17px/20px var(--sans);">{{r.v}}</div><div class="cap">would free now</div></div>
+<span class="switch {{r.on}}"></span>
+</div>
+</sc-for>
+<div class="card" style="padding: 12px 18px; display: flex; align-items: center; gap: 12px; background: transparent; box-shadow: inset 0 0 0 1px var(--border);"><svg class="i muted" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 3 4v4c0 3 2.2 5 5 6 2.8-1 5-3 5-6V4z"></path></svg><span class="muted" style="font-size: 12px; line-height: 17px;">Every rule skips uncommitted changes, unpushed commits and folders an app or agent has open, and only clears Rebuildable or On a remote items.</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-height: 0;">
+<div class="card" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Space you got back</span><span class="cap">Last 12 weeks · 241 GB</span></div>
+<div class="stack" style="height: 110px; gap: 6px;"><sc-for list="{{weeks}}" as="w" hint-placeholder-count="12"><div class="col" style="height: {{w.h}}%;"><i style="flex: {{w.a}}; background: var(--ok);"></i><i style="flex: {{w.b}}; background: var(--merged);"></i><i style="flex: {{w.c}}; background: var(--c-apps);"></i></div></sc-for></div>
+<div class="legend"><span><i class="dot green"></i>By rules</span><span><i class="dot violet"></i>By you</span><span><i class="dot" style="background: var(--c-apps);"></i>Apps and files</span></div>
+</div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div style="padding: 14px 18px 6px; display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Recent runs</span><span class="cap">Everything can be put back</span></div>
+<sc-for list="{{runs}}" as="r" hint-placeholder-count="6">
+<div class="run"><i class="dot {{r.c}}"></i><div style="flex: 1; min-width: 0;"><div style="font-weight: 600; font-size: 13px;">{{r.n}}</div><div class="cap" style="font-weight: 400;">{{r.w}}</div></div><span class="num">{{r.v}}</span><span class="btn btn-g" style="height: 26px; padding: 0 8px; color: var(--primary-text); font-size: 12px;">{{r.u}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const hs = [[3, 2, 0], [5, 3, 1], [2, 6, 0], [8, 1, 2], [4, 4, 0], [10, 2, 1], [6, 8, 0], [12, 3, 3], [5, 2, 0], [9, 5, 2], [14, 4, 1], [7, 3, 0]];
+const mx = 19;
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme,
+weeks: hs.map(function (h) { const t = h[0] + h[1] + h[2]; return { h: Math.round(t / mx * 100), a: h[0] || 0.001, b: h[1] || 0.001, c: h[2] || 0.001 }; }),
+rules: [
+{ c: 'green', d: 'M2 4.5h4l1.5 1.5H14v6.5H2z', t: 'Clear build folders nobody opened for 14 days', s: 'When free space is below 60 GB · Rebuildable', v: '30 GB', on: 'on' },
+{ c: 'violet', d: 'M5 3v7M5 12.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM11 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM11 6.5c0 3-6 1.5-6 3.5', t: 'Remove a workspace 3 days after its pull request merges', s: 'Every Friday · On a remote · asks above 5 GB', v: '41 GB', on: 'on' },
+{ c: 'green', d: 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8', t: 'Empty the Trash for items older than 30 days', s: 'Every day · Trash only', v: '3.4 GB', on: 'on' },
+{ c: 'green', d: 'M3 11.5h10M4 11.5l1-7h6l1 7M7 8h2', t: 'Clear installers in Downloads older than 30 days', s: 'Weekly · .dmg and .pkg you already installed', v: '2.8 GB', on: '' },
+{ c: 'green', d: 'M8 2 14 5 8 8 2 5ZM2 8l6 3 6-3M2 11l6 3 6-3', t: 'Prune Docker build cache above 20 GB', s: 'Checks daily · Rebuildable', v: '9 GB', on: 'on' },
+{ c: 'amber', d: 'M4 2.5h5l3 3v8H4zM9 2.5v3h3', t: 'Archive transcripts older than 60 days', s: 'Monthly · zipped, restorable from History', v: '3.8 GB', on: '' },
+{ c: 'blue', d: 'M8 2.5 14 13H2zM8 6.5v3M8 11.2v.1', t: 'Tell me when free space drops below 60 GB', s: 'A notification with a Clear button · never deletes by itself', v: '', on: 'on' }
+],
+runs: [
+{ c: 'green', n: 'Empty the Trash', w: 'Today 8:00 am · 14 items', v: '3.4 GB', u: 'Restore' },
+{ c: 'green', n: 'Clear build folders', w: 'Yesterday 6:12 pm · 4 projects', v: '11.2 GB', u: 'Undo' },
+{ c: 'violet', n: 'You removed 2 workspaces', w: 'Fri 27 Nov · merged pull requests', v: '6.8 GB', u: 'Restore' },
+{ c: 'blue', n: 'You uninstalled Photoshop 2023', w: 'Thu 26 Nov · app and 1.2 GB of leftovers', v: '7.6 GB', u: 'Restore' },
+{ c: 'green', n: 'Prune Docker build cache', w: 'Wed 25 Nov', v: '5.8 GB', u: 'Rebuilds' },
+{ c: 'green', n: 'Clear build folders', w: 'Mon 23 Nov · 7 projects', v: '19.0 GB', u: 'Undo' }
+] };
+}
+}
+</script>
+</body>
+</html>

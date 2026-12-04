@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prompt library</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Prompts" h="900" theme="{{theme}}" hint-size="236px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Prompts</span><span class="s">Every instruction you gave an agent, and how it turned out</span><span class="sp"></span><div class="search" style="width: 280px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.5 10.5 14 14"></path></svg><span style="font-size: 12px;">Search your prompts</span></div></div>
+<div class="tabs"><span class="on">All prompts</span><span>Saved</span><span>Patterns</span></div>
+<div style="flex: 1; min-height: 0; display: flex;">
+<div style="flex: 1; min-width: 0; padding: 16px 24px 24px 32px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{pat}}" as="p" hint-placeholder-count="3"><div class="card" style="padding: 14px 18px;"><div class="cap">{{p.l}}</div><div style="font: 600 18px/24px var(--sans); letter-spacing: -0.3px; margin: 2px 0;">{{p.v}}</div><div class="muted" style="font-size: 12px; line-height: 16px;">{{p.s}}</div></div></sc-for>
+</div>
+<div class="toolbar"><span class="pill">All agents</span><span class="pill">All outcomes</span><span class="pill">Last 30 days</span><span style="flex: 1;"></span><div class="seg"><span class="on">Newest</span><span>Best result</span><span>Costliest</span></div></div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div class="th"><span style="flex: 1;">Prompt</span><span style="width: 60px; text-align: right;">Words</span><span style="width: 56px; text-align: right;">Turns</span><span style="width: 64px; text-align: right;">Cost</span><span style="width: 110px;">Outcome</span></div>
+<div class="list">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div class="row {{r.cls}}" style="padding: 9px 16px;"><div class="grow"><div class="n" style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.t}}</div><div class="d">{{r.s}}</div></div><span class="num muted" style="width: 60px; font-weight: 400;">{{r.w}}</span><span class="num muted" style="width: 56px; font-weight: 400;">{{r.turns}}</span><span class="num" style="width: 64px;">{{r.cost}}</span><span style="width: 110px;"><span class="tag {{r.tone}}">{{r.out}}</span></span></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="inspector" style="width: 340px;">
+<div style="display: flex; flex-direction: column; gap: 6px;"><h2 style="font: 600 15px/20px var(--sans);">What tends to work for you</h2><p class="muted" style="font-size: 12px; line-height: 17px;">Found by comparing 212 sessions. These are patterns, not rules.</p></div>
+<sc-for list="{{tips}}" as="t" hint-placeholder-count="3"><div style="background: var(--muted); border-radius: 12px; padding: 12px 14px;"><div class="n" style="font-weight: 600;">{{t.h}}</div><div class="muted" style="font-size: 12px; line-height: 17px; margin-top: 2px;">{{t.b}}</div></div></sc-for>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px;"><button class="btn btn-o" style="justify-content: center;">Save prompt as a template</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = function (t, s, w, turns, cost, out, tone, cls) { return { t: t, s: s, w: w, turns: turns, cost: cost, out: out, tone: tone, cls: cls || '' }; };
+return { theme: this.props.theme || '',
+pat: [
+{ l: 'Prompts that name a file', v: '2.1× more merged', s: 'Than prompts that describe the feature only.' },
+{ l: 'Best length', v: '40 to 90 words', s: 'Under 15 words ran 3.4 extra turns on average.' },
+{ l: 'Prompts with a test to pass', v: '31% cheaper', s: 'Agents stop sooner when they have a finish line.' }
+],
+rows: [
+R('Retry failed invoices with backoff and park them after five failures', 'api-server · Claude Code · today', '62', '14', '$6.12', 'Running', 'blue', 'sel'),
+R('Add a CSV export to the orders table. Reuse the existing Table component.', 'web-app · Claude Code · today', '41', '9', '$4.80', 'Running', 'blue'),
+R('Make search faster', 'api-server · Codex · today', '4', '22', '$3.41', 'Running', 'blue'),
+R('Index orders by customer and status. The slow query is in src/api/orders.rs.', 'api-server · Claude Code · yesterday', '57', '6', '$1.64', 'Merged', 'violet'),
+R('Fix the flaky CI on Windows', 'web-app · Codex · yesterday', '7', '31', '$11.40', 'Abandoned', 'gray'),
+R('Rename the scratch workspace and update the README links', 'web-app · Superset · yesterday', '14', '3', '$0.31', 'Merged', 'violet'),
+R('Upgrade dependencies, then run cargo test and fix any type errors', 'docs-site · Claude Code · 2 days ago', '36', '12', '$1.12', 'Failed', 'red'),
+R('Write release notes for 0.2.2 from the merged PRs', 'docs-site · Claude Code · 2 days ago', '24', '4', '$0.48', 'Merged', 'violet')
+],
+tips: [
+{ h: 'Name the file or the failing test', b: 'Sessions that did this finished in 6 turns instead of 14.' },
+{ h: 'Say when you are done', b: '"Stop when cargo test passes" cut cost by 31%.' },
+{ h: 'Split prompts over 150 words', b: 'Long prompts were abandoned twice as often.' }
+] };
+}
+}
+</script>
+</body>
+</html>

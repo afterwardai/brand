@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today A: briefing in words</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.act{display:flex;align-items:center;gap:16px;padding:18px 0;border-top:1px solid var(--border)}.act:first-child{border-top:0}.act h3{font:600 16px/22px var(--sans);letter-spacing:-.25px}.act p{font-size:13px;line-height:19px;color:var(--muted-foreground);margin-top:2px;max-width:480px}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Today" safe="96.6" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Today</span><span class="sp"></span><span class="cap">Friday, 27 November</span></div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 56px; padding: 44px 48px 32px 64px;">
+<div style="flex: 1; min-width: 0; max-width: 780px; display: flex; flex-direction: column; gap: 40px;">
+<h1 style="font: 600 40px/48px var(--sans); letter-spacing: -1.4px; color: var(--muted-foreground);">Two things need you. <span style="color: var(--foreground);">You can get back 96.6 GB</span> without losing work, and <span style="color: var(--foreground);">you have spent $52.23</span> so far today.</h1>
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="3">
+<div class="act">
+<span class="ichip {{a.c}}" style="width: 38px; height: 38px; border-radius: 12px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 18px; height: 18px;"><path d="{{a.d}}"></path></svg></span>
+<div style="flex: 1; min-width: 0;"><h3>{{a.h}}</h3><p>{{a.t}}</p></div>
+<span class="btn {{a.k}}" style="flex: none;">{{a.b}}</span>
+</div>
+</sc-for>
+</div>
+<p class="muted" style="font-size: 12px; margin-top: auto;">Scanned 3 minutes ago. Everything above comes from your own session logs and folders; nothing leaves this Mac.</p>
+</div>
+<div style="width: 330px; flex: none; display: flex; flex-direction: column; gap: 10px; padding-top: 6px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Running now</span><span class="cap">7 agents</span></div>
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{run}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border);"><i class="dot {{r.d}}"></i><div style="flex: 1; min-width: 0;"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.n}}</div><div class="cap">{{r.s}}</div></div><span class="num muted" style="font-size: 12px;">{{r.t}}</span></div>
+</sc-for>
+</div>
+<span class="muted" style="font-size: 12px;">2 more, idle for over a day.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme,
+acts: [
+{ c: 'blue', d: 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8', h: 'Clear 76 finished workspaces', t: 'Their pull requests merged or they went idle. 86.75 GB, and every commit is on GitHub.', b: 'Review', k: 'btn-o' },
+{ c: 'amber', d: 'M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3', h: 'Look at 21 loops from the last 30 days', t: 'An agent repeated the same failing command. Most are in the liquid-inference worktree.', b: 'See the loops', k: 'btn-o' },
+{ c: 'violet', d: 'M9 2 4 9h4l-1 5 5-7H8z', h: 'Switch off railway', t: 'No session called it in 30 days, but its tool list is sent with every request.', b: 'Open MCP servers', k: 'btn-o' }
+],
+run: [
+{ d: 'blue', n: 'landlord-app', s: 'Working', t: '1 min' },
+{ d: 'gray', n: 'onboarding-ux-conversion-a7cdf9', s: 'Idle', t: '2 hr' },
+{ d: 'gray', n: 'ai-keeper', s: 'Idle', t: '1 hr' },
+{ d: 'gray', n: 'stoic-mahavira-d9ad70', s: 'Idle', t: '48 hr' },
+{ d: 'gray', n: 'inspiring-cohen-184716', s: 'Idle', t: '169 hr' }
+] };
+}
+}
+</script>
+</body>
+</html>

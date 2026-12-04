@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today D: agents first</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.ag{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:0}.ag .nm{font:600 14px/19px var(--sans);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pulse{height:26px;display:flex;align-items:flex-end;gap:2px}.pulse i{flex:1;border-radius:1px}.chip2{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--card);box-shadow:var(--hairline);font:500 12px/1 var(--sans)}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Today" safe="96.6" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Today</span><span class="s">7 agents on this Mac</span><span class="sp"></span><div class="seg"><span class="on">All</span><span>Working</span><span>Waiting</span><span>Idle</span></div></div>
+<div class="body" style="padding-top: 8px; gap: 16px;">
+<div style="display: flex; align-items: center; gap: 14px; border-radius: 14px; padding: 12px 16px; background: var(--primary-tint); color: var(--primary-text);">
+<i class="dot blue"></i>
+<div style="flex: 1; font-size: 13px; color: var(--foreground);"><b style="font-weight: 600;">objective-ptolemy is waiting for you.</b> It asked to run a command outside its folder, 3 minutes ago.</div>
+<span class="btn btn-p" style="height: 28px; font-size: 12px;">Open session</span><span class="btn btn-o" style="height: 28px; font-size: 12px;">Later</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0;">
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="6">
+<div class="card ag" style="{{a.st}}">
+<div style="display: flex; align-items: center; gap: 8px;"><i class="dot {{a.d}}"></i><span class="cap" style="color: var(--foreground);">{{a.s}}</span><span class="cap" style="margin-left: auto;">{{a.t}}</span></div>
+<div class="nm">{{a.n}}</div>
+<div class="muted" style="font-size: 12px; line-height: 17px; min-height: 34px;">{{a.last}}</div>
+<div class="pulse"><sc-for list="{{a.bars}}" as="b" hint-placeholder-count="24"><i style="height: {{b}}%; background: {{a.bc}};"></i></sc-for></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="cap">{{a.tool}}</span><span class="num" style="font-size: 14px;">{{a.c}}</span></div>
+</div>
+</sc-for>
+<div class="card ag" style="justify-content: center; align-items: center; text-align: center; background: transparent; box-shadow: inset 0 0 0 1px var(--border);"><div class="cap">2 more, idle for over a day</div><span class="btn btn-g" style="color: var(--primary-text);">Show them</span></div>
+</div>
+<div style="display: flex; gap: 10px; flex: none; align-items: center;">
+<span class="chip2"><i class="dot green"></i>96.6 GB safe to reclaim <b style="font-weight: 600; color: var(--primary-text);">Reclaim</b></span>
+<span class="chip2"><i class="dot blue"></i>$52.23 today</span>
+<span class="chip2"><i class="dot amber"></i>5 suggestions</span>
+<span class="chip2"><i class="dot red"></i>21 loops this month</span>
+<span style="flex: 1;"></span><span class="cap">Scanned 3 min ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const seq = function (seed, n, on) { const out = []; for (let i = 0; i < n; i++) { const x = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453; const f = x - Math.floor(x); out.push(on ? Math.round(18 + f * 82) : Math.round(6 + f * 14)); } return out; };
+const A = function (d, s, n, t, last, tool, c, seed, live, st) { return { d: d, s: s, n: n, t: t, last: last, tool: tool, c: c, bars: seq(seed, 24, live), bc: live ? 'var(--primary)' : 'var(--pixel-off)', st: st || '' }; };
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme,
+agents: [
+A('amber', 'Waiting for you', 'objective-ptolemy-c3dde1', '3 min', 'Asked to run a command outside its folder.', 'Claude Code', '$306.95', 3, true, 'box-shadow: inset 0 0 0 2px var(--reclaim);'),
+A('blue', 'Working', 'landlord-app', '1 min', 'Editing the lease form and running its tests.', 'Claude Code', '$0.80', 5, true),
+A('blue', 'Working', 'media-models-traffic-boost', '11 min', 'Reading the rate-limit config.', 'Claude Code', '$0.33', 8, true),
+A('gray', 'Idle', 'ai-keeper', '1 hr', 'Finished 118 steps. The last was a build.', 'Claude Code', '$21.60', 2, false),
+A('gray', 'Idle', 'onboarding-ux-conversion-a7cdf9', '2 hr', 'Finished 41 steps.', 'Claude Code', '$9.20', 4, false),
+A('gray', 'Idle', 'stoic-mahavira-d9ad70', '48 hr', 'Finished 23 steps.', 'Claude Code', '$7.60', 6, false)
+] };
+}
+}
+</script>
+</body>
+</html>

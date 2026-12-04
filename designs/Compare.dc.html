@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare two runs</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Traces" h="900" theme="{{theme}}" hint-size="236px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="cap">Traces</span><span class="cap">/</span><span class="t">Compare</span><span class="s">Same prompt, two agents</span><span class="sp"></span><button class="btn btn-o">Swap sides</button><button class="btn btn-p">Keep Claude's branch</button></div>
+<div class="body" style="padding-top: 8px; gap: 16px;">
+<div class="card" style="padding: 14px 20px;"><span class="cap">Prompt both agents got</span><div style="font: 500 15px/22px var(--sans); letter-spacing: -0.2px; margin-top: 2px; max-width: 90ch;">Index orders by customer and status. The slow query is in src/api/orders.rs.</div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;">
+<sc-for list="{{sides}}" as="s" hint-placeholder-count="2">
+<div class="card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: center; gap: 10px;"><i class="dot" style="background: {{s.c}}; width: 10px; height: 10px;"></i><div class="grow"><div class="n" style="font-size: 14px;">{{s.name}}</div><div class="d">{{s.model}}</div></div><span class="tag {{s.tone}}">{{s.tag}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;">
+<sc-for list="{{s.m}}" as="m" hint-placeholder-count="4"><div><div class="cap">{{m.l}}</div><div style="font: 600 20px/26px var(--sans); letter-spacing: -0.4px; color: {{m.c}};">{{m.v}}</div></div></sc-for>
+</div>
+<div style="display: flex; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden;"><sc-for list="{{s.bar}}" as="b" hint-placeholder-count="8"><span style="flex: {{b.w}}; background: {{b.c}};"></span></sc-for></div>
+</div>
+</sc-for>
+</div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div class="th"><span style="flex: 1;">What differed</span><span style="width: 200px;">Claude Code</span><span style="width: 200px;">Codex</span></div>
+<div class="list">
+<sc-for list="{{diff}}" as="d" hint-placeholder-count="6"><div class="row" style="padding: 9px 16px;"><span class="n grow" style="font-weight: 500;">{{d.l}}</span><span class="num" style="width: 200px; text-align: left; font-weight: {{d.wa}};">{{d.a}}</span><span class="num" style="width: 200px; text-align: left; font-weight: {{d.wb}};">{{d.b}}</span></div></sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const ok = '#127A3E';
+const bar = function (c) { return [{ w: 4, c: c }, { w: 2, c: 'var(--a-pi)' }, { w: 6, c: c }, { w: 3, c: 'var(--a-pi)' }, { w: 5, c: c }, { w: 2, c: 'var(--a-pi)' }]; };
+return { theme: this.props.theme || '',
+sides: [
+{ name: 'Claude Code', model: 'Claude Opus 4.1 · branch claude/orders-index', c: 'var(--a-claude)', tag: 'Merged', tone: 'violet', bar: bar('var(--a-claude)'), m: [ { l: 'Cost', v: '$1.64', c: ok }, { l: 'Time', v: '11 min', c: ok }, { l: 'Turns', v: '6', c: ok }, { l: 'Tests', v: 'Pass', c: ok } ] },
+{ name: 'Codex', model: 'GPT-5 · branch codex/orders-index', c: 'var(--a-codex)', tag: 'Open', tone: 'blue', bar: bar('var(--a-codex)'), m: [ { l: 'Cost', v: '$2.38', c: 'var(--foreground)' }, { l: 'Time', v: '19 min', c: 'var(--foreground)' }, { l: 'Turns', v: '11', c: 'var(--foreground)' }, { l: 'Tests', v: '1 failing', c: 'var(--destructive)' } ] }
+],
+diff: [
+{ l: 'Files changed', a: '2 files · +61 −4', b: '5 files · +148 −22', wa: 400, wb: 400 },
+{ l: 'Approach', a: 'One composite index on (customer_id, status)', b: 'Two single-column indexes and a rewritten query', wa: 400, wb: 400 },
+{ l: 'Query time in the benchmark', a: '12 ms (was 940 ms)', b: '31 ms (was 940 ms)', wa: 600, wb: 400 },
+{ l: 'Commands that failed', a: '0', b: '4, all cargo test', wa: 600, wb: 400 },
+{ l: 'Asked you a question', a: 'Once, about the migration', b: 'Never', wa: 400, wb: 400 },
+{ l: 'Context used at the end', a: '38%', b: '82%', wa: 400, wb: 400 }
+] };
+}
+}
+</script>
+</body>
+</html>

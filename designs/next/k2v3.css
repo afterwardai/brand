@@ -1,0 +1,406 @@
+/* Afterward app · k2 v3
+ *
+ * Refinement of designs/k2.css. Scoped to .k2v3 so it coexists with the
+ * existing Keeper v2 screens. Deltas from k2.css:
+ *   - accent aligned with the Afterward Electric Indigo on the landing
+ *   - desk background flattened to paper (no gradient)
+ *   - window shadow softened for a printed-paper feel
+ *   - dark terminal/code plate added for inspector code blocks
+ *   - hover states added on nav, rows, buttons
+ *   - new .chip row (Langfuse-style filter chips)
+ *   - new .ruler-strip (working-time ruler with dashed idle segments)
+ *   - new .barchart (slim indigo bar-chart that sits above a table)
+ */
+
+.k2v3 {
+  /* ---------- Neutral ramp ---------- */
+  --ink:    #141413;   /* graphite — matches landing */
+  --ink2:   #4A4A48;
+  --ink3:   #6E6E6A;
+  --ink4:   #B4B4AE;
+
+  --bg:     #FFFFFF;
+  --bg2:    #F6F7F9;
+  --bg3:    #EEF0F4;
+  --side:   #F1F2F6;
+  --desk:   #F3F2EC;   /* flat warm paper, no gradient */
+
+  --line:   #E8EAEF;
+  --line2:  #D8DBE3;
+
+  /* ---------- Accent ---------- */
+  --accent:      #4F46E5;  /* Afterward Electric Indigo */
+  --accent-h:    #4338CA;  /* indigo-700 for hover */
+  --accent-soft: #E0E2FF;  /* lavender wash */
+  --accent-line: #A5B4FC;  /* indigo-300 */
+
+  /* ---------- Signals ---------- */
+  --ok:         #17875B;
+  --ok-soft:    #E4F5EC;
+  --warn:       #A8650A;   /* reclaim-coloured per the retired JSON */
+  --warn-soft:  #FDF1DC;
+  --bad:        #C93B3B;
+  --bad-soft:   #FCEAEA;
+  --merged:     #7C3AED;   /* for "merged to main" state */
+  --merged-soft:#F0E8FF;
+
+  /* ---------- Chart palette (categories, legend dots) ---------- */
+  --c1:#6C7BFF; --c2:#2FC9A4; --c3:#B39DFF; --c4:#FF9F84;
+  --c5:#5CC8FF; --c6:#FF8FCF; --c7:#AAB0C4;
+
+  /* ---------- Code plate (dark) ---------- */
+  --code-bg:    #141413;
+  --code-ink:   #F3F2EC;
+  --code-mut:   #8a8a84;
+  --code-line:  rgba(255,255,255,.08);
+
+  /* ---------- Radii (same as v2: 6/10/14) ---------- */
+  --r1: 6px; --r2: 10px; --r3: 14px;
+
+  /* ---------- Type ---------- */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  font: 400 13px/18px var(--font);
+  color: var(--ink);
+  letter-spacing: -.003em;
+
+  background: var(--desk);
+  position: relative; overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.k2v3 * { box-sizing: border-box; margin: 0; padding: 0; }
+.k2v3 .num { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+/* ---------- Window chrome ---------- */
+.k2v3 .win {
+  position: absolute; inset: 28px;
+  background: var(--bg);
+  border-radius: var(--r3);
+  box-shadow:
+    0 0 0 1px rgba(20,22,31,.08),
+    0 1px 2px rgba(20,22,31,.04),
+    0 8px 24px -16px rgba(20,22,31,.18);
+  display: flex; overflow: hidden;
+}
+.k2v3 .tl { position:absolute; left:18px; top:16px; display:flex; gap:8px; z-index:5; }
+.k2v3 .tl i { width:12px; height:12px; border-radius:50%; background:#FF5F57; }
+.k2v3 .tl i:nth-child(2) { background:#FEBC2E; }
+.k2v3 .tl i:nth-child(3) { background:#28C840; }
+
+/* ---------- Sidebar ---------- */
+.k2v3 .sb {
+  width: 232px; flex: none;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 52px 12px 14px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.k2v3 .sb .scope {
+  height: 32px; border-radius: 8px; background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  font-weight: 500; margin-bottom: 10px;
+}
+.k2v3 .nv {
+  height: 32px; border-radius: 8px;
+  display: flex; align-items: center; gap: 10px; padding: 0 10px;
+  font-weight: 500; color: var(--ink2);
+  transition: background-color .12s ease, color .12s ease;
+  cursor: default;
+}
+.k2v3 .nv svg { flex: none; color: var(--ink3); }
+.k2v3 .nv .c { margin-left: auto; font-size: 12px; color: var(--ink3); font-weight: 400; }
+.k2v3 .nv .c.hot { color: var(--warn); font-weight: 500; }
+.k2v3 .nv:hover { background: rgba(20,22,31,.04); color: var(--ink); }
+.k2v3 .nv:hover svg { color: var(--ink2); }
+.k2v3 .nv.on { background: var(--accent-soft); color: var(--accent); }
+.k2v3 .nv.on svg { color: var(--accent); }
+
+.k2v3 .sub {
+  display: flex; flex-direction: column;
+  margin: 2px 0 6px 21px; padding-left: 8px;
+  border-left: 1px solid var(--line2);
+}
+.k2v3 .sub .si {
+  height: 28px; border-radius: 7px;
+  display: flex; align-items: center; padding: 0 10px;
+  color: var(--ink2); font-size: 13px; transition: background-color .12s ease;
+}
+.k2v3 .sub .si .c { margin-left: auto; font-size: 12px; color: var(--ink3); }
+.k2v3 .sub .si:hover { background: rgba(20,22,31,.04); color: var(--ink); }
+.k2v3 .sub .si.on { background: rgba(20,22,31,.06); color: var(--ink); font-weight: 500; }
+
+.k2v3 .sb .foot {
+  margin-top: auto;
+  border-top: 1px solid var(--line2);
+  padding-top: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.k2v3 .sb .foot .t { display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); }
+
+/* ---------- Main pane ---------- */
+.k2v3 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.k2v3 .hd {
+  height: 56px; flex: none;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.k2v3 .hd h1 { font: 600 17px/22px var(--font); letter-spacing: -.01em; }
+.k2v3 .hd .crumb { color: var(--ink2); display: flex; align-items: center; gap: 6px; }
+.k2v3 .hd .sp { flex: 1; }
+
+.k2v3 .body { flex: 1; min-height: 0; display: flex; }
+.k2v3 .pane {
+  flex: 1; min-width: 0;
+  padding: 20px 24px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  overflow: hidden;
+}
+.k2v3 .drawer {
+  width: 360px; flex: none;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  display: flex; flex-direction: column;
+}
+.k2v3 .drawer .dh { padding: 20px 20px 0; display:flex; flex-direction:column; gap:12px; }
+.k2v3 .drawer .db { padding: 16px 20px; display:flex; flex-direction:column; gap:16px; flex:1; min-height:0; overflow:hidden; }
+.k2v3 .drawer .df { padding: 14px 20px; border-top: 1px solid var(--line); display:flex; gap:8px; background:var(--bg); }
+
+/* ---------- Controls ---------- */
+.k2v3 .btn {
+  height: 28px; padding: 0 12px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 500 13px/1 var(--font); background: #fff; color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line2), 0 1px 1px rgba(20,22,31,.04);
+  white-space: nowrap; cursor: default;
+  transition: background-color .12s ease, box-shadow .12s ease;
+}
+.k2v3 .btn:hover { background: var(--bg2); }
+.k2v3 .btn.pri {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 0 0 1px var(--accent-h), 0 1px 2px rgba(20,22,31,.18);
+}
+.k2v3 .btn.pri:hover { background: var(--accent-h); }
+.k2v3 .btn.lg { height: 34px; padding: 0 16px; border-radius: 9px; font-size: 13.5px; }
+.k2v3 .btn.sm { height: 24px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+.k2v3 .btn.ghost { box-shadow: none; background: transparent; color: var(--ink2); }
+.k2v3 .btn.ghost:hover { background: var(--bg3); color: var(--ink); }
+.k2v3 .btn.full { flex: 1; }
+.k2v3 .btn.dis { color: var(--ink4); box-shadow: 0 0 0 1px var(--line); cursor: not-allowed; }
+
+.k2v3 .icb {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: inline-grid; place-items: center;
+  color: var(--ink2); transition: background-color .12s ease, color .12s ease;
+}
+.k2v3 .icb:hover { background: var(--bg3); color: var(--ink); }
+.k2v3 .icb.on { color: var(--accent); background: var(--accent-soft); }
+
+.k2v3 .seg {
+  display: inline-flex; height: 28px; padding: 2px;
+  border-radius: 9px; background: var(--bg3); gap: 2px;
+}
+.k2v3 .seg span {
+  padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 7px; color: var(--ink2); font-weight: 500;
+  transition: background-color .12s ease, color .12s ease;
+}
+.k2v3 .seg span.on {
+  background: #fff; color: var(--ink);
+  box-shadow: 0 0 0 .5px rgba(20,22,31,.08), 0 1px 2px rgba(20,22,31,.10);
+}
+.k2v3 .seg em { font-style: normal; font-size: 11px; color: var(--ink3); font-weight: 400; }
+
+.k2v3 .field {
+  white-space: nowrap; height: 28px; border-radius: 8px;
+  background: var(--bg2); box-shadow: inset 0 0 0 1px var(--line);
+  display: inline-flex; align-items: center; gap: 8px; padding: 0 10px;
+  color: var(--ink3);
+}
+.k2v3 .menu {
+  white-space: nowrap; height: 28px; border-radius: 8px;
+  background: #fff; box-shadow: 0 0 0 1px var(--line2);
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 10px;
+  font-weight: 500;
+}
+.k2v3 .menu svg { color: var(--ink3); }
+
+.k2v3 .tg { width: 34px; height: 20px; border-radius: 10px; background: var(--line2); position: relative; flex: none; }
+.k2v3 .tg::after { content:""; position:absolute; left:2px; top:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); }
+.k2v3 .tg.on { background: var(--accent); }
+.k2v3 .tg.on::after { left: 16px; }
+
+.k2v3 .ck {
+  width: 16px; height: 16px; border-radius: 5px;
+  box-shadow: inset 0 0 0 1.5px var(--ink4);
+  flex: none; display: inline-grid; place-items: center; color: #fff;
+}
+.k2v3 .ck.on { background: var(--accent); box-shadow: none; }
+
+/* ---------- Chip row (Langfuse-style filter bar) ---------- */
+.k2v3 .chiprow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.k2v3 .chip {
+  height: 28px; padding: 0 10px; border-radius: 7px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 12.5px/1 var(--font);
+  background: #fff; color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line2);
+  cursor: default; transition: background-color .12s ease, box-shadow .12s ease;
+}
+.k2v3 .chip:hover { background: var(--bg2); }
+.k2v3 .chip svg { color: var(--ink3); flex: none; }
+.k2v3 .chip.on {
+  background: var(--accent-soft); color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-line);
+}
+.k2v3 .chip.on svg { color: var(--accent); }
+.k2v3 .chip .k { font-size: 11px; color: var(--ink3); font-weight: 500; }
+
+/* ---------- Badges ---------- */
+.k2v3 .bd {
+  height: 20px; padding: 0 7px; border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 500 11.5px/1 var(--font);
+  background: var(--bg3); color: var(--ink2); white-space: nowrap;
+}
+.k2v3 .bd.ok  { background: var(--ok-soft); color: var(--ok); }
+.k2v3 .bd.warn{ background: var(--warn-soft); color: var(--warn); }
+.k2v3 .bd.bad { background: var(--bad-soft); color: var(--bad); }
+.k2v3 .bd.acc { background: var(--accent-soft); color: var(--accent); }
+.k2v3 .bd.mrg { background: var(--merged-soft); color: var(--merged); }
+
+.k2v3 .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ink4); }
+.k2v3 .dot.ok   { background: #22B07D; }
+.k2v3 .dot.warn { background: #E69A1F; }
+.k2v3 .dot.bad  { background: #E5484D; }
+.k2v3 .dot.live { background: #22B07D; box-shadow: 0 0 0 3px rgba(34,176,125,.2); }
+
+.k2v3 .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+/* ---------- Surfaces ---------- */
+.k2v3 .card { background: var(--bg); border-radius: var(--r2); box-shadow: 0 0 0 1px var(--line); }
+.k2v3 .card .ch {
+  height: 44px; padding: 0 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.k2v3 .card .ch b { font-weight: 600; }
+.k2v3 .card .ch .r { margin-left: auto; color: var(--ink3); font-size: 12px; display: flex; align-items: center; gap: 10px; }
+
+.k2v3 .t2  { font: 600 12px/16px var(--font); color: var(--ink2); }
+.k2v3 .mut { color: var(--ink2); }
+.k2v3 .mut3{ color: var(--ink3); }
+.k2v3 .cap { font-size: 12px; line-height: 16px; }
+.k2v3 .lbl { font-size: 12px; line-height: 16px; color: var(--ink3); }
+.k2v3 .big { font: 600 28px/32px var(--font); letter-spacing: -.02em; }
+.k2v3 .mid { font: 600 20px/24px var(--font); letter-spacing: -.015em; }
+
+.k2v3 .row {
+  min-height: 44px; padding: 0 16px;
+  display: flex; align-items: center; gap: 12px;
+  border-top: 1px solid var(--line);
+  transition: background-color .10s ease;
+}
+.k2v3 .row:first-child { border-top: 0; }
+.k2v3 .row:hover { background: rgba(20,22,31,.025); }
+.k2v3 .row.sel {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.k2v3 .row.sel:hover { background: var(--accent-soft); }
+.k2v3 .row.h {
+  min-height: 32px; color: var(--ink3); font-size: 12px;
+  background: var(--bg2); border-radius: var(--r2) var(--r2) 0 0;
+  cursor: default;
+}
+.k2v3 .row.h:hover { background: var(--bg2); }
+
+.k2v3 .grow { flex: 1; min-width: 0; }
+.k2v3 .ell  { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k2v3 .r    { text-align: right; }
+
+.k2v3 .g { height: 6px; border-radius: 3px; background: var(--bg3); overflow: hidden; display: flex; }
+.k2v3 .g i { display: block; height: 100%; }
+
+.k2v3 .tile { width: 28px; height: 28px; border-radius: 8px; display: inline-grid; place-items: center; flex: none; color: #fff; }
+.k2v3 .tile.s { width: 22px; height: 22px; border-radius: 6px; }
+
+.k2v3 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.k2v3 .kv:first-child { border-top: 0; }
+.k2v3 .kv span:first-child { color: var(--ink2); }
+
+.k2v3 .stat { display: flex; flex-direction: column; gap: 2px; padding: 0 16px; border-left: 1px solid var(--line); }
+.k2v3 .stat:first-child { border-left: 0; padding-left: 0; }
+
+.k2v3 .strip { display: flex; align-items: center; height: 72px; padding: 0 20px; gap: 24px; }
+
+/* ---------- Dark code plate ---------- */
+.k2v3 .code {
+  font: 12px/18px var(--mono);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 8px;
+  padding: 12px 14px;
+  white-space: pre; overflow: hidden;
+}
+.k2v3 .code .mut { color: var(--code-mut); }
+
+.k2v3 .note {
+  background: var(--bg2); border-radius: 8px;
+  padding: 10px 12px; color: var(--ink2);
+  font-size: 12.5px; line-height: 17px;
+}
+
+.k2v3 .pop {
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(20,22,31,.08), 0 12px 32px rgba(20,22,31,.16);
+}
+
+/* ---------- Working-time ruler (signature move) ---------- */
+.k2v3 .ruler {
+  height: 24px; position: relative;
+  font: 500 10.5px/1 var(--mono); color: var(--ink3);
+  border-bottom: 1px solid var(--line);
+}
+.k2v3 .ruler i { position: absolute; top: 14px; bottom: 4px; width: 1px; background: var(--line2); }
+.k2v3 .ruler b { position: absolute; top: 0; font-weight: 500; transform: translateX(4px); }
+.k2v3 .ruler .idle {
+  position: absolute; top: 10px; height: 8px;
+  background: repeating-linear-gradient(90deg, var(--ink4) 0 3px, transparent 3px 6px);
+  opacity: .6;
+}
+.k2v3 .ruler .idle-meta {
+  position: absolute; top: 0;
+  font-family: var(--font); font-size: 10.5px; font-weight: 500;
+  color: var(--ink3); background: var(--bg); padding: 0 4px;
+}
+
+/* ---------- Mini bar-chart above a table (Langfuse-style) ---------- */
+.k2v3 .barchart {
+  height: 60px; display: flex; align-items: flex-end; gap: 2px;
+  padding: 4px 0;
+}
+.k2v3 .barchart i {
+  flex: 1; background: var(--accent); opacity: .65;
+  border-radius: 1px;
+  transition: opacity .12s ease;
+}
+.k2v3 .barchart i:hover { opacity: 1; }
+
+/* ---------- Waterfall bars for span tree ---------- */
+.k2v3 .wfbar {
+  height: 6px; border-radius: 3px; background: var(--bg3);
+  position: relative; flex: none;
+}
+.k2v3 .wfbar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.k2v3 .wfbar i.gen  { background: var(--accent); }   /* LLM generation */
+.k2v3 .wfbar i.tool { background: var(--ink); }      /* tool call */
+.k2v3 .wfbar i.idle { background: repeating-linear-gradient(90deg, var(--ink4) 0 2px, transparent 2px 4px); }
+.k2v3 .wfbar i.bad  { background: var(--bad); }
+
+.k2v3 .anim-in { animation: k2v3in .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes k2v3in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .k2v3 .anim-in { animation: none; } }

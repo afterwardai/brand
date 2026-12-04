@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trace span tree</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Traces" h="900" theme="{{theme}}" hint-size="236px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="cap">Traces</span><span class="cap">/</span><span class="t">Fix billing retry for failed invoices</span><span class="sp"></span><button class="btn btn-o">Resume in Claude Code</button><button class="btn btn-o">Share</button></div>
+<div class="tabs"><span>Highlights</span><span class="on">Span tree</span><span>Messages</span><span>Files</span><span>Cost</span></div>
+<div style="flex: 1; min-height: 0; display: flex;">
+<div style="flex: 1; min-width: 0; padding: 16px 24px 24px 32px; display: flex; flex-direction: column; gap: 12px;">
+<div class="toolbar"><span class="pill">All spans</span><span class="pill">Slower than 5 s</span><span class="pill">Errors only</span><span class="pill">Tool: any</span><span style="flex: 1;"></span><span class="cap">97 tool calls · 41 model calls · 42 min</span></div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div class="th"><span style="width: 360px;">Span</span><span style="flex: 1;">Timeline, 0 to 42 min</span><span style="width: 64px; text-align: right;">Tokens</span><span style="width: 56px; text-align: right;">Cost</span><span style="width: 52px; text-align: right;">Time</span></div>
+<div class="list">
+<sc-for list="{{spans}}" as="s" hint-placeholder-count="12">
+<div class="row {{s.cls}}" style="padding: 6px 16px; gap: 10px;">
+<div style="width: 360px; display: flex; align-items: center; gap: 8px; padding-left: {{s.pad}}px; min-width: 0;">
+<span class="ichip {{s.tone}}" style="width: 22px; height: 22px; border-radius: 6px; font: 600 10px/1 var(--mono);">{{s.k}}</span>
+<span class="n" style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{s.name}}</span>
+</div>
+<div style="flex: 1; height: 16px; position: relative; background: var(--muted); border-radius: 4px;"><span style="position: absolute; top: 3px; height: 10px; left: {{s.left}}%; width: {{s.w}}%; min-width: 3px; border-radius: 3px; background: {{s.bar}};"></span></div>
+<span class="num muted" style="width: 64px; font-weight: 400;">{{s.tok}}</span>
+<span class="num muted" style="width: 56px; font-weight: 400;">{{s.cost}}</span>
+<span class="num" style="width: 52px; font-weight: 400;">{{s.dur}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="inspector" style="width: 380px;">
+<div style="display: flex; flex-direction: column; gap: 6px;"><h2 style="font: 600 15px/20px var(--sans);">Bash: cargo test billing::</h2><div style="display: flex; gap: 6px;"><span class="tag amber">Exit 101</span><span class="tag gray">38 s</span><span class="tag gray">Turn 6 of 14</span></div></div>
+<div class="seg" style="align-self: flex-start;"><span class="on">Input</span><span>Output</span><span>Context</span></div>
+<div class="card" style="padding: 12px 14px; box-shadow: var(--hairline); background: var(--muted);"><div class="code">cargo test billing:: -- --nocapture</div></div>
+<div><span class="sec" style="font-size: 13px;">Output, last lines</span>
+<div class="card" style="padding: 12px 14px; margin-top: 8px; box-shadow: var(--hairline); background: var(--muted);"><div class="code muted">test billing::retry_backs_off ... ok</div><div class="code muted">test billing::retry_jitter ... ok</div><div class="code" style="color: var(--destructive);">test billing::retry_exhausts_after_five ... FAILED</div><div class="code muted">left: 6, right: 5</div></div></div>
+<div><span class="sec" style="font-size: 13px;">What the model saw next</span><p class="muted" style="font-size: 12px; line-height: 17px; margin-top: 6px;">The failure output was added to context (312 tokens). The next model call spent 9 s deciding it was an off-by-one in the retry counter.</p></div>
+<div style="margin-top: auto; display: flex; gap: 8px;"><button class="btn btn-o" style="flex: 1; justify-content: center;">Copy command</button><button class="btn btn-o" style="flex: 1; justify-content: center;">Save as test case</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const M = 'var(--a-claude)', T = 'var(--a-codex)', W = 'var(--reclaim)';
+const S = function (k, tone, name, pad, left, w, bar, tok, cost, dur, cls) { return { k: k, tone: tone, name: name, pad: pad, left: left, w: w, bar: bar, tok: tok, cost: cost, dur: dur, cls: cls || '' }; };
+return { theme: this.props.theme || '', spans: [
+S('S', '', 'Session fix-billing-retry', 0, 0, 100, 'var(--pixel-off)', '2.0M', '$6.12', '42 min'),
+S('M', 'blue', 'Turn 1: read the webhook handler', 14, 0, 6, M, '38K', '$0.21', '2.6 min'),
+S('T', 'violet', 'Read src/billing/webhook.rs', 30, 0.3, 1, T, '3.1K', '', '0.4 s'),
+S('T', 'violet', 'rg "retry|backoff" src tests', 30, 3, 1, T, '1.2K', '', '0.6 s'),
+S('M', 'blue', 'Turn 4: write RetryPolicy', 14, 21, 12, M, '210K', '$1.04', '9 s'),
+S('T', 'blue', 'Edit src/billing/retry.rs', 30, 22, 2, T, '9.8K', '', '9 s'),
+S('M', 'blue', 'Turn 6: run the tests', 14, 50, 12, M, '388K', '$1.62', '1.8 min'),
+S('T', 'amber', 'Bash cargo test billing::', 30, 51, 4, W, '312', '', '38 s', 'sel'),
+S('M', 'blue', 'Turn 7: fix the retry counter', 14, 78, 5, M, '140K', '$0.71', '4 s'),
+S('T', 'blue', 'Edit src/billing/retry.rs', 30, 79, 1, T, '1.1K', '', '4 s'),
+S('M', 'amber', 'Turn 9: ask permission for a migration', 14, 86, 14, W, '96K', '$0.48', 'waiting 6 min')
+] };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Speed report</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 1500px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Speed" h="1500" theme="{{theme}}" hint-size="236px,1500px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Speed</span><span class="s">How long agents take, and where the time goes</span><span class="sp"></span><button class="btn btn-o">Export</button></div>
+<div class="tabs"><span class="on">Overview</span><span>Over time</span><span>By agent</span><span>By workspace</span></div>
+<div class="body" style="padding-top: 18px; gap: 20px; overflow: visible;">
+<div class="toolbar"><span class="pill">Last 7 days</span><span class="pill">Compare to previous period</span><span class="pill">All agents</span><span class="pill">All workspaces</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<h1 style="font: 600 26px/32px var(--sans); letter-spacing: -0.7px; max-width: 30ch;">A typical session finishes 4.1 minutes sooner than the week before, down 11%.</h1>
+<p class="muted" style="font-size: 14px; line-height: 20px;">Thinking time fell 3.2 min. Waiting on you rose 0.4 min. Largest step: time before the first edit, down 2.1 min.</p>
+<div class="toolbar"><sc-for list="{{events}}" as="e" hint-placeholder-count="3"><span class="pill" style="border-radius: 999px;"><span style="color: var(--reclaim-text);">{{e.at}}</span>{{e.t}}</span></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px;">
+<div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Where the change came from</span><span class="cap">median session, 38 min to 34 min</span></div>
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 12px; height: 38px; border-bottom: 1px solid var(--border);"><span style="width: 170px; display: flex; align-items: center; gap: 8px; font-size: 13px;"><i class="dot" style="background: {{p.c}};"></i>{{p.l}}</span><div style="flex: 1; position: relative; height: 12px;"><span style="position: absolute; left: 50%; top: -6px; bottom: -6px; width: 1px; background: var(--border);"></span><span style="position: absolute; top: 2px; height: 8px; border-radius: 3px; left: {{p.left}}%; width: {{p.w}}%; background: {{p.c}};"></span></div><span class="num" style="width: 70px; color: {{p.tc}};">{{p.d}}</span><span class="cap" style="width: 40px; text-align: right;">{{p.p}}</span></div>
+</sc-for>
+<p class="cap" style="padding-top: 4px;">Each phase is its own median, so the phases do not add up to the whole session.</p>
+</div>
+<div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Where a slow session spends its time</span><span class="cap">p90 session, 1 h 12 min</span></div>
+<div style="display: flex; height: 64px; gap: 2px; border-radius: 12px; overflow: hidden;"><sc-for list="{{stack}}" as="s" hint-placeholder-count="5"><span style="flex: {{s.w}}; background: {{s.c}};"></span></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;"><sc-for list="{{stack}}" as="s" hint-placeholder-count="5"><div><div style="font: 600 17px/22px var(--sans); letter-spacing: -0.3px;">{{s.v}}</div><div class="cap">{{s.l}}</div></div></sc-for></div>
+<div style="background: var(--muted); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 17px;">Waiting on you is 21 min of this session. A notification when an agent needs a reply would give most of that back.</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+<div class="card kpi"><div class="l"><span>{{k.label}}</span></div><div class="v">{{k.value}}</div><div class="p" style="color: {{k.dc}};">{{k.delta}}</div><svg class="sp" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{k.pts}}" fill="none" stroke="{{k.stroke}}" stroke-width="1.75" vector-effect="non-scaling-stroke"></polyline></svg></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span class="sec">How speed scales with the task</span><span class="cap">Each turn is sorted by how much the agent read and how much it wrote. Select a shape to filter the charts below.</span></div>
+<div class="card" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden;">
+<sc-for list="{{shapes}}" as="s" hint-placeholder-count="4">
+<div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; border-left: 1px solid var(--border);">
+<div style="display: flex; align-items: baseline; gap: 8px;"><i class="dot" style="background: {{s.c}};"></i><span style="font: 600 15px/20px var(--sans);">{{s.name}}</span><span class="cap">{{s.sub}}</span></div>
+<div style="font: 600 26px/30px var(--sans); letter-spacing: -0.7px;">{{s.share}} <span class="muted" style="font-size: 12px; font-weight: 400;">of turns</span></div>
+<div class="kv" style="border: 0; padding: 2px 0;"><span>Time to first token p50 · p95</span><span>{{s.ttft}}</span></div><div class="kv" style="border: 0; padding: 2px 0;"><span>Output speed p50</span><span>{{s.speed}}</span></div><div class="kv" style="border: 0; padding: 2px 0;"><span>Useful turns</span><span>{{s.good}}</span></div><div class="kv" style="border: 0; padding: 2px 0;"><span>{{s.extraL}}</span><span>{{s.extra}}</span></div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px;">
+<div class="card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;">
+<span class="sec" style="font-size: 14px;">Context size to first token</span>
+<svg viewBox="0 0 560 250" style="width: 100%; height: 250px;" role="img" aria-label="Scatter of context size against time to first token, with p50 and p95 lines rising with context size">
+<g stroke="var(--border)"><line x1="40" y1="30" x2="550" y2="30"></line><line x1="40" y1="110" x2="550" y2="110"></line><line x1="40" y1="190" x2="550" y2="190"></line></g>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="80"><circle cx="{{d.x}}" cy="{{d.y}}" r="2.6" fill="{{d.c}}" fill-opacity="0.7"></circle></sc-for>
+<polyline points="{{p50}}" fill="none" stroke="var(--muted-foreground)" stroke-width="2"></polyline>
+<polyline points="{{p95}}" fill="none" stroke="var(--reclaim)" stroke-width="2"></polyline>
+<g fill="var(--muted-foreground)" font-size="11"><text x="8" y="34">100s</text><text x="8" y="114">10s</text><text x="8" y="194">1s</text><text x="40" y="228">1k</text><text x="200" y="228">10k</text><text x="360" y="228">100k</text><text x="500" y="228">1M tokens</text></g>
+</svg>
+<div class="legend"><span><i class="dot" style="background: var(--a-codex)"></i>Cache hit</span><span><i class="dot" style="background: var(--a-claude)"></i>Cache miss</span><span><i class="dot" style="background: var(--muted-foreground)"></i>p50</span><span><i class="dot" style="background: var(--reclaim)"></i>p95</span></div>
+<div style="background: var(--muted); border-radius: 10px; padding: 10px 12px; font-size: 12px;">1.4 s plus 37 ms per 1k tokens up to 100k. Cache hits cut it by 54%.</div>
+</div>
+<div class="card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;">
+<span class="sec" style="font-size: 14px;">Slowest corners of the task space</span>
+<span class="cap">p95 turn time, by tokens read and tokens written</span>
+<div style="display: flex; flex-direction: column; gap: 3px;">
+<sc-for list="{{heat}}" as="r" hint-placeholder-count="7"><div style="display: flex; align-items: center; gap: 3px;"><span class="cap" style="width: 44px;">{{r.l}}</span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="10"><i style="flex: 1; height: 24px; border-radius: 4px; background: {{c.bg}}; display: block;"></i></sc-for></div></sc-for>
+<div style="display: flex; gap: 3px; padding-left: 47px;"><span class="cap" style="flex: 1;">1k read</span><span class="cap" style="flex: 5; text-align: center;">tokens read, log scale</span><span class="cap" style="flex: 1; text-align: right;">1M</span></div>
+</div>
+<div style="background: var(--muted); border-radius: 10px; padding: 10px 12px; font-size: 12px;">The slowest corner is reading over 200k tokens and writing over 4k. It is 6% of turns and 31% of waiting.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const seed = function (i, k) { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+const okc = '#127A3E', bad = 'var(--destructive)';
+const P = function (l, c, d, pct) { const v = parseFloat(d); const half = Math.min(Math.abs(v) / 4 * 50, 50); return { l: l, c: c, d: d, p: pct, left: v < 0 ? 50 - half : 50, w: half, tc: v < 0 ? okc : bad }; };
+const spark = function (k) { const p = []; for (let i = 0; i < 12; i++) p.push((i * 18) + ',' + Math.round(6 + (1 - (0.25 + seed(i, k) * 0.6)) * 24)); return p.join(' '); };
+const K = function (label, value, delta, good, k) { return { label: label, value: value, delta: delta, dc: good ? okc : bad, pts: spark(k), stroke: good ? '#1F9D55' : 'var(--destructive)' }; };
+const dots = []; for (let i = 0; i < 110; i++) { const lx = seed(i, 1); const x = 40 + lx * 500; const base = 190 - 12 - lx * 70; const miss = seed(i, 2) > 0.45; const y = base - (miss ? 25 + seed(i, 3) * 70 : seed(i, 3) * 25) + (seed(i, 4) - 0.5) * 30; dots.push({ x: x.toFixed(0), y: Math.max(20, Math.min(215, y)).toFixed(0), c: miss ? 'var(--a-claude)' : 'var(--a-codex)' }); }
+const line = function (off) { const p = []; for (let i = 0; i <= 10; i++) p.push((40 + i * 51) + ',' + (190 - 14 - i * 6 - off - (i > 7 ? (i - 7) * 8 : 0))); return p.join(' '); };
+const heat = []; const labels = ['4k+', '2k', '1k', '500', '100', '10', '1']; for (let r = 0; r < 7; r++) { const cells = []; for (let c = 0; c < 10; c++) { const v = Math.min(1, (c / 9) * 0.65 + ((6 - r) / 6) * 0.45 + seed(r * 10 + c, 5) * 0.12); const hue = Math.round(130 - v * 120); cells.push({ bg: (c < 2 && r > 3) ? 'transparent' : 'hsl(' + hue + ',55%,' + (58) + '%)' }); } heat.push({ l: labels[r], cells: cells }); }
+return { theme: this.props.theme || '', dots: dots, p50: line(0), p95: line(40), heat: heat,
+events: [ { at: 'Nov 20, 15:56', t: 'Claude Code 2.1 installed' }, { at: 'Nov 23, 21:28', t: 'CLAUDE.md edited in api-server' }, { at: 'Nov 24, 16:08', t: 'Codex switched to GPT-5' } ],
+phases: [ P('Waiting to start', 'var(--a-claude)', '-0.2 min', '5%'), P('Thinking before an edit', 'var(--a-conductor)', '-2.1 min', '51%'), P('Writing output', 'var(--a-superset)', '-0.9 min', '22%'), P('Running tools and tests', 'var(--a-codex)', '-0.3 min', '7%'), P('Waiting on you', 'var(--reclaim)', '+0.4 min', '-10%') ],
+stack: [ { w: 3, c: 'var(--a-claude)', v: '2 min', l: 'Waiting to start' }, { w: 38, c: 'var(--a-conductor)', v: '27 min', l: 'Thinking' }, { w: 17, c: 'var(--a-superset)', v: '12 min', l: 'Writing' }, { w: 12, c: 'var(--a-codex)', v: '9 min', l: 'Tools and tests' }, { w: 30, c: 'var(--reclaim)', v: '21 min', l: 'Waiting on you' } ],
+kpis: [ K('Time to first edit', '4.8 min', '2.1 min faster', true, 1), K('Turn time p95', '58 s', '8% faster', true, 2), K('Session length', '34 min', '4.1 min shorter', true, 3), K('Output speed', '71 tok/s', '9% slower', false, 4), K('Useful turns', '78%', '3.2 pts higher', true, 5) ],
+shapes: [
+{ name: 'Quick edits', sub: 'Small read, small write', c: 'var(--a-claude)', share: '41%', ttft: '0.9 s · 4.1 s', speed: '96 tok/s', good: '84%', extraL: 'Cache hit rate', extra: '88%' },
+{ name: 'Big reads', sub: 'Large read, small write', c: 'var(--a-codex)', share: '33%', ttft: '2.4 s · 14 s', speed: '88 tok/s', good: '81%', extraL: 'Cache hit rate', extra: '94%' },
+{ name: 'Long writes', sub: 'Small read, large write', c: 'var(--a-superset)', share: '9%', ttft: '1.1 s · 5 s', speed: '64 tok/s', good: '72%', extraL: 'Reasoning share', extra: '57%' },
+{ name: 'Deep dives', sub: 'Large read, large write', c: 'var(--a-conductor)', share: '17%', ttft: '6.4 s · 53 s', speed: '41 tok/s', good: '58%', extraL: 'Cut off at the limit', extra: '3.6%' }
+] };
+}
+}
+</script>
+</body>
+</html>

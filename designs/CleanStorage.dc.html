@@ -1,0 +1,92 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup Overview</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.crow{display:flex;align-items:center;gap:14px;padding:11px 20px;border-top:1px solid var(--border)}.crow:first-child{border-top:0}.qw{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--border)}.qw:first-child{border-top:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Cleanup" safe="96.6" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Cleanup</span><span class="s">Your disk, and what you can clear</span><span class="sp"></span><button class="btn btn-g">Rescan</button></div>
+<div class="tabs"><span class="on">Overview</span><span>Clean</span><span>Apps</span><span>Files</span><span>Optimize</span><span>Automate</span></div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; padding: 18px 32px 24px;">
+<div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+<div class="card" style="padding: 22px 26px; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: flex-end; gap: 28px;">
+<div style="flex: 1;">
+<div class="cap" style="display: flex; align-items: center; gap: 8px;">Macintosh HD<span class="tag green">Plenty of room</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 6px;"><span class="px" style="font-size: 72px;">612</span><span class="px muted" style="font-size: 26px;">GB free</span><span style="font-size: 14px; margin-left: 8px;" class="muted">of 994 GB · 23 GB of it macOS can purge</span></div>
+</div>
+<div style="width: 230px; display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; justify-content: space-between;"><span class="cap">Free space this week</span><span class="delta dn">−18 GB</span></div>
+<svg viewBox="0 0 230 48" width="230" height="48" aria-hidden="true"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4C8DF6" stop-opacity=".35"></stop><stop offset="1" stop-color="#4C8DF6" stop-opacity="0"></stop></linearGradient></defs><path d="M0 8 L35 10 L70 9 L105 14 L140 22 L175 28 L210 32 L230 36 V48 H0Z" fill="url(#g1)"></path><path d="M0 8 L35 10 L70 9 L105 14 L140 22 L175 28 L210 32 L230 36" fill="none" stroke="#4C8DF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="230" cy="36" r="3.5" fill="#4C8DF6"></circle></svg>
+</div>
+</div>
+<div class="sbar"><sc-for list="{{seg}}" as="s" hint-placeholder-count="9"><i class="{{s.k}}" style="flex: {{s.n}}; background: {{s.c}};"></i></sc-for></div>
+<div class="legend" style="gap: 18px;"><sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><span><i class="dot" style="background: {{c.c}};"></i>{{c.n}}</span></sc-for><span><i class="dot" style="background: repeating-linear-gradient(135deg, var(--muted-foreground) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--muted-foreground); width: 9px; height: 9px;"></i>Purgeable</span></div>
+</div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0; display: flex; flex-direction: column;">
+<div style="padding: 14px 20px 8px; display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Where it went</span><span class="cap">382 GB used</span></div>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="7">
+<div class="crow"><i class="dot" style="background: {{c.c}}; width: 10px; height: 10px;"></i><div style="flex: 1; min-width: 0;"><div style="font-weight: 600;">{{c.n}}</div><div class="cap" style="font-weight: 400;">{{c.s}}</div></div><span class="tag {{c.tc}}" style="display: {{c.td}};">{{c.t}}</span><span class="num" style="width: 70px;">{{c.v}}</span><span class="btn btn-g" style="height: 26px; padding: 0 8px; color: var(--primary-text); width: 64px; justify-content: flex-end;">{{c.a}}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+<div class="card" style="overflow: hidden;">
+<div style="padding: 16px 16px 8px; display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Quick wins</span><span class="cap">from the last scan</span></div>
+<sc-for list="{{wins}}" as="w" hint-placeholder-count="5">
+<div class="qw"><span class="ichip {{w.c}}" style="width: 34px; height: 34px; border-radius: 10px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{w.d}}"></path></svg></span><div style="flex: 1; min-width: 0;"><div style="font-weight: 600; line-height: 17px;">{{w.h}}</div><div class="cap" style="font-weight: 400; line-height: 15px;">{{w.t}}</div></div><span class="btn {{w.k}}" style="height: 28px; font-size: 12px; padding: 0 11px;">{{w.b}}</span></div>
+</sc-for>
+</div>
+<div class="card" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Disk health</span><span class="tag green">Verified</span></div>
+<div class="kv"><span>Drive</span><span>Apple SSD · APFS</span></div>
+<div class="kv"><span>Time Machine snapshots</span><span>17 GB · macOS frees them when needed</span></div>
+<div class="kv"><span>Last full scan</span><span>31 seconds · 4 min ago</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const C = function (n, v, c, s, t, tc, a) { return { n: n, v: v, c: c, s: s, t: t || '', tc: tc || 'green', td: t ? 'inline-flex' : 'none', a: a || 'Open' }; };
+const cats = [
+C('Apps', '74 GB', 'var(--c-apps)', '128 apps · 4 not opened in 6 months', '12.4 GB unused', 'green', 'Uninstall'),
+C('Developer', '96 GB', 'var(--c-dev)', 'Build folders, Xcode, package caches, Docker', '31 GB rebuildable', 'green', 'Clean'),
+C('Agent data', '71 GB', 'var(--c-agent)', 'Workspaces, transcripts and tool caches', '65.6 GB can go', 'green', 'Clean'),
+C('Media', '38 GB', 'var(--c-media)', 'Photos, Movies and Music', '', '', 'Open'),
+C('Documents', '42 GB', 'var(--c-docs)', 'Documents, Downloads and iCloud Drive', '38 GB large and old', 'amber', 'Review'),
+C('System', '47 GB', 'var(--c-system)', 'macOS and what it keeps for itself', 'macOS manages this', 'gray', 'Learn'),
+C('Other', '14 GB', 'var(--c-other)', 'Everything else, from Spotlight indexes to fonts', '', '', 'Open')
+];
+const seg = [74, 96, 71, 38, 42, 61 - 14, 14].map(function (n, i) { return { n: n, k: '', c: ['var(--c-apps)', 'var(--c-dev)', 'var(--c-agent)', 'var(--c-media)', 'var(--c-docs)', 'var(--c-system)', 'var(--c-other)'][i] }; });
+seg.push({ n: 23, k: 'purge', c: '' }); seg.push({ n: 589, k: 'free', c: '' });
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme, cats: cats, seg: seg,
+wins: [
+{ c: 'green', d: 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8', h: '96.6 GB is safe to clear', t: 'Build folders, caches and merged workspaces', b: 'Clean', k: 'btn-p' },
+{ c: 'blue', d: 'M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z', h: '4 apps you have not opened in 6 months', t: '12.4 GB with their leftovers', b: 'Review', k: 'btn-o' },
+{ c: 'amber', d: 'M3 2.5h6l3 3v8H3zM9 2.5v3h3', h: '38 GB of large, old files', t: 'Not opened in a year, mostly in Downloads', b: 'Review', k: 'btn-o' },
+{ c: 'violet', d: 'M8 2v6M4.5 4.5a5 5 0 1 0 7 0', h: '14 startup items', t: '3 slow your login the most', b: 'Review', k: 'btn-o' },
+{ c: 'blue', d: 'M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3', h: '3 maintenance tasks are due', t: 'DNS cache, Launch Services, font caches', b: 'Run', k: 'btn-o' }
+] };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1496 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 2620,
+      "title": "Today: every screen as it ships",
+      "page": "v1"
+    },
+    {
+      "file": "Principles.dc.html",
+      "x": 2040,
+      "y": 0,
+      "w": 1280,
+      "h": 780,
+      "title": "What changes",
+      "page": "v1"
+    },
+    {
+      "file": "Overview.dc.html",
+      "x": 3400,
+      "y": 0,
+      "w": 1280,
+      "h": 860,
+      "title": "Proposed: Overview",
+      "page": "v1"
+    },
+    {
+      "file": "Workspaces.dc.html",
+      "x": 2040,
+      "y": 980,
+      "w": 1280,
+      "h": 860,
+      "title": "Proposed: Workspaces",
+      "page": "v1"
+    },
+    {
+      "file": "Agents.dc.html",
+      "x": 3400,
+      "y": 980,
+      "w": 1280,
+      "h": 860,
+      "title": "Proposed: Agents",
+      "page": "v1"
+    },
+    {
+      "file": "System.dc.html",
+      "x": 2040,
+      "y": 1960,
+      "w": 1280,
+      "h": 860,
+      "title": "Proposed: System",
+      "page": "v1"
+    },
+    {
+      "file": "Skills.dc.html",
+      "x": 3400,
+      "y": 1960,
+      "w": 1280,
+      "h": 860,
+      "title": "Proposed: Skills",
+      "page": "v1"
+    },
+    {
+      "file": "Confirm.dc.html",
+      "x": 2040,
+      "y": 2940,
+      "w": 1280,
+      "h": 860,
+      "title": "Proposed: Confirm cleanup",
+      "page": "v1"
+    },
+    {
+      "file": "Sidebar.dc.html",
+      "x": 4760,
+      "y": 0,
+      "w": 236,
+      "h": 860,
+      "title": "Sidebar component",
+      "page": "v1"
+    },
+    {
+      "file": "Home.dc.html",
+      "x": 5100,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Suite: Home",
+      "page": "v1"
+    },
+    {
+      "file": "Traces.dc.html",
+      "x": 6620,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Suite: Traces",
+      "page": "v1"
+    },
+    {
+      "file": "TraceDetail.dc.html",
+      "x": 5100,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Suite: Trace detail",
+      "page": "v1"
+    },
+    {
+      "file": "Logs.dc.html",
+      "x": 6620,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Suite: Logs",
+      "page": "v1"
+    },
+    {
+      "file": "Fleet.dc.html",
+      "x": 5100,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Suite: Agent fleet",
+      "page": "v1"
+    },
+    {
+      "file": "Usage.dc.html",
+      "x": 6620,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Suite: Usage and budgets",
+      "page": "v1"
+    },
+    {
+      "file": "TraceTree.dc.html",
+      "x": 8140,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces: span tree",
+      "page": "v1"
+    },
+    {
+      "file": "Highlights.dc.html",
+      "x": 9660,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces: highlights",
+      "page": "v1"
+    },
+    {
+      "file": "Insights.dc.html",
+      "x": 8140,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights: how you work",
+      "page": "v1"
+    },
+    {
+      "file": "Prompts.dc.html",
+      "x": 9660,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights: prompt library",
+      "page": "v1"
+    },
+    {
+      "file": "Compare.dc.html",
+      "x": 8140,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces: compare two runs",
+      "page": "v1"
+    },
+    {
+      "file": "Share.dc.html",
+      "x": 9660,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces: share with redaction",
+      "page": "v1"
+    },
+    {
+      "file": "Speed.dc.html",
+      "x": 11180,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "Speed: where agent time goes",
+      "page": "v1"
+    },
+    {
+      "file": "Trends.dc.html",
+      "x": 12700,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "Speed: over time and against last week",
+      "page": "v1"
+    },
+    {
+      "file": "Reliability.dc.html",
+      "x": 11180,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "Reliability: what fails and loops",
+      "page": "v1"
+    },
+    {
+      "file": "Context.dc.html",
+      "x": 12700,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "Context and cache",
+      "page": "v1"
+    },
+    {
+      "file": "Metrics.dc.html",
+      "x": 11180,
+      "y": 2640,
+      "w": 2960,
+      "h": 1100,
+      "title": "Every metric we collect",
+      "page": "v1"
+    },
+    {
+      "file": "Advisor.dc.html",
+      "x": 14220,
+      "y": 0,
+      "w": 1440,
+      "h": 1400,
+      "title": "Advisor: which agent and tools for which task",
+      "page": "v1"
+    },
+    {
+      "file": "Structure.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 2000,
+      "h": 1040,
+      "title": "How the pages fold together",
+      "page": "v2"
+    },
+    {
+      "file": "Today.dc.html",
+      "x": 0,
+      "y": 1160,
+      "w": 1440,
+      "h": 900,
+      "title": "1 Today",
+      "page": "v2"
+    },
+    {
+      "file": "Sessions.dc.html",
+      "x": 1520,
+      "y": 1160,
+      "w": 1440,
+      "h": 900,
+      "title": "2 Sessions",
+      "page": "v2"
+    },
+    {
+      "file": "InsightsHub.dc.html",
+      "x": 0,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "title": "3 Insights",
+      "page": "v2"
+    },
+    {
+      "file": "Cleanup.dc.html",
+      "x": 1520,
+      "y": 2180,
+      "w": 1440,
+      "h": 900,
+      "title": "4 Cleanup",
+      "page": "v2"
+    },
+    {
+      "file": "AgentsSetup.dc.html",
+      "x": 0,
+      "y": 3200,
+      "w": 1440,
+      "h": 900,
+      "title": "5 Agents",
+      "page": "v2"
+    },
+    {
+      "file": "Palette.dc.html",
+      "x": 1520,
+      "y": 3200,
+      "w": 1440,
+      "h": 900,
+      "title": "Search and commands",
+      "page": "v2"
+    },
+    {
+      "file": "Nav.dc.html",
+      "x": 3040,
+      "y": 1160,
+      "w": 220,
+      "h": 900,
+      "title": "Navigation component",
+      "page": "v2"
+    },
+    {
+      "file": "TodayReclaim.dc.html",
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 900,
+      "title": "Today: Reclaim tab",
+      "page": "v2"
+    },
+    {
+      "file": "TodayOptimize.dc.html",
+      "x": 1520,
+      "y": 4320,
+      "w": 1440,
+      "h": 900,
+      "title": "Today: Optimize tab",
+      "page": "v2"
+    },
+    {
+      "file": "CleanFindings.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Findings: what Cleanup needs",
+      "page": "v3"
+    },
+    {
+      "file": "CleanReview.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Review: the trust ladder",
+      "page": "v3"
+    },
+    {
+      "file": "CleanDetail.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Review: why one item is safe",
+      "page": "v3"
+    },
+    {
+      "file": "CleanBasket.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Basket: confirm, then undo",
+      "page": "v3"
+    },
+    {
+      "file": "CleanMap.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Map: the whole disk by trust",
+      "page": "v3"
+    },
+    {
+      "file": "CleanAgentData.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Agent data: keep for how long",
+      "page": "v3"
+    },
+    {
+      "file": "CleanAutomate.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Automate: rules with a dry run",
+      "page": "v3"
+    },
+    {
+      "file": "CleanQuick.dc.html",
+      "x": 3040,
+      "y": 2040,
+      "w": 1440,
+      "h": 560,
+      "title": "Sidebar: reclaim and rescan anywhere",
+      "page": "v3"
+    },
+    {
+      "file": "InsightsFeed.dc.html",
+      "x": 80,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights: a short feed",
+      "page": "v4"
+    },
+    {
+      "file": "MenuBar.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Menu bar: the main way in",
+      "page": "v4"
+    },
+    {
+      "file": "FirstRun.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 800,
+      "title": "First run: three screens",
+      "page": "v4"
+    },
+    {
+      "file": "SettingsWin.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings: like System Settings",
+      "page": "v4"
+    },
+    {
+      "file": "Widgets.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 760,
+      "title": "Widgets, Spotlight, Shortcuts",
+      "page": "v4"
+    },
+    {
+      "file": "Notifications.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 700,
+      "title": "Notifications you can act on",
+      "page": "v4"
+    },
+    {
+      "file": "TodayA.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A: a briefing in words",
+      "page": "v5"
+    },
+    {
+      "file": "TodayB.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "B: four numbers and a timeline",
+      "page": "v5"
+    },
+    {
+      "file": "TodayC.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "C: your Mac first",
+      "page": "v5"
+    },
+    {
+      "file": "TodayD.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "D: agents first",
+      "page": "v5"
+    },
+    {
+      "file": "TodayE.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "E: briefing and numbers (A + B)",
+      "page": "v5"
+    },
+    {
+      "file": "CleanGap.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Gap: what a Mac cleaner covers",
+      "page": "v6"
+    },
+    {
+      "file": "CleanStorage.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Overview: your disk, by category",
+      "page": "v6"
+    },
+    {
+      "file": "CleanSmart.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Clean: junk, developer, agent data",
+      "page": "v6"
+    },
+    {
+      "file": "CleanApps.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Apps: uninstall with every leftover",
+      "page": "v6"
+    },
+    {
+      "file": "CleanFiles.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Files: large and old",
+      "page": "v6"
+    },
+    {
+      "file": "CleanOptimize.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Optimize: startup items and maintenance",
+      "page": "v6"
+    },
+    {
+      "file": "CleanRules.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Automate: rules and history",
+      "page": "v6"
+    },
+    {
+      "file": "CleanEverywhere.dc.html",
+      "x": 1520,
+      "y": 2040,
+      "w": 1440,
+      "h": 640,
+      "title": "Storage everywhere",
+      "page": "v6"
+    },
+    {
+      "file": "StrataSystem.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Strata: the identity",
+      "page": "v7"
+    },
+    {
+      "file": "StrataOverview.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Overview in Strata",
+      "page": "v7"
+    },
+    {
+      "file": "StrataClean.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Clean in Strata: basket with before and after",
+      "page": "v7"
+    },
+    {
+      "file": "Nav2.dc.html",
+      "x": 0,
+      "y": 1120,
+      "w": 232,
+      "h": 900,
+      "title": "Strata navigation component",
+      "page": "v7"
+    },
+    {
+      "file": "MacA.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A: Tahoe glass. Floating sidebar and toolbar over the content",
+      "page": "v8"
+    },
+    {
+      "file": "MacB.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "B: System Settings. Inset groups, one centred column",
+      "page": "v8"
+    },
+    {
+      "file": "MacC.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "C: Disk map. A ring chart and a basket tray (dark)",
+      "page": "v8"
+    },
+    {
+      "file": "MacD.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "D: Source list, table and inspector. A pro utility",
+      "page": "v8"
+    },
+    {
+      "file": "MacE.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "E: Menu bar first. Popover, with a native sheet (dark)",
+      "page": "v8"
+    },
+    {
+      "file": "GeodeTheme.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Geode: the theme, three gems and a lantern",
+      "page": "v9"
+    },
+    {
+      "file": "GeodeHome.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Tend: what we found",
+      "page": "v9"
+    },
+    {
+      "file": "GeodeStart.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Start: one pass, one lantern",
+      "page": "v9"
+    },
+    {
+      "file": "GeodeMap.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Cavern map: bubbles sized by space",
+      "page": "v9"
+    },
+    {
+      "file": "GeodeRun.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Tending: the lantern at work",
+      "page": "v9"
+    },
+    {
+      "file": "GeodeDone.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "All tended: what you got back",
+      "page": "v9"
+    },
+    {
+      "file": "GeodeWhitePalettes.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Four white themes for the cave",
+      "page": "v10"
+    },
+    {
+      "file": "GeodeWhitePorcelain.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Porcelain: Today, cool white and ultramarine",
+      "page": "v10"
+    },
+    {
+      "file": "GeodeWhiteSorbet.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Sorbet: Today, warm white and citrus",
+      "page": "v10"
+    },
+    {
+      "file": "GeodeWhiteGlacier.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Glacier: Today, icy white and pastel jelly",
+      "page": "v10"
+    },
+    {
+      "file": "GeodeWhiteInk.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Ink: Today, white paper, navy sidebar, coral lantern",
+      "page": "v10"
+    },
+    {
+      "file": "GlacierTraces.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces: sessions and what one did",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierInsights.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights: a short feed of what to change",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierCost.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights, Cost: spend by agent and model",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierCleanup.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup: your Mac at a glance",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierAgents.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Agents: what we watch, budgets, skills",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierToday.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Today: agents, spend and cleanup together",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierRun.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Tending: the lantern at work, with sonar rings and ticks",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierDone.dc.html",
+      "x": 1520,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "All tended: a number counts up, the bar fills",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierMotion.dc.html",
+      "x": 0,
+      "y": 3060,
+      "w": 1440,
+      "h": 1130,
+      "title": "Motion and states: easing, choreography, signals",
+      "page": "v11"
+    },
+    {
+      "file": "GlacierLive.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces, Live: every agent at a glance",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierTraceDetail.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Trace: span tree and one call",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierLogs.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces, Logs",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierPrompts.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces, Prompts you repeat",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierSpeed.dc.html",
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights, Speed",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierReliability.dc.html",
+      "x": 1520,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights, Reliability",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierAdvisor.dc.html",
+      "x": 3040,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Insights, Advisor: which agent for which task",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierClean.dc.html",
+      "x": 4560,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup, Clean: trust gems and the basket",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierApps.dc.html",
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup, Apps: remove with every leftover",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierFiles.dc.html",
+      "x": 1520,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup, Files: large and old",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierOptimize.dc.html",
+      "x": 3040,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup, Optimize: startup and maintenance",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierAutomate.dc.html",
+      "x": 4560,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup, Automate: rules and runs",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierConfirm.dc.html",
+      "x": 0,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup: confirm before the Trash",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierSkills.dc.html",
+      "x": 1520,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Agents, Skills to look at",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierTools.dc.html",
+      "x": 3040,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Agents, Tools and MCP servers",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierBudgets.dc.html",
+      "x": 4560,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Agents, Budgets",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierMenuBar.dc.html",
+      "x": 0,
+      "y": 4080,
+      "w": 1440,
+      "h": 900,
+      "title": "Menu bar popover",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierSettings.dc.html",
+      "x": 1520,
+      "y": 4080,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierFirstRun.dc.html",
+      "x": 3040,
+      "y": 4080,
+      "w": 1440,
+      "h": 900,
+      "title": "First run: three steps",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierNotifications.dc.html",
+      "x": 4560,
+      "y": 4080,
+      "w": 1440,
+      "h": 900,
+      "title": "Notifications and widgets",
+      "page": "v12"
+    },
+    {
+      "file": "GlacierPalette.dc.html",
+      "x": 0,
+      "y": 5100,
+      "w": 1440,
+      "h": 900,
+      "title": "Command palette",
+      "page": "v12"
+    },
+    {
+      "file": "KeeperIA.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "The rethink: 29 pages to 9",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperFoundations.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "Design system: foundations",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperComponents.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "Design system: components",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperToday.dc.html",
+      "x": 0,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "Today",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperSessions.dc.html",
+      "x": 1520,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "Traces › Sessions",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperTrace.dc.html",
+      "x": 3040,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "Trace: span tree and one step",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperInsights.dc.html",
+      "x": 4560,
+      "y": 1300,
+      "w": 1440,
+      "h": 1180,
+      "title": "Insights",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperSmartScan.dc.html",
+      "x": 0,
+      "y": 2700,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup › Smart scan",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperApps.dc.html",
+      "x": 1520,
+      "y": 2700,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup › Apps",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperFiles.dc.html",
+      "x": 3040,
+      "y": 2700,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup › Files, with Models",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperAutomations.dc.html",
+      "x": 4560,
+      "y": 2700,
+      "w": 1440,
+      "h": 900,
+      "title": "Cleanup › Automations",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperAgents.dc.html",
+      "x": 0,
+      "y": 4100,
+      "w": 1440,
+      "h": 900,
+      "title": "Agents",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperSettings.dc.html",
+      "x": 1520,
+      "y": 4100,
+      "w": 1440,
+      "h": 900,
+      "title": "Settings",
+      "page": "v13"
+    },
+    {
+      "file": "KeeperMenuBar.dc.html",
+      "x": 3040,
+      "y": 4100,
+      "w": 1440,
+      "h": 900,
+      "title": "Menu bar",
+      "page": "v13"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "t-today",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 1920,
+      "text": "Today",
+      "kind": "title1",
+      "page": "v1"
+    },
+    {
+      "id": "t-new",
+      "x": 2040,
+      "y": -300,
+      "w": 240,
+      "maxW": 2956,
+      "text": "Proposed",
+      "kind": "title1",
+      "page": "v1"
+    },
+    {
+      "id": "t-suite",
+      "x": 5100,
+      "y": -300,
+      "w": 240,
+      "maxW": 2960,
+      "text": "The full suite: observe, manage, clean",
+      "kind": "title1",
+      "page": "v1"
+    },
+    {
+      "id": "t-deep",
+      "x": 8140,
+      "y": -300,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Traces, deeper: understand how you work",
+      "kind": "title1",
+      "page": "v1"
+    },
+    {
+      "id": "t-perf",
+      "x": 11180,
+      "y": -300,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Performance, reliability and every metric",
+      "kind": "title1",
+      "page": "v1"
+    },
+    {
+      "id": "s-ask",
+      "x": 2040,
+      "y": 3840,
+      "w": 460,
+      "text": "Three calls for review: 1. Drop the pixel-notched panels for plain continuous corners. 2. Selected sidebar row as a quiet tint, not solid cobalt. 3. White cards on the grey ground.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v1"
+    },
+    {
+      "id": "t-v2",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2000,
+      "text": "Five places, not twenty",
+      "kind": "title1",
+      "page": "v2"
+    },
+    {
+      "id": "t-v3",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Cleanup, rethought: see it, trust it, undo it",
+      "kind": "title1",
+      "page": "v3"
+    },
+    {
+      "id": "s-v3",
+      "x": 1520,
+      "y": 2040,
+      "w": 460,
+      "text": "Calls for review: 1. Is Rebuildable / On a remote / Only here the right ladder, and are the names clear? 2. Basket plus 30-day Trash instead of direct delete. 3. Five tabs: Review, Map, Agent data, Automate, History, replacing Workspaces, Leftovers, Disk, Containers, Removed.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v3"
+    },
+    {
+      "id": "t-v4",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "A calm app: ambient first, window second",
+      "kind": "title1",
+      "page": "v4"
+    },
+    {
+      "id": "t-v5",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 2960,
+      "text": "The first screen: four ways to open the app",
+      "kind": "title1",
+      "page": "v5"
+    },
+    {
+      "id": "s-v5",
+      "x": 3040,
+      "y": 0,
+      "w": 460,
+      "text": "Which one? A reads like a briefing, B is the dashboard most people expect, C leads with disk and the Reclaim action, D leads with the agents. They all drop the four tabs and show one Reclaim number that matches the sidebar.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v5"
+    },
+    {
+      "id": "t-v6",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Cleanup, a full Mac cleaner: see the disk, then clean, uninstall, find, optimize",
+      "kind": "title1",
+      "page": "v6"
+    },
+    {
+      "id": "s-v6",
+      "x": 3040,
+      "y": 2040,
+      "w": 460,
+      "text": "Calls for review: 1. Is Overview the right first tab, with the disk at the top? 2. Six tabs: Overview, Clean, Apps, Files, Optimize, Automate (History now lives in Automate). 3. Apps, startup items and maintenance are new ground for us: which first? 4. Skip malware and updaters on purpose.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v6"
+    },
+    {
+      "id": "t-v7",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Strata: storage is sediment, so every kind of space has a texture and a colour",
+      "kind": "title1",
+      "page": "v7"
+    },
+    {
+      "id": "s-v7",
+      "x": 1520,
+      "y": 1120,
+      "w": 460,
+      "text": "Calls for review: 1. Textures plus colour for every kind of space. 2. Folder tabs instead of tab underlines and floating cards. 3. The measuring-tape gauge as the one signature, reused in the sidebar and the basket. 4. Bricolage Grotesque narrowed for numbers, Geist for text.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v7"
+    },
+    {
+      "id": "t-v8",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Five ways to feel like a Mac app: glass, settings, disk map, pro utility, menu bar",
+      "kind": "title1",
+      "page": "v8"
+    },
+    {
+      "id": "s-v8",
+      "x": 3040,
+      "y": 1020,
+      "w": 460,
+      "text": "Which one? A is the newest macOS look. B is the most familiar (System Settings). C leads with a picture of the disk. D is the densest and most powerful. E makes the menu bar the front door. They can mix: B or A for the window, E for the menu bar.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v8"
+    },
+    {
+      "id": "t-v9",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Geode: your disk is a cave, what grows back is a gem, what you cannot lose is a fossil",
+      "kind": "title1",
+      "page": "v9"
+    },
+    {
+      "id": "s-v9",
+      "x": 3040,
+      "y": 2040,
+      "w": 460,
+      "text": "Calls for review: 1. A world, not a dashboard: a cave, gems and one lantern. 2. The three trust tiers become materials: emerald, amethyst, amber. 3. One glowing lantern is the only primary action. 4. Cavern map sizes bubbles by space and tints them by trust. Dark and rich on purpose, like CleanMyMac, but its own story.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v9"
+    },
+    {
+      "id": "t-v10",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Geode in white: the same cave, lit from above, for agents and your Mac",
+      "kind": "title1",
+      "page": "v10"
+    },
+    {
+      "id": "s-v10",
+      "x": 3040,
+      "y": 1020,
+      "w": 460,
+      "text": "Which theme? Porcelain is the calmest and most Apple. Sorbet is playful. Glacier is the softest. Ink is the boldest, with a dark sidebar. All four show Today with live agents, spend and cleanup together, because the app now watches agents as well as your disk. Pick one and I will carry it through Traces, Insights, Cleanup and Agents.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v10"
+    },
+    {
+      "id": "t-v11",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Glacier, the whole app, with motion",
+      "kind": "title1",
+      "page": "v11"
+    },
+    {
+      "id": "s-v11",
+      "x": 3040,
+      "y": 2040,
+      "w": 460,
+      "text": "Fine-tuned: one 600 ms reveal when a screen opens, then only live things move. Shadows are now disciplined: flat surfaces with a hairline, a raised level for the selected tab, a floating level for popovers and sheets, and a window level. Never coloured. The lantern is the only glow.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v11"
+    },
+    {
+      "id": "t-v12",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Glacier, every other screen: Traces, Insights, Cleanup, Agents and the system pieces",
+      "kind": "title1",
+      "page": "v12"
+    },
+    {
+      "id": "s-v12",
+      "x": 1520,
+      "y": 5100,
+      "w": 460,
+      "text": "This page covers every screen not on the previous one: the sub-pages of Traces, Insights, Cleanup and Agents, plus the menu bar, Settings, first run, notifications, widgets and the command palette. Same system throughout: glyph tiles say what a thing is, trust gems appear only where safety is the question, one lantern per screen.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v12"
+    },
+    {
+      "id": "t-v13",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Keeper v2: 29 pages become 9, and the whole system gets quieter",
+      "kind": "title1",
+      "page": "v13"
+    },
+    {
+      "id": "s-v13",
+      "x": 4560,
+      "y": 0,
+      "w": 460,
+      "text": "Calls for review: 1. No tab strips: the sidebar lists the few pages inside the open area. 2. Models live under Files; Live is a group at the top of Sessions; Agents is one page. 3. Flat, hairline surfaces, one indigo accent, system type, a 4 pt grid. 4. Drawer always full height.",
+      "size": 24,
+      "fill": "blue",
+      "page": "v13"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "v13"
+  },
+  "pages": [
+    {
+      "id": "v13",
+      "name": "Keeper v2, fewer pages and a quieter system"
+    },
+    {
+      "id": "v12",
+      "name": "Glacier, every other screen"
+    },
+    {
+      "id": "v11",
+      "name": "Glacier, the whole app"
+    },
+    {
+      "id": "v10",
+      "name": "Geode in white, four themes"
+    },
+    {
+      "id": "v9",
+      "name": "Geode, a world to tend"
+    },
+    {
+      "id": "v8",
+      "name": "macOS native, five variants"
+    },
+    {
+      "id": "v7",
+      "name": "Strata, a distinct identity"
+    },
+    {
+      "id": "v6",
+      "name": "Cleanup, a full Mac cleaner"
+    },
+    {
+      "id": "v5",
+      "name": "Today, variants"
+    },
+    {
+      "id": "v4",
+      "name": "Calm, ambient app"
+    },
+    {
+      "id": "v3",
+      "name": "Cleanup, rethought"
+    },
+    {
+      "id": "v2",
+      "name": "Streamlined app"
+    },
+    {
+      "id": "v1",
+      "name": "Explorations"
+    }
+  ]
+}

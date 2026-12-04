@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search and commands</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px; position: relative;">
+<div class="win" style="filter: brightness(.92);">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Today" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main"><div class="bar"><span class="t">Today</span></div></div>
+</div>
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,.24); display: flex; justify-content: center; padding-top: 120px;">
+<div class="card" style="width: 680px; height: fit-content; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--border), 0 24px 60px -12px rgba(0,0,0,.4);">
+<div style="display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--border);"><svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 18px; height: 18px; color: var(--muted-foreground);"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.5 10.5 14 14"></path></svg><span style="font: 500 16px/22px var(--sans);">retry</span><span style="flex: 1;"></span><span class="tag gray">esc</span></div>
+<div style="padding: 6px 0 10px;">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div>
+<sc-if value="{{ r.isGroup }}" hint-placeholder-val="{{ false }}"><div class="cap" style="padding: 10px 20px 4px;">{{r.l}}</div></sc-if>
+<sc-if value="{{ r.isRow }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 12px; padding: 8px 20px; margin: 0 8px; border-radius: 10px; background: {{r.bg}};"><span class="ichip {{r.tone}}" style="width: 26px; height: 26px; border-radius: 8px;"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="{{r.d}}"></path></svg></span><div class="grow"><div class="n" style="font-weight: 500;">{{r.t}}</div><div class="d">{{r.s}}</div></div><span class="cap">{{r.k}}</span></div></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 18px; padding: 10px 20px; border-top: 1px solid var(--border); background: var(--muted); font-size: 12px; color: var(--muted-foreground);"><span>↵ Open</span><span>⌘↵ Open in a new window</span><span>Tab Filter by type</span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const list = 'M3 4h10M3 8h10M3 12h6', trash = 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8', shield = 'M8 2 3 4v4c0 3 2.2 5 5 6 2.8-1 5-3 5-6V4L8 2Z', bars = 'M3.5 13V8M8 13V3M12.5 13V6', pulse = 'M1.5 8h3l2-4.5 3 9 2-4.5h3';
+const G = function (l) { return { isGroup: true, isRow: false, l: l }; };
+const R = function (t, s, k, d, tone, on) { return { isGroup: false, isRow: true, t: t, s: s, k: k, d: d, tone: tone, bg: on ? 'var(--selected)' : 'transparent' }; };
+return { theme: this.props.theme || '', rows: [
+G('Sessions'),
+R('Fix billing retry for failed invoices', 'Claude Code · api-server · needs you', 'Session', list, 'violet', true),
+R('Retry failed invoices with backoff', 'Prompt · merged · $6.12', 'Prompt', list, 'violet'),
+G('Cleanup'),
+R('refactor-auth', 'Workspace · 11 GB · safe to remove', 'Workspace', trash, 'amber'),
+G('Insights'),
+R('Retries per task', 'Reliability · 1.8, down 14%', 'Metric', bars, 'blue'),
+G('Actions'),
+R('Remove all safe workspaces', '7 workspaces · 27 GB', 'Action', trash, 'red'),
+R('Set a daily budget', 'Agents, Budgets', 'Action', pulse, 'blue')
+] };
+}
+}
+</script>
+</body>
+</html>

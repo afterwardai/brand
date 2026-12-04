@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reliability</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Reliability" h="900" theme="{{theme}}" hint-size="236px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Reliability</span><span class="s">What fails, what loops, and what costs you retries</span><span class="sp"></span><button class="btn btn-o">Set an alert</button></div>
+<div class="tabs"><span class="on">Overview</span><span>Failures</span><span>Loops</span><span>Rejected edits</span></div>
+<div class="body" style="padding-top: 16px; gap: 14px;">
+<div class="toolbar"><span class="pill">Last 7 days</span><span class="pill">Compare to previous period</span><span class="pill">All agents</span></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="6"><div class="card kpi" style="padding-bottom: 14px;"><div class="l"><span>{{k.label}}</span><span class="delta {{k.tone}}">{{k.delta}}</span></div><div class="v" style="font-size: 24px;">{{k.value}}</div><div class="p">{{k.prior}}</div></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px;">
+<div class="card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Failed tool calls per day</span><span class="cap">By kind</span></div>
+<div class="stack" style="height: 120px;"><sc-for list="{{days}}" as="d" hint-placeholder-count="14"><div class="col" style="height: {{d.h}}px;"><sc-for list="{{d.segs}}" as="s" hint-placeholder-count="3"><i style="height: {{s.h}}px; background: {{s.c}}; display: block;"></i></sc-for></div></sc-for></div>
+<div class="legend"><span><i class="dot" style="background: var(--destructive)"></i>Tests and builds</span><span><i class="dot" style="background: var(--reclaim)"></i>Hooks and linters</span><span><i class="dot" style="background: var(--merged)"></i>Permission denied</span><span><i class="dot" style="background: var(--a-pi)"></i>Timeouts</span></div>
+</div>
+<div class="card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Failure rate by agent</span><span class="cap">Share of tool calls</span></div>
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="font-weight: 600; display: flex; align-items: center; gap: 6px;"><i class="dot" style="background: {{a.c}};"></i>{{a.n}}</span><span class="muted">{{a.v}}</span></div><div class="bar2"><i style="width: {{a.w}}%; background: {{a.c}};"></i></div></div></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; flex: 1; min-height: 0;">
+<div class="card" style="overflow: hidden;">
+<div style="padding: 14px 18px 4px;"><div class="sec" style="font-size: 14px;">Loops caught</div><div class="cap">The same command or edit repeated with no progress</div></div>
+<div class="list"><sc-for list="{{loops}}" as="l" hint-placeholder-count="4"><div class="row" style="padding: 8px 18px;"><span class="dot red"></span><div class="grow"><div class="n" style="font-weight: 500;">{{l.t}}</div><div class="d code" style="font-size: 11px;">{{l.c}}</div></div><span class="num">{{l.n}}</span><span class="cap" style="width: 56px; text-align: right;">{{l.cost}}</span></div></sc-for></div>
+</div>
+<div class="card" style="overflow: hidden;">
+<div style="padding: 14px 18px 4px;"><div class="sec" style="font-size: 14px;">Commands that fail most</div><div class="cap">Worth fixing once so every agent benefits</div></div>
+<div class="list"><sc-for list="{{cmds}}" as="l" hint-placeholder-count="4"><div class="row" style="padding: 8px 18px;"><span class="code grow">{{l.c}}</span><span class="cap">{{l.runs}} runs</span><span class="num" style="width: 64px; color: {{l.col}};">{{l.p}}</span></div></sc-for></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const seed = function (i, k) { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+const cols = ['var(--destructive)', 'var(--reclaim)', 'var(--merged)', 'var(--a-pi)'];
+const days = []; for (let i = 0; i < 14; i++) { const segs = []; let t = 0; for (let k = 0; k < 4; k++) { const h = Math.max(2, Math.round((4 + seed(i, k) * 24) * (k === 0 ? 1.7 : k === 1 ? 1 : 0.5))); t += h + 1; segs.push({ h: h, c: cols[k] }); } days.push({ h: Math.min(t, 116), segs: segs }); }
+const K = function (label, value, prior, delta, tone) { return { label: label, value: value, prior: prior, delta: delta, tone: tone }; };
+return { theme: this.props.theme || '', days: days,
+kpis: [ K('Failed tool calls', '10.4%', 'vs. 9.1% prior', '+1.3 pts', 'dn'), K('Retries per task', '1.8', 'vs. 2.1 prior', '−14%', 'up'), K('Loops caught', '7', 'vs. 4 prior', '+3', 'dn'), K('Edits you rejected', '6%', 'vs. 8% prior', '−2 pts', 'up'), K('Hook failures', '3.2%', 'vs. 3.0% prior', '+0.2 pts', 'fl'), K('Timeouts', '9', 'MCP and shell', '+2', 'dn') ],
+agents: [ { n: 'Claude Code', v: '10.9%', w: 78, c: 'var(--a-claude)' }, { n: 'Codex', v: '12.7%', w: 91, c: 'var(--a-codex)' }, { n: 'Conductor', v: '6.1%', w: 44, c: 'var(--a-conductor)' }, { n: 'Pi', v: '4.0%', w: 29, c: 'var(--a-pi)' } ],
+loops: [
+{ t: 'Re-ran the same failing test 9 times', c: 'cargo test billing::retry_exhausts_after_five', n: '9×', cost: '$1.40' },
+{ t: 'Edited the same file back and forth', c: 'web/src/export.ts · 6 edits, same lines', n: '6×', cost: '$0.90' },
+{ t: 'Retried a timed-out MCP call', c: 'github list_pull_requests', n: '5×', cost: '$0.31' },
+{ t: 'Re-read the same large file', c: 'src/api/orders.rs · 4 reads in 10 min', n: '4×', cost: '$0.62' }
+],
+cmds: [
+{ c: 'cargo test', runs: '412', p: '23%', col: 'var(--destructive)' },
+{ c: 'prettier --check', runs: '288', p: '17%', col: 'var(--destructive)' },
+{ c: 'npm run build', runs: '174', p: '11%', col: 'var(--reclaim-text)' },
+{ c: 'psql', runs: '96', p: '9%', col: 'var(--reclaim-text)' }
+] };
+}
+}
+</script>
+</body>
+</html>

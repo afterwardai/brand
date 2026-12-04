@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storage everywhere</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.pane{background:var(--sidebar);border-radius:16px;padding:14px 10px;box-shadow:var(--hairline);display:flex;flex-direction:column;justify-content:flex-end;flex:1}.pop{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--border),0 24px 60px -18px rgba(0,0,0,.45);padding:14px;display:flex;flex-direction:column;gap:12px}.mb{height:30px;border-radius:10px;background:var(--sidebar);box-shadow:var(--hairline);display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 16px;font:500 12px/1 var(--sans)}.mi{display:inline-flex;align-items:center;gap:6px}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 640px; padding: 36px 48px; display: flex; flex-direction: column; gap: 20px;">
+<div style="max-width: 880px;"><h1 style="font: 600 24px/30px var(--sans); letter-spacing: -0.6px;">Your storage is never more than a glance away</h1><p class="muted" style="font-size: 14px; line-height: 20px; margin-top: 4px;">The sidebar card, the menu bar and the popover all lead with how much room the Mac has. The space you can clear comes second. When free space gets low the card turns amber and the button changes to what will fix it.</p></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; flex: 1; min-height: 0;">
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Sidebar, plenty of room</span>
+<div class="pane"><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; flex-direction: column; gap: 6px;"><div style="display: flex; justify-content: space-between;"><span class="cap">Macintosh HD</span><span class="cap" style="color: var(--foreground); font-weight: 600;">612 GB free</span></div><div class="sbar" style="height: 6px; border-radius: 3px; gap: 1px;"><i style="flex: 74; background: var(--c-apps);"></i><i style="flex: 96; background: var(--c-dev);"></i><i style="flex: 71; background: var(--c-agent);"></i><i style="flex: 38; background: var(--c-media);"></i><i style="flex: 42; background: var(--c-docs);"></i><i style="flex: 61; background: var(--c-system);"></i><i class="purge" style="flex: 23;"></i><i class="free" style="flex: 589;"></i></div></div>
+<div style="height: 1px; background: var(--border); margin: 0 -12px;"></div>
+<div style="display: flex; justify-content: space-between;"><span class="cap">Safe to reclaim</span><span class="cap">4 min ago</span></div>
+<div style="display: flex; align-items: baseline; gap: 4px;"><span class="px" style="font-size: 28px;">96.6</span><span class="px muted" style="font-size: 13px;">GB</span></div>
+<div style="display: flex; gap: 6px;"><button class="btn btn-p" style="flex: 1; justify-content: center; height: 32px;">Reclaim</button><button class="btn btn-o" aria-label="Rescan" style="width: 32px; padding: 0; justify-content: center; height: 32px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3"></path></svg></button></div>
+</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Sidebar, getting full</span>
+<div class="pane"><div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 0 0 1.5px var(--reclaim), var(--shadow-card);">
+<div style="display: flex; flex-direction: column; gap: 6px;"><div style="display: flex; justify-content: space-between;"><span class="cap" style="color: var(--reclaim-text);">Macintosh HD is almost full</span><span class="cap" style="color: var(--reclaim-text); font-weight: 600;">38 GB free</span></div><div class="sbar" style="height: 6px; border-radius: 3px; gap: 1px;"><i style="flex: 74; background: var(--c-apps);"></i><i style="flex: 96; background: var(--c-dev);"></i><i style="flex: 71; background: var(--c-agent);"></i><i style="flex: 38; background: var(--c-media);"></i><i style="flex: 42; background: var(--c-docs);"></i><i style="flex: 61; background: var(--c-system);"></i><i style="flex: 22; background: var(--c-other);"></i><i class="free" style="flex: 38;"></i></div></div>
+<div style="height: 1px; background: var(--border); margin: 0 -12px;"></div>
+<div style="font-size: 12px; line-height: 17px;">Clearing build folders gives back <b style="font-weight: 600;">31 GB</b> in a minute.</div>
+<div style="display: flex; gap: 6px;"><button class="btn btn-p" style="flex: 1; justify-content: center; height: 32px;">Clear 31 GB</button><button class="btn btn-o" style="width: 32px; padding: 0; justify-content: center; height: 32px;" aria-label="See all"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"></path></svg></button></div>
+</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Popover</span>
+<div class="pane" style="justify-content: flex-start;"><div class="pop">
+<div style="display: flex; justify-content: space-between; align-items: center;"><span style="font: 600 14px/20px var(--sans);">AI Keeper</span><span class="cap">Scanned 4 min ago</span></div>
+<div><div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font: 600 14px/18px var(--sans);">612 GB free</span><span class="cap">of 994 GB</span></div><div class="sbar" style="height: 8px; border-radius: 4px; gap: 1px; margin-top: 6px;"><i style="flex: 74; background: var(--c-apps);"></i><i style="flex: 96; background: var(--c-dev);"></i><i style="flex: 71; background: var(--c-agent);"></i><i style="flex: 38; background: var(--c-media);"></i><i style="flex: 42; background: var(--c-docs);"></i><i style="flex: 61; background: var(--c-system);"></i><i class="purge" style="flex: 23;"></i><i class="free" style="flex: 589;"></i></div></div>
+<div style="display: flex; align-items: center; gap: 12px;"><span class="ichip green"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8"></path></svg></span><div style="flex: 1;"><div style="font: 600 14px/18px var(--sans);">96.6 GB safe to reclaim</div><div class="cap">16.4 GB more needs a look</div></div><span class="btn btn-p" style="height: 28px; font-size: 12px;">Reclaim</span></div>
+</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px;"><span class="cap">Menu bar, your choice</span>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div class="mb"><span class="mi"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5c0-1 2.2-2 5-2s5 1 5 2-2.2 2-5 2-5-1-5-2ZM3 4.5v7c0 1 2.2 2 5 2s5-1 5-2v-7"></path></svg>612 GB free</span></div>
+<div class="mb"><span class="mi"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5c0-1 2.2-2 5-2s5 1 5 2-2.2 2-5 2-5-1-5-2ZM3 4.5v7c0 1 2.2 2 5 2s5-1 5-2v-7"></path></svg>96 GB to reclaim</span></div>
+<div class="mb"><span class="mi" style="color: var(--reclaim-text);"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5c0-1 2.2-2 5-2s5 1 5 2-2.2 2-5 2-5-1-5-2ZM3 4.5v7c0 1 2.2 2 5 2s5-1 5-2v-7"></path></svg><span style="color: var(--foreground);">38 GB free</span></span></div>
+<div class="mb"><span class="mi"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5c0-1 2.2-2 5-2s5 1 5 2-2.2 2-5 2-5-1-5-2ZM3 4.5v7c0 1 2.2 2 5 2s5-1 5-2v-7"></path></svg>$25</span></div>
+<div class="cap" style="line-height: 16px;">Free space, safe to reclaim, today's spend or icon only. The icon turns amber below your low-disk limit.</div>
+</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu bar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.mb{height:30px;border-radius:10px;background:var(--sidebar);box-shadow:var(--hairline);display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:0 16px;font:500 12px/1 var(--sans)}.mi{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px}.mi.on{background:var(--hover)}.pop{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--border),0 24px 60px -18px rgba(0,0,0,.35);padding:14px;display:flex;flex-direction:column;gap:12px;corner-shape:squircle}.blk{display:flex;align-items:center;gap:12px}.lk{display:flex;align-items:center;justify-content:space-between;height:30px;padding:0 10px;margin:0 -4px;border-radius:8px;font-size:13px}.lk .c{color:var(--muted-foreground);font-size:11px}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px; padding: 36px 48px; display: flex; flex-direction: column; gap: 22px;">
+<div style="max-width: 820px;"><h1 style="font: 600 24px/30px var(--sans); letter-spacing: -0.6px;">The menu bar item is the main way to use Keeper</h1><p class="muted" style="font-size: 14px; line-height: 20px; margin-top: 4px;">Three facts, one action each. The icon changes with state so you notice without opening anything. The window is for when you want to dig in.</p></div>
+<div class="mb">
+<div style="display: flex; gap: 22px; margin-right: auto; color: var(--muted-foreground);"><span>Keeper states in the menu bar</span></div>
+<sc-for list="{{icons}}" as="m" hint-placeholder-count="5"><span class="mi {{m.on}}" style="color: {{m.c}};"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5c0-1 2.2-2 5-2s5 1 5 2-2.2 2-5 2-5-1-5-2ZM3 4.5v7c0 1 2.2 2 5 2s5-1 5-2v-7"></path></svg><span style="color: var(--foreground);">{{m.t}}</span></span></sc-for>
+</div>
+<div style="display: flex; gap: 22px;" class="cap"><sc-for list="{{icons}}" as="m" hint-placeholder-count="5"><span style="flex: 1;">{{m.n}}</span></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; flex: 1; min-height: 0; align-items: start; padding-top: 6px;">
+<sc-for list="{{pops}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<span class="cap">{{p.label}}</span>
+<div class="pop">
+<div style="display: flex; align-items: center; justify-content: space-between;"><span style="font: 600 14px/20px var(--sans);">AI Keeper</span><span class="cap" style="display: inline-flex; align-items: center; gap: 6px;"><i class="dot ok" style="width: 6px; height: 6px;"></i>Scanned 4 min ago<svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 13px; height: 13px;"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3"></path></svg></span></div>
+<div style="display: {{p.bd}}; border-radius: 12px; background: {{p.bb}}; color: {{p.bc}}; padding: 10px 12px; flex-direction: column; gap: 8px;"><div style="font-size: 12px; line-height: 17px;"><b style="font-weight: 600;">{{p.bh}}</b> {{p.bt}}</div><div style="display: flex; gap: 6px;"><span class="btn btn-p" style="height: 26px; font-size: 12px; padding: 0 10px;">{{p.ba}}</span><span class="btn btn-o" style="height: 26px; font-size: 12px; padding: 0 10px;">Dismiss</span></div></div>
+<div class="blk"><span class="ichip green"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8"></path></svg></span><div style="flex: 1;"><div style="font: 600 14px/18px var(--sans);">{{p.d}}</div><div class="cap">{{p.ds}}</div></div><span class="btn btn-p" style="height: 28px; font-size: 12px;">Reclaim</span></div>
+<div class="blk"><span class="ichip blue"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 13V8M8 13V3M12.5 13V6"></path></svg></span><div style="flex: 1;"><div style="font: 600 14px/18px var(--sans);">$25.30 today</div><div class="bar2" style="margin-top: 6px;"><i style="width: 63%; background: var(--primary);"></i></div><div class="cap" style="margin-top: 4px;">63% of your $40 daily budget</div></div></div>
+<div class="blk" style="align-items: flex-start;"><span class="ichip violet"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8h3l2-4.5 3 9 2-4.5h3"></path></svg></span><div style="flex: 1;"><div style="font: 600 14px/18px var(--sans);">{{p.a}}</div><div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 12px;"><span style="display: flex; align-items: center; gap: 8px;"><i class="dot blue"></i><span style="flex: 1;">ai-keeper</span><span class="muted">working · 1 min</span></span><span style="display: flex; align-items: center; gap: 8px;"><i class="dot {{p.wd}}"></i><span style="flex: 1;">objective-ptolemy</span><span class="muted">{{p.ws}}</span></span><span style="display: flex; align-items: center; gap: 8px;"><i class="dot gray"></i><span style="flex: 1;">onboarding-ux</span><span class="muted">idle · 34 min</span></span></div></div></div>
+<div style="border-top: 1px solid var(--border); margin: 0 -14px; padding: 6px 14px 0; display: flex; flex-direction: column;">
+<div class="lk"><span>Open AI Keeper</span><span class="c">⌘O</span></div>
+<div class="lk"><span>Pause alerts</span><span class="c">1 hour ›</span></div>
+<div class="lk"><span>Settings…</span><span class="c">⌘,</span></div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme || '',
+icons: [
+{ t: '', c: 'var(--foreground)', n: 'Quiet: nothing needs you', on: '' },
+{ t: '28 GB', c: 'var(--ok-text)', n: 'Safe to reclaim', on: '' },
+{ t: '', c: 'var(--primary-text)', n: 'Scanning, icon pulses', on: '' },
+{ t: 'Disk low', c: 'var(--reclaim-text)', n: 'Disk filling fast', on: '' },
+{ t: '1', c: 'var(--primary-text)', n: 'An agent needs you', on: 'on' }
+],
+pops: [
+{ label: 'Calm', bd: 'none', bb: '', bc: '', bh: '', bt: '', ba: '', d: '28.0 GB safe to reclaim', ds: '16.4 GB more needs a look', a: '5 agents running', wd: 'blue', ws: 'working · 20 hr' },
+{ label: 'Disk filling fast', bd: 'flex', bb: 'var(--reclaim-tint)', bc: 'var(--reclaim-text)', bh: 'Free space fell 10 GB in 10 minutes.', bt: 'Docker in objective-ptolemy wrote most of it.', ba: 'Clear build cache', d: '28.0 GB safe to reclaim', ds: '9.4 GB is build cache', a: '5 agents running', wd: 'blue', ws: 'working · 20 hr' },
+{ label: 'An agent needs you', bd: 'flex', bb: 'var(--primary-tint)', bc: 'var(--primary-text)', bh: 'objective-ptolemy is waiting.', bt: 'It asked to run a command outside its folder.', ba: 'Open session', d: '28.0 GB safe to reclaim', ds: '16.4 GB more needs a look', a: '5 running · 1 waiting', wd: 'amber', ws: 'waiting · 3 min' }
+] };
+}
+}
+</script>
+</body>
+</html>

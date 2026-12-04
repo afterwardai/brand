@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup Automate</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.sent b{font-weight:600}.fld{display:inline-flex;align-items:center;height:26px;padding:0 9px;margin:0 2px;border-radius:7px;background:var(--primary-tint);color:var(--primary-text);font-weight:600}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Cleanup" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Cleanup</span><span class="s">Rules that keep the Mac tidy, and never touch unsaved work</span><span class="sp"></span><button class="btn btn-p">New rule</button></div>
+<div class="tabs"><span>Review</span><span>Map</span><span>Agent data</span><span class="on">Automate</span><span>History</span></div>
+<div class="body" style="padding-top: 16px; gap: 14px;">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; flex: 1; min-height: 0;">
+<div style="display: flex; flex-direction: column; gap: 12px; min-height: 0;">
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+<div class="card" style="padding: 16px 20px; display: flex; align-items: center; gap: 16px;">
+<span class="ichip {{r.ic}}" style="width: 34px; height: 34px; border-radius: 10px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{r.d}}"></path></svg></span>
+<div style="flex: 1; min-width: 0;"><div class="sent" style="font-size: 14px; line-height: 20px;">{{r.t}}</div><div class="muted" style="font-size: 12px; line-height: 17px; margin-top: 2px;">{{r.s}}</div></div>
+<div style="text-align: right; flex: none;"><div class="num-lg">{{r.v}}</div><div class="cap">would have freed last month</div></div>
+<span class="switch {{r.on}}"></span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-height: 0;">
+<div class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Edit rule</span><span class="tag green">Rebuildable only</span></div>
+<div style="font-size: 14px; line-height: 32px;">When free space is below<span class="fld">60 GB</span>clear<span class="fld">build folders</span>that nobody opened for<span class="fld">14 days</span>in<span class="fld">all projects</span>.</div>
+<div style="border-radius: 12px; background: var(--muted); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;">
+<div class="cap">Dry run, last 4 weeks</div>
+<div class="stack" style="height: 56px; gap: 8px;"><sc-for list="{{weeks}}" as="w" hint-placeholder-count="4"><div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; justify-content: flex-end; height: 100%;"><div class="num" style="font-size: 12px;">{{w.v}}</div><i style="display: block; width: 100%; border-radius: 4px; background: var(--ok); height: {{w.h}}px;"></i></div></sc-for></div>
+<div class="legend" style="justify-content: space-between;"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span></div>
+</div>
+<div style="display: flex; gap: 8px;"><button class="btn btn-p" style="flex: 1; justify-content: center;">Save rule</button><button class="btn btn-o">Run now</button></div>
+</div>
+<div class="card" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+<span class="sec">Guardrails for every rule</span>
+<div class="step"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>Never touches uncommitted changes or unpushed commits</div>
+<div class="step"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>Skips any folder an agent has open</div>
+<div class="step"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>Everything goes to Trash for 30 days</div>
+<div class="step"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path></svg>Skips folders you pinned as Keep</div>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; background: var(--muted); border-radius: 12px; padding: 10px 12px;"><div style="flex: 1; font-size: 12px; line-height: 16px;"><b style="font-weight: 600;">Friday digest</b><div class="muted">A notification listing what ran and a link to undo</div></div><span class="switch on"></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return { theme: this.props.theme || '',
+weeks: [{ v: '6 GB', h: 22 }, { v: '9 GB', h: 32 }, { v: '4 GB', h: 16 }, { v: '11 GB', h: 40 }],
+rules: [
+{ ic: 'green', d: 'M2 4.5h4l1.5 1.5H14v6.5H2z', on: 'on', t: 'Clear build folders nobody opened for 14 days', s: 'Runs when free space is below 60 GB · Rebuildable', v: '30 GB' },
+{ ic: 'violet', d: 'M5 3v7M5 12.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM11 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM11 6.5c0 3-6 1.5-6 3.5', on: 'on', t: 'Remove a workspace 3 days after its pull request merges', s: 'Every Friday · On a remote · asks first if it holds more than 5 GB', v: '41 GB' },
+{ ic: 'green', d: 'M8 2 14 5 8 8 2 5ZM2 8l6 3 6-3M2 11l6 3 6-3', on: 'on', t: 'Prune Docker build cache above 20 GB', s: 'Checks daily · Rebuildable', v: '9 GB' },
+{ ic: 'amber', d: 'M4 2.5h5l3 3v8H4zM9 2.5v3h3', on: '', t: 'Archive transcripts older than 60 days', s: 'First of the month · Only here · zipped, stays searchable in Traces', v: '3.8 GB' }
+] };
+}
+}
+</script>
+</body>
+</html>

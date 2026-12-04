@@ -1,0 +1,602 @@
+{
+ "name": "AI Keeper",
+ "version": 2,
+ "color": {
+  "themes": [
+   {
+    "id": "light",
+    "name": "Light"
+   },
+   {
+    "id": "dark",
+    "name": "Dark"
+   }
+  ],
+  "tokens": [
+   {
+    "name": "background",
+    "value": {
+     "light": "#F5F5F7",
+     "dark": "#0E0E10"
+    },
+    "usage": "App window and page canvas. Cards, rows and popovers sit above it. Text on it: `foreground`, `muted-foreground`."
+   },
+   {
+    "name": "foreground",
+    "value": {
+     "light": "#1D1D1F",
+     "dark": "#F5F5F7"
+    },
+    "usage": "Primary text and glyphs on `background`, `card`, `popover` and `muted`."
+   },
+   {
+    "name": "card",
+    "value": {
+     "light": "#FFFFFF",
+     "dark": "#1A1A1C"
+    },
+    "usage": "Raised surfaces: cards, list rows, the composer, dialogs. Text on it: `card-foreground`, `muted-foreground`."
+   },
+   {
+    "name": "card-foreground",
+    "value": {
+     "light": "{foreground}",
+     "dark": "{foreground}"
+    },
+    "usage": "Text on `card`."
+   },
+   {
+    "name": "popover",
+    "value": {
+     "light": "#FFFFFF",
+     "dark": "#232326"
+    },
+    "usage": "Menus, tooltips, dialogs and toasts, one step above `card`."
+   },
+   {
+    "name": "popover-foreground",
+    "value": {
+     "light": "{foreground}",
+     "dark": "{foreground}"
+    },
+    "usage": "Text on `popover`."
+   },
+   {
+    "name": "sidebar",
+    "value": {
+     "light": "rgba(246,246,248,0.72)",
+     "dark": "rgba(28,28,30,0.72)"
+    },
+    "usage": "The sidebar material. Always paired with a 24px backdrop blur and 1.8 saturation so content behind it shows through."
+   },
+   {
+    "name": "muted",
+    "value": {
+     "light": "#EFEFF2",
+     "dark": "#232326"
+    },
+    "usage": "Quiet fills: tracks, disabled fields, the empty half of a meter, tile grounds. Text on it: `muted-foreground` or `foreground`."
+   },
+   {
+    "name": "muted-foreground",
+    "value": {
+     "light": "#66666B",
+     "dark": "#A1A1A6"
+    },
+    "usage": "Secondary text, captions and placeholders on `background`, `card`, `popover` and `muted` (at least 4.5:1 on each in both themes)."
+   },
+   {
+    "name": "secondary",
+    "value": {
+     "light": "#EBEBF0",
+     "dark": "#2A2A2E"
+    },
+    "usage": "Fill of the secondary button and segmented control track. Text on it: `secondary-foreground`."
+   },
+   {
+    "name": "secondary-foreground",
+    "value": {
+     "light": "{foreground}",
+     "dark": "{foreground}"
+    },
+    "usage": "Text on `secondary`."
+   },
+   {
+    "name": "hover",
+    "value": {
+     "light": "rgba(0,0,0,0.05)",
+     "dark": "rgba(255,255,255,0.07)"
+    },
+    "usage": "Overlay for hover on rows, ghost buttons and menu items. Never a solid fill."
+   },
+   {
+    "name": "selected",
+    "value": {
+     "light": "rgba(47,69,255,0.10)",
+     "dark": "rgba(110,125,255,0.20)"
+    },
+    "usage": "A selected row or tile inside content. The sidebar uses solid `primary` instead."
+   },
+   {
+    "name": "border",
+    "value": {
+     "light": "rgba(0,0,0,0.08)",
+     "dark": "rgba(255,255,255,0.10)"
+    },
+    "usage": "Hairline around cards and between rows. Decorative: it never carries meaning alone."
+   },
+   {
+    "name": "input",
+    "value": {
+     "light": "#8E8E93",
+     "dark": "#8E8E93"
+    },
+    "usage": "Border of text fields, checkboxes and other controls whose edge must be seen (3:1 against `card` and `background`)."
+   },
+   {
+    "name": "ring",
+    "value": {
+     "light": "#2F45FF",
+     "dark": "#8C99FF"
+    },
+    "usage": "Keyboard focus ring: 2px, offset 2px, solid. At least 3:1 on every surface."
+   },
+   {
+    "name": "primary",
+    "value": {
+     "light": "#2F45FF",
+     "dark": "#4A5CFF"
+    },
+    "usage": "The one action colour: primary buttons, the selected sidebar row, switches, links' fill. Text on it: `primary-foreground`."
+   },
+   {
+    "name": "primary-foreground",
+    "value": {
+     "light": "#FFFFFF",
+     "dark": "#FFFFFF"
+    },
+    "usage": "Text and glyphs on `primary` (6.1:1 light, 4.9:1 dark)."
+   },
+   {
+    "name": "primary-text",
+    "value": {
+     "light": "#2F45FF",
+     "dark": "#8C99FF"
+    },
+    "usage": "Links, tinted-button labels and active glyphs on `background`, `card` and `popover`."
+   },
+   {
+    "name": "primary-tint",
+    "value": {
+     "light": "rgba(47,69,255,0.10)",
+     "dark": "rgba(110,125,255,0.20)"
+    },
+    "usage": "Ground of tinted buttons and the blue icon chip. Label on it: `primary-text`."
+   },
+   {
+    "name": "reclaim",
+    "value": {
+     "light": "#FF9F0A",
+     "dark": "#FFB340"
+    },
+    "usage": "Space you can get back: amounts, bars and the crate. Fill or glyph only, never small text. Text on it: `reclaim-foreground`."
+   },
+   {
+    "name": "reclaim-foreground",
+    "value": {
+     "light": "#1D1D1F",
+     "dark": "#1D1D1F"
+    },
+    "usage": "Text on `reclaim` fills (9:1)."
+   },
+   {
+    "name": "reclaim-text",
+    "value": {
+     "light": "#B25E00",
+     "dark": "#FFB340"
+    },
+    "usage": "Amber used as text, such as '8.6 GB can be freed', on `background` and `card` (4.6:1 light)."
+   },
+   {
+    "name": "reclaim-tint",
+    "value": {
+     "light": "rgba(255,159,10,0.16)",
+     "dark": "rgba(255,179,64,0.18)"
+    },
+    "usage": "Ground of the amber icon chip and 'review first' badges."
+   },
+   {
+    "name": "merged",
+    "value": {
+     "light": "#7C3AED",
+     "dark": "#B794F6"
+    },
+    "usage": "A merged pull request: its dot and label. Text and glyphs on `background`, `card` (5.7:1)."
+   },
+   {
+    "name": "merged-tint",
+    "value": {
+     "light": "rgba(124,58,237,0.10)",
+     "dark": "rgba(183,148,246,0.20)"
+    },
+    "usage": "Ground of the violet icon chip and merged badges."
+   },
+   {
+    "name": "destructive",
+    "value": {
+     "light": "#D70015",
+     "dark": "#FF6961"
+    },
+    "usage": "Data loss: uncommitted work, Remove buttons, errors. Used as fill, text or glyph on `background` and `card` (5.4:1 light)."
+   },
+   {
+    "name": "destructive-foreground",
+    "value": {
+     "light": "#FFFFFF",
+     "dark": "#2B0A08"
+    },
+    "usage": "Text on a `destructive` fill: white in light, near-black in dark (the lighter dark red needs dark text)."
+   },
+   {
+    "name": "destructive-tint",
+    "value": {
+     "light": "rgba(215,0,21,0.08)",
+     "dark": "rgba(255,105,97,0.18)"
+    },
+    "usage": "Ground of the red icon chip and error banners."
+   },
+   {
+    "name": "pixel-off",
+    "value": {
+     "light": "rgba(0,0,0,0.10)",
+     "dark": "rgba(255,255,255,0.12)"
+    },
+    "usage": "The unfilled squares of a pixel meter and an empty contribution cell."
+   },
+   {
+    "name": "brand-ink",
+    "value": {
+     "light": "#0C1240",
+     "dark": "#0C1240"
+    },
+    "usage": "Outline and eyes of the robot, in both themes. Only inside the logo and robot art."
+   }
+  ]
+ },
+ "type": {
+  "fonts": [
+   {
+    "family": "Bricolage Grotesque",
+    "file": "fonts/BricolageGrotesque.ttf",
+    "weight": "200 800",
+    "style": "normal"
+   },
+   {
+    "family": "Jersey 15",
+    "file": "fonts/Jersey15-Regular.ttf",
+    "weight": "400",
+    "style": "normal"
+   },
+   {
+    "family": "JetBrains Mono",
+    "file": "fonts/JetBrainsMono.ttf",
+    "weight": "100 800",
+    "style": "normal"
+   }
+  ],
+  "families": {
+   "sans": "\"Bricolage Grotesque\", -apple-system, \"SF Pro Text\", system-ui, sans-serif",
+   "pixel": "\"Jersey 15\", \"Bricolage Grotesque\", monospace",
+   "mono": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, monospace"
+  },
+  "groups": [
+   {
+    "name": "Display",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "display-xl",
+      "fontSize": "56px",
+      "lineHeight": "60px",
+      "fontWeight": 600,
+      "letterSpacing": "-1.8px",
+      "opticalSize": 96,
+      "usage": "Website hero. Tracking tightens as size grows, the way Apple sets display type."
+     },
+     {
+      "name": "display",
+      "fontSize": "40px",
+      "lineHeight": "44px",
+      "fontWeight": 600,
+      "letterSpacing": "-1.2px",
+      "opticalSize": 72,
+      "usage": "Page and section headlines on the website."
+     },
+     {
+      "name": "title-1",
+      "fontSize": "28px",
+      "lineHeight": "34px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.7px",
+      "opticalSize": 36,
+      "usage": "Page title inside the app and empty-state titles."
+     },
+     {
+      "name": "title-2",
+      "fontSize": "22px",
+      "lineHeight": "28px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.45px",
+      "opticalSize": 28,
+      "usage": "Dialog titles and card group titles."
+     },
+     {
+      "name": "title-3",
+      "fontSize": "18px",
+      "lineHeight": "24px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.3px",
+      "opticalSize": 20,
+      "usage": "Section titles inside a page."
+     },
+     {
+      "name": "headline",
+      "fontSize": "15px",
+      "lineHeight": "20px",
+      "fontWeight": 600,
+      "letterSpacing": "-0.2px",
+      "usage": "Row titles, card titles, button labels at large size."
+     }
+    ]
+   },
+   {
+    "name": "Text",
+    "family": "sans",
+    "styles": [
+     {
+      "name": "body",
+      "fontSize": "15px",
+      "lineHeight": "22px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.1px",
+      "usage": "Running text on the website and in dialogs."
+     },
+     {
+      "name": "body-strong",
+      "fontSize": "15px",
+      "lineHeight": "22px",
+      "fontWeight": 500,
+      "letterSpacing": "-0.1px",
+      "usage": "Emphasis inside body text and form labels."
+     },
+     {
+      "name": "callout",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.1px",
+      "usage": "Descriptions under card titles."
+     },
+     {
+      "name": "small",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 400,
+      "letterSpacing": "-0.05px",
+      "usage": "Default size for app controls, table cells and sidebar rows (matches macOS 13pt)."
+     },
+     {
+      "name": "small-strong",
+      "fontSize": "13px",
+      "lineHeight": "18px",
+      "fontWeight": 500,
+      "letterSpacing": "-0.05px",
+      "usage": "Buttons, tabs and table headers."
+     },
+     {
+      "name": "caption",
+      "fontSize": "12px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Secondary line under a row title, timestamps, helper text."
+     },
+     {
+      "name": "micro",
+      "fontSize": "11px",
+      "lineHeight": "14px",
+      "fontWeight": 500,
+      "letterSpacing": "0.1px",
+      "usage": "Badges and the smallest labels. Never below 11px."
+     }
+    ]
+   },
+   {
+    "name": "Figures",
+    "family": "pixel",
+    "styles": [
+     {
+      "name": "figure-xl",
+      "fontSize": "96px",
+      "lineHeight": "88px",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "The single hero number on a page, such as '107.9 GB'. One per screen."
+     },
+     {
+      "name": "figure-lg",
+      "fontSize": "56px",
+      "lineHeight": "52px",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Headline numbers in a stat or a dialog result."
+     },
+     {
+      "name": "figure-md",
+      "fontSize": "32px",
+      "lineHeight": "32px",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Numbers in a stat strip or card."
+     },
+     {
+      "name": "tag",
+      "fontSize": "15px",
+      "lineHeight": "16px",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Tags and gauges that name a quantity, such as 'free 258 GB'."
+     }
+    ]
+   },
+   {
+    "name": "Code",
+    "family": "mono",
+    "styles": [
+     {
+      "name": "code",
+      "fontSize": "13px",
+      "lineHeight": "20px",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Commands, paths and terminal output."
+     },
+     {
+      "name": "code-sm",
+      "fontSize": "12px",
+      "lineHeight": "18px",
+      "fontWeight": 400,
+      "letterSpacing": "0",
+      "usage": "Inline code and paths in captions."
+     }
+    ]
+   }
+  ]
+ },
+ "spacing": {
+  "note": "A 4pt grid. Hit targets are at least 28pt tall on the desktop and 44pt on touch.",
+  "tokens": [
+   {
+    "name": "space-1",
+    "value": "4px",
+    "usage": "Gap between a glyph and its label inside a chip; meter gap is 2px."
+   },
+   {
+    "name": "space-2",
+    "value": "8px",
+    "usage": "Gap inside a control group; row inner gap."
+   },
+   {
+    "name": "space-3",
+    "value": "12px",
+    "usage": "Row padding (vertical); gap between a card's title and text."
+   },
+   {
+    "name": "space-4",
+    "value": "16px",
+    "usage": "Card and field padding; standard gap between siblings."
+   },
+   {
+    "name": "space-5",
+    "value": "20px",
+    "usage": "Dialog padding on compact windows."
+   },
+   {
+    "name": "space-6",
+    "value": "24px",
+    "usage": "Card padding when it holds media; section inner padding."
+   },
+   {
+    "name": "space-8",
+    "value": "32px",
+    "usage": "Gap between sections inside a page."
+   },
+   {
+    "name": "space-10",
+    "value": "40px",
+    "usage": "Page gutter on wide windows."
+   },
+   {
+    "name": "space-12",
+    "value": "48px",
+    "usage": "Between a page's header and its first section."
+   },
+   {
+    "name": "space-16",
+    "value": "64px",
+    "usage": "Large vertical rhythm on the website."
+   }
+  ]
+ },
+ "radius": {
+  "note": "Corners are continuous (squircle) wherever the platform supports it: SwiftUI .continuous, CSS corner-shape: squircle.",
+  "tokens": [
+   {
+    "name": "radius-xs",
+    "value": "4px",
+    "usage": "Pixel meter squares, contribution cells, keycaps."
+   },
+   {
+    "name": "radius-sm",
+    "value": "6px",
+    "usage": "Small buttons (28px), chips' inner glyph boxes, tooltips, inline code."
+   },
+   {
+    "name": "radius-md",
+    "value": "10px",
+    "usage": "Buttons, text fields, list rows, icon chips, segmented control."
+   },
+   {
+    "name": "radius-lg",
+    "value": "14px",
+    "usage": "Cards and grouped lists."
+   },
+   {
+    "name": "radius-xl",
+    "value": "20px",
+    "usage": "Dialogs, sheets, the composer and window-sized containers."
+   },
+   {
+    "name": "radius-pill",
+    "value": "999px",
+    "usage": "Pills: toolbar call-to-action, suggestion chips, switches, badges, meters."
+   }
+  ]
+ },
+ "shadow": {
+  "tokens": [
+   {
+    "name": "shadow-hairline",
+    "value": {
+     "light": "0 0 0 1px rgba(0,0,0,0.06)",
+     "dark": "0 0 0 1px rgba(255,255,255,0.08)"
+    },
+    "usage": "A one pixel edge for outline buttons and chips instead of a border."
+   },
+   {
+    "name": "shadow-card",
+    "value": {
+     "light": "0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12)",
+     "dark": "0 0 0 1px rgba(255,255,255,0.08), 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -12px rgba(0,0,0,0.6)"
+    },
+    "usage": "Raised cards and the composer: edge, contact shadow, soft lift."
+   },
+   {
+    "name": "shadow-popover",
+    "value": {
+     "light": "0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18)",
+     "dark": "0 0 0 1px rgba(255,255,255,0.10), 0 12px 32px -8px rgba(0,0,0,0.7)"
+    },
+    "usage": "Menus, tooltips, toasts and dialogs."
+   },
+   {
+    "name": "shadow-window",
+    "value": {
+     "light": "0 24px 60px -20px rgba(0,0,0,0.35)",
+     "dark": "0 24px 60px -20px rgba(0,0,0,0.8)"
+    },
+    "usage": "The app window on marketing pages only."
+   }
+  ]
+ }
+}

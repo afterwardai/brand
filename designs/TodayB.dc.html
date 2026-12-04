@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today B: four numbers and a timeline</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.tl{display:grid;grid-template-columns:56px 14px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0}.tl .rail{position:relative;align-self:stretch;display:flex;justify-content:center}.tl .rail::before{content:"";position:absolute;top:0;bottom:-20px;width:1px;background:var(--border)}.tl .rail i{position:relative;margin-top:6px}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Today" safe="96.6" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Today</span><span class="s">Friday, 27 November</span><span class="sp"></span><div class="seg"><span class="on">Today</span><span>7 days</span></div></div>
+<div class="body" style="padding-top: 8px; gap: 18px;">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div class="card kpi" style="padding-bottom: 14px; gap: 6px;">
+<div class="l"><span>{{k.l}}</span><span class="tag {{k.tc}}">{{k.tag}}</span></div>
+<div style="display: flex; align-items: baseline; gap: 5px;"><span class="px" style="font-size: 34px;">{{k.v}}</span><span class="px muted" style="font-size: 15px;">{{k.u}}</span></div>
+<div style="height: 30px; display: flex; align-items: flex-end; gap: 3px;"><sc-for list="{{k.bars}}" as="b" hint-placeholder-count="12"><i style="flex: 1; height: {{b.h}}%; border-radius: 2px; background: {{b.c}};"></i></sc-for></div>
+<div class="p">{{k.p}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 16px; flex: 1; min-height: 0;">
+<div class="card" style="overflow: hidden; display: flex; flex-direction: column;">
+<div style="padding: 16px 20px 6px; display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Needs you</span><span class="cap">2 things</span></div>
+<div class="list" style="flex: 1;">
+<sc-for list="{{needs}}" as="n" hint-placeholder-count="3">
+<div class="row" style="padding: 16px 20px; align-items: flex-start;"><span class="ichip {{n.c}}"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{n.d}}"></path></svg></span><div class="grow"><div class="n" style="font-size: 14px;">{{n.h}}</div><div class="d" style="white-space: normal; margin-top: 2px;">{{n.t}}</div></div><span class="btn btn-o" style="height: 28px; font-size: 12px;">{{n.b}}</span></div>
+</sc-for>
+</div>
+</div>
+<div class="card" style="padding: 16px 20px; overflow: hidden; display: flex; flex-direction: column;">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;"><span class="sec">Today so far</span><span class="cap">$52.23</span></div>
+<sc-for list="{{tl}}" as="t" hint-placeholder-count="6">
+<div class="tl"><span class="cap" style="padding-top: 2px;">{{t.w}}</span><span class="rail"><i class="dot {{t.d}}"></i></span><div style="min-width: 0;"><div style="font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.n}}</div><div class="cap">{{t.s}}</div></div><span class="num muted" style="font-size: 12px;">{{t.c}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const bars = function (a, c) { return a.map(function (h) { return { h: h, c: c }; }); };
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme,
+kpis: [
+{ l: 'Safe to reclaim', v: '96.6', u: 'GB', tag: 'Clear now', tc: 'green', p: 'Of 112 GB in agent workspaces', bars: [{ h: 100, c: 'var(--ok)' }, { h: 100, c: 'var(--ok)' }, { h: 100, c: 'var(--merged)' }, { h: 100, c: 'var(--merged)' }, { h: 100, c: 'var(--merged)' }, { h: 100, c: 'var(--merged)' }, { h: 100, c: 'var(--merged)' }, { h: 100, c: 'var(--merged)' }, { h: 100, c: 'var(--reclaim)' }, { h: 100, c: 'var(--reclaim)' }] },
+{ l: 'Spent today', v: '$52', u: '.23', tag: 'Up 18%', tc: 'amber', p: 'Against the same hours yesterday', bars: bars([10, 14, 8, 20, 36, 48, 30, 44, 62, 80, 100, 72], 'var(--primary)') },
+{ l: 'Running', v: '7', u: 'agents', tag: '1 working', tc: 'blue', p: '6 are idle, 2 for over a day', bars: bars([30, 30, 60, 60, 100, 100, 70, 70, 40, 40, 100, 100], 'var(--a-codex)') },
+{ l: 'Failed calls', v: '3.1', u: '%', tag: 'Steady', tc: 'gray', p: '933 in 30 days, 21 of them loops', bars: bars([40, 30, 36, 28, 44, 32, 30, 38, 26, 34, 30, 28], 'var(--pixel-off)') }
+],
+needs: [
+{ c: 'blue', d: 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8', h: '76 workspaces are merged or idle', t: '86.75 GB. Their pull requests landed, so everything is on GitHub.', b: 'Review' },
+{ c: 'amber', d: 'M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3', h: '21 loops in the last 30 days', t: 'The same failing command, repeated. Most are in the liquid-inference worktree.', b: 'See' },
+{ c: 'violet', d: 'M9 2 4 9h4l-1 5 5-7H8z', h: 'railway was never called', t: 'Its tool list is sent with every request. Turning it off saves tokens.', b: 'Open' }
+],
+tl: [
+{ w: 'Now', d: 'blue', n: 'landlord-app', s: 'Working · Claude Code', c: '$0.80' },
+{ w: '2:14 pm', d: 'gray', n: 'onboarding-ux-conversion-a7cdf9', s: 'Finished · 41 steps', c: '$9.20' },
+{ w: '12:40 pm', d: 'gray', n: 'ai-keeper', s: 'Finished · 118 steps', c: '$21.60' },
+{ w: '10:05 am', d: 'red', n: 'inspiring-cohen-184716', s: 'Stopped on a failing command', c: '$6.10' },
+{ w: '8:52 am', d: 'gray', n: 'stoic-mahavira-d9ad70', s: 'Finished · 23 steps', c: '$14.53' }
+] };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insights how you work</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Insights" h="900" theme="{{theme}}" hint-size="236px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Insights</span><span class="s">How you work with agents, measured on this Mac</span><span class="sp"></span><button class="btn btn-o">Export</button></div>
+<div class="tabs"><span class="on">How you work</span><span>Outcomes</span><span>Quality</span><span>Habits</span></div>
+<div class="body" style="padding-top: 16px; gap: 14px;">
+<div class="toolbar"><span class="pill">Last 30 days</span><span class="pill">Compare to previous period</span><span class="pill">All agents</span><span class="pill">All workspaces</span></div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px;">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="6">
+<div class="card kpi" style="padding-bottom: 14px;"><div class="l"><span>{{k.label}}</span><span class="delta {{k.tone}}">{{k.delta}}</span></div><div class="v" style="font-size: 24px;">{{k.value}}</div><div class="p">{{k.prior}}</div></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px;">
+<div class="card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">When you work with agents</span><span class="cap">Sessions started, by hour. Your peak is Tuesday at 3 PM.</span></div>
+<div style="display: flex; flex-direction: column; gap: 3px;">
+<sc-for list="{{heat}}" as="r" hint-placeholder-count="7"><div style="display: flex; align-items: center; gap: 3px;"><span class="cap" style="width: 30px;">{{r.day}}</span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="24"><i style="flex: 1; height: 17px; border-radius: 3px; background: rgba(47,69,255,{{c.a}}); display: block;"></i></sc-for></div></sc-for>
+<div style="display: flex; gap: 3px; padding-left: 33px;"><span class="cap" style="flex: 6;">12 AM</span><span class="cap" style="flex: 6;">6 AM</span><span class="cap" style="flex: 6;">12 PM</span><span class="cap" style="flex: 6;">6 PM</span></div>
+</div>
+</div>
+<div class="card" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Where sessions end up</span><span class="cap">212 sessions</span></div>
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; justify-content: space-between; font-size: 12px;"><span style="font-weight: 500;">{{f.l}}</span><span class="muted">{{f.n}} · {{f.p}}</span></div><div class="bar2"><i style="width: {{f.w}}%; background: var(--primary);"></i></div></div></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; flex: 1; min-height: 0;">
+<sc-for list="{{lists}}" as="g" hint-placeholder-count="3">
+<div class="card" style="overflow: hidden;">
+<div style="padding: 14px 18px 4px;"><div class="sec" style="font-size: 14px;">{{g.title}}</div><div class="cap">{{g.sub}}</div></div>
+<div class="list"><sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4"><div class="row" style="padding: 8px 18px;"><span class="n grow" style="font-weight: 500;">{{r.a}}</span><span class="num muted" style="font-weight: 400;">{{r.b}}</span></div></sc-for></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const seed = function (i, k) { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const heat = days.map(function (d, di) { const cells = []; for (let h = 0; h < 24; h++) { const work = h >= 9 && h <= 19 ? 1 : (h >= 20 && h <= 23 ? 0.35 : 0.06); const wk = di > 4 ? 0.3 : 1; const a = Math.min(0.9, 0.05 + work * wk * (0.2 + seed(di * 24 + h, 2) * 0.7)); cells.push({ a: a.toFixed(2) }); } return { day: d, cells: cells }; });
+const K = function (label, value, prior, delta, tone) { return { label: label, value: value, prior: prior, delta: delta, tone: tone }; };
+return { theme: this.props.theme || '', heat: heat,
+kpis: [
+K('Cost per merged PR', '$3.84', 'vs. $4.51 prior', '−14.9%', 'up'),
+K('Abandoned sessions', '18%', 'vs. 14% prior', '+4 pts', 'dn'),
+K('Turns to first edit', '3.2', 'vs. 3.4 prior', '−6%', 'up'),
+K('Permission prompts approved', '92%', '41 of 446 denied', '+1 pt', 'fl'),
+K('Cache hit rate', '78%', 'vs. 71% prior', '+7 pts', 'up'),
+K('Context used at the end', '64%', 'of the window', '+3 pts', 'fl')
+],
+funnel: [
+{ l: 'Started', n: '212', p: '100%', w: 100 },
+{ l: 'Edited code', n: '181', p: '85%', w: 85 },
+{ l: 'Tests passed', n: '126', p: '59%', w: 59 },
+{ l: 'Opened a pull request', n: '97', p: '46%', w: 46 },
+{ l: 'Merged', n: '84', p: '40%', w: 40 }
+],
+lists: [
+{ title: 'Files agents edit most', sub: 'Candidates for better docs or tests', rows: [ { a: 'src/billing/retry.rs', b: '41 edits' }, { a: 'src/api/orders.rs', b: '33 edits' }, { a: 'web/src/export.ts', b: '27 edits' }, { a: 'migrations/', b: '19 edits' } ] },
+{ title: 'Commands that fail most', sub: 'Where agents lose time', rows: [ { a: 'cargo test', b: '23% fail' }, { a: 'prettier --check', b: '17% fail' }, { a: 'npm run build', b: '11% fail' }, { a: 'psql', b: '9% fail' } ] },
+{ title: 'Sessions that cost the most', sub: 'Long, retry-heavy sessions', rows: [ { a: 'Investigate flaky CI on Windows', b: '$11.40' }, { a: 'Refactor billing webhooks', b: '$9.80' }, { a: 'Upgrade dependencies and fix types', b: '$7.25' }, { a: 'Design review: analytics cards', b: '$6.90' } ] }
+] };
+}
+}
+</script>
+</body>
+</html>

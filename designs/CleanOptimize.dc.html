@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup Optimize</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.mt{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-top:1px solid var(--border)}.mt:first-child{border-top:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Cleanup" safe="96.6" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Cleanup</span><span class="s">What starts with your Mac, and routine maintenance</span><span class="sp"></span><button class="btn btn-g">Rescan</button></div>
+<div class="tabs"><span>Overview</span><span>Clean</span><span>Apps</span><span>Files</span><span class="on">Optimize</span><span>Automate</span></div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 20px; padding: 18px 32px 24px;">
+<div style="display: flex; flex-direction: column; gap: 14px; min-height: 0;">
+<div class="card" style="padding: 18px 22px; display: flex; align-items: center; gap: 22px;">
+<div><div class="cap">Starts with your Mac</div><div style="display: flex; align-items: baseline; gap: 6px;"><span class="px" style="font-size: 44px;">14</span><span class="px muted" style="font-size: 16px;">items</span></div></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px;"><div class="sbar" style="height: 10px;"><i style="flex: 3; background: var(--destructive);"></i><i style="flex: 5; background: var(--reclaim);"></i><i style="flex: 6; background: var(--ok);"></i></div><div class="legend"><span><i class="dot red"></i>3 high impact</span><span><i class="dot amber"></i>5 medium</span><span><i class="dot green"></i>6 low</span></div></div>
+<div class="muted" style="font-size: 12px; max-width: 220px; line-height: 17px;">Impact is the CPU and memory an item takes in the first two minutes after login.</div>
+</div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div class="th" style="padding-left: 56px;"><span style="flex: 1;">Item</span><span style="width: 120px;">Kind</span><span style="width: 90px;">Impact</span><span style="width: 44px;"></span></div>
+<div class="list"><sc-for list="{{items}}" as="i" hint-placeholder-count="10">
+<div class="row" style="padding: 8px 16px;"><span class="atile" style="background: {{i.c}}; width: 30px; height: 30px; font-size: 12px;">{{i.l}}</span><div class="grow"><div class="n">{{i.n}}</div><div class="d">{{i.s}}</div></div><span class="cap" style="width: 120px;">{{i.k}}</span><span style="width: 90px;"><span class="tag {{i.t}}">{{i.i}}</span></span><span class="switch {{i.on}}"></span></div>
+</sc-for></div>
+</div>
+</div>
+<div class="card" style="overflow: hidden; align-self: start;">
+<div style="padding: 16px 18px 6px; display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Maintenance</span><span class="cap">3 due</span></div>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="6">
+<div class="mt"><span class="ichip {{t.c}}" style="width: 32px; height: 32px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{t.d}}"></path></svg></span><div style="flex: 1; min-width: 0;"><div style="font-weight: 600;">{{t.n}}</div><div class="muted" style="font-size: 12px; line-height: 17px;">{{t.s}}</div><div class="cap" style="margin-top: 3px;">{{t.w}}</div></div><span class="btn {{t.k}}" style="height: 28px; font-size: 12px; padding: 0 12px;">{{t.b}}</span></div>
+</sc-for>
+<div style="padding: 12px 18px; border-top: 1px solid var(--border);" class="cap">Tasks that change system files ask for your password once. Every task says what it does before it runs.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const I = function (l, c, n, s, k, t, i, on) { return { l: l, c: c, n: n, s: s, k: k, t: t, i: i, on: on ? 'on' : '' }; };
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme,
+items: [
+I('A', '#E34C26', 'Adobe Creative Cloud', 'Updater and sync helper', 'Background item', 'red', 'High', true),
+I('Z', '#2D8CFF', 'Zoom', 'Opens at login, runs a helper', 'Login item', 'red', 'High', true),
+I('D', '#0DB7ED', 'Docker Desktop', 'Starts the virtual machine', 'Login item', 'red', 'High', true),
+I('S', '#1DB954', 'Spotify', 'Opens the app and a web helper', 'Login item', 'amber', 'Medium', false),
+I('D', '#0061FF', 'Dropbox', 'File sync', 'Launch agent', 'amber', 'Medium', true),
+I('1', '#0094F5', '1Password', 'Menu bar and browser helper', 'Login item', 'amber', 'Medium', true),
+I('R', '#FF6A00', 'Raycast', 'Launcher', 'Login item', 'green', 'Low', true),
+I('B', '#2F45FF', 'AI Keeper', 'Menu bar item', 'Login item', 'green', 'Low', true),
+I('G', '#34A853', 'Google Updater', 'Checks for Chrome updates', 'Launch agent', 'green', 'Low', true),
+I('T', '#E5B800', 'TextExpander', 'Snippets', 'Login item', 'green', 'Low', false)
+],
+tasks: [
+{ c: 'blue', d: 'M2 8a6 6 0 1 0 12 0M8 2v3', n: 'Flush the DNS cache', s: 'Fixes sites that will not load after a network change.', w: 'Last run 3 months ago', b: 'Run', k: 'btn-p' },
+{ c: 'violet', d: 'M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z', n: 'Rebuild Launch Services', s: 'Fixes duplicate entries in the Open With menu.', w: 'Never run', b: 'Run', k: 'btn-p' },
+{ c: 'amber', d: 'M3 3.5h10M3 8h10M3 12.5h6', n: 'Clear font caches', s: 'Fixes fonts that look wrong or will not install. Restarts open apps.', w: 'Last run 11 months ago', b: 'Run', k: 'btn-p' },
+{ c: 'green', d: 'M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.5 10.5 14 14', n: 'Reindex Spotlight', s: 'Rebuilds search for one volume. Takes a while and slows the Mac meanwhile.', w: 'Needs your password', b: 'Run', k: 'btn-o' },
+{ c: 'blue', d: 'M2.5 4h11v8h-11zM2.5 7h11', n: 'Verify the startup disk', s: 'Checks the file system for errors without changing anything.', w: 'Last run 6 weeks ago', b: 'Run', k: 'btn-o' }
+] };
+}
+}
+</script>
+</body>
+</html>

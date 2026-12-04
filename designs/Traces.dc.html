@@ -1,0 +1,91 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Traces list</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 236px; flex: none;"><dc-import name="Sidebar" active="Traces" h="900" theme="{{theme}}" hint-size="236px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Traces</span><span class="s">Every agent session on this Mac, searchable</span><span class="sp"></span><div class="search" style="width: 260px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.5 10.5 14 14"></path></svg><span style="font-size: 12px;">Search prompts, files, commands</span></div></div>
+<div class="tabs"><span class="on">Sessions</span><span>Prompts</span><span>Files touched</span><span>Saved</span></div>
+<div class="body" style="padding-top: 18px; gap: 14px;">
+<div class="card" style="padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span style="font-size: 13px;"><b>362,269</b> <span class="muted">messages across</span> <b>9,148</b> <span class="muted">traces in the last 90 days</span></span><div class="seg"><span class="on">By agent</span><span>By workspace</span></div></div>
+<div class="stack" style="height: 86px;">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="60">
+<div class="col" style="height: {{d.h}}px;"><sc-for list="{{d.segs}}" as="s" hint-placeholder-count="3"><i style="height: {{s.h}}px; background: {{s.c}}; display: block;"></i></sc-for></div>
+</sc-for>
+</div>
+<div class="legend"><span><i class="dot" style="background: var(--a-claude)"></i>Claude Code</span><span><i class="dot" style="background: var(--a-codex)"></i>Codex</span><span><i class="dot" style="background: var(--a-conductor)"></i>Conductor</span><span><i class="dot" style="background: var(--a-superset)"></i>Superset</span><span><i class="dot" style="background: var(--a-pi)"></i>Pi</span></div>
+</div>
+<div class="toolbar"><span class="pill">All agents</span><span class="pill">All workspaces</span><span class="pill">All outcomes</span><span class="pill">Last 7 days</span><span class="pill">Cost above $0</span><span style="flex: 1;"></span><span class="cap">9,148 traces</span></div>
+<div class="card" style="overflow: hidden; flex: 1; min-height: 0;">
+<div class="th"><span style="width: 62px;">Started</span><span style="flex: 1;">Title</span><span style="width: 70px; text-align: right;">Messages</span><span style="width: 150px;">Workspace</span><span style="width: 130px;">Agent and model</span><span style="width: 110px;">Outcome</span><span style="width: 64px; text-align: right;">Cost</span><span style="width: 70px; text-align: right;">Updated</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<div>
+<sc-if value="{{ r.isGroup }}" hint-placeholder-val="{{ false }}"><div class="grp">{{r.label}}</div></sc-if>
+<sc-if value="{{ r.isRow }}" hint-placeholder-val="{{ true }}">
+<div class="row" style="padding: 9px 16px; gap: 14px;">
+<span class="cap" style="width: 62px;">{{r.at}}</span>
+<span class="n grow" style="font-weight: 500;">{{r.title}}</span>
+<span class="num muted" style="width: 70px; font-weight: 400;">{{r.msgs}}</span>
+<span class="cap" style="width: 150px; font-size: 12px;">{{r.ws}}</span>
+<span style="width: 130px; display: flex; align-items: center; gap: 8px; font-size: 12px;"><i class="dot" style="background: {{r.color}};"></i><span class="muted">{{r.agent}}</span></span>
+<span style="width: 110px;"><span class="tag {{r.tone}}">{{r.outcome}}</span></span>
+<span class="num" style="width: 64px;">{{r.cost}}</span>
+<span class="cap" style="width: 70px; text-align: right;">{{r.ago}}</span>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const seed = function (i, k) { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+const cols = ['var(--a-claude)', 'var(--a-codex)', 'var(--a-conductor)', 'var(--a-superset)', 'var(--a-pi)'];
+const days = [];
+for (let i = 0; i < 60; i++) {
+const w = (i % 7 > 4) ? 0.2 : 1; const segs = []; let t = 0;
+for (let k = 0; k < 5; k++) { const h = Math.max(1, Math.round((2 + seed(i, k) * 14) * w * (k === 0 ? 1.5 : 1) * (k > 2 ? 0.5 : 1))); t += h + 1; segs.push({ h: h, c: cols[k] }); }
+days.push({ h: Math.min(t, 84), segs: segs });
+}
+const C = 'var(--a-claude)', X = 'var(--a-codex)', K = 'var(--a-conductor)', S = 'var(--a-superset)';
+const G = function (l) { return { isGroup: true, isRow: false, label: l }; };
+const R = function (at, title, msgs, ws, agent, color, outcome, tone, cost, ago) { return { isGroup: false, isRow: true, at: at, title: title, msgs: msgs, ws: ws, agent: agent, color: color, outcome: outcome, tone: tone, cost: cost, ago: ago }; };
+return { theme: this.props.theme || '', days: days, rows: [
+G('Today'),
+R('5:00 PM', 'Fix billing retry for failed invoices', '184', 'api-server', 'Claude Code', C, 'Needs you', 'amber', '$6.12', '6 min ago'),
+R('2:53 PM', 'Add CSV export to the orders table', '342', 'web-app', 'Claude Code', C, 'Running', 'blue', '$4.80', '1 min ago'),
+R('12:46 PM', 'Cache layer for product search', '58', 'api-server', 'Codex', X, 'Running', 'blue', '$3.41', '2 min ago'),
+R('9:39 AM', 'Onboarding screens for the mobile app', '611', 'mobile-app', 'Conductor', K, 'Merged', 'violet', '$2.07', '7 hr ago'),
+G('Yesterday'),
+R('7:32 PM', 'Index orders by customer and status', '97', 'api-server', 'Claude Code', C, 'Merged', 'violet', '$1.64', '21 hr ago'),
+R('4:10 PM', 'Investigate flaky CI on Windows runners', '211', 'web-app', 'Codex', X, 'Abandoned', 'gray', '$2.90', '1 day ago'),
+R('11:02 AM', 'Rename scratch workspace to spike-queue', '24', 'web-app', 'Superset', S, 'Merged', 'violet', '$0.31', '1 day ago'),
+R('9:15 AM', 'Upgrade dependencies and fix types', '133', 'docs-site', 'Claude Code', C, 'Failed', 'red', '$1.12', '1 day ago'),
+R('8:40 AM', 'Write release notes for 0.2.2', '41', 'docs-site', 'Claude Code', C, 'Merged', 'violet', '$0.48', '1 day ago')
+] };
+}
+}
+</script>
+</body>
+</html>

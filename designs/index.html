@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Afterward · Design archive (128 artboards)</title>
+<meta name="robots" content="noindex" />
+<style>
+:root {
+  --canvas:#FAFAF7; --ink:#141413; --ink2:#525258; --ink3:#8a8a84;
+  --line:#e2e1da; --line2:#141413;
+  --indigo:#4F46E5; --lavender:#E0E2FF;
+  --font-sans:'Inter',-apple-system,system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas);color:var(--ink);font:450 14px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{
+  position:sticky; top:0; z-index:10;
+  background:rgba(250,250,247,.92); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  padding:18px 32px; display:flex; align-items:baseline; gap:24px; flex-wrap:wrap;
+}
+header h1{margin:0; font-size:18px; font-weight:600; letter-spacing:-.02em}
+header .meta{color:var(--ink2); font-size:13px}
+header nav{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap}
+header nav a{
+  padding:4px 10px; font-size:12px; text-decoration:none; color:var(--ink2);
+  border:1px solid var(--line);
+}
+header nav a:hover{background:var(--lavender); color:var(--ink)}
+main{padding:32px}
+section{margin:0 0 72px}
+section h2{
+  margin:0 0 4px; font-size:20px; font-weight:600; letter-spacing:-.02em;
+  display:flex; align-items:baseline; gap:12px;
+}
+section h2 .count{
+  font-family:var(--font-mono); font-size:11px; color:var(--ink3);
+  padding:2px 6px; border:1px solid var(--line);
+}
+section .sub{color:var(--ink2); font-size:13px; margin:0 0 20px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:20px}
+.card{
+  display:flex; flex-direction:column; text-decoration:none; color:inherit;
+  border:1px solid var(--line); background:#ffffff; overflow:hidden;
+  transition:border-color .12s ease;
+}
+.card:hover{border-color:var(--line2)}
+.thumb{
+  position:relative; aspect-ratio:16/10; background:#f3f2ec;
+  overflow:hidden;
+}
+.thumb iframe{
+  position:absolute; top:0; left:0;
+  width:1440px; height:900px;
+  border:0; pointer-events:none;
+  transform-origin:top left;
+  transform:scale(.25);
+}
+.thumb .pending{
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-family:var(--font-mono); font-size:11px; color:var(--ink3);
+}
+.thumb .click{
+  position:absolute; inset:0; background:transparent;
+}
+.meta-row{
+  padding:12px 14px; display:flex; align-items:baseline; justify-content:space-between;
+  gap:10px; border-top:1px solid var(--line);
+}
+.meta-row .title{
+  font-size:13.5px; font-weight:500; flex:1;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.meta-row .file{
+  font-family:var(--font-mono); font-size:11px; color:var(--ink3);
+}
+.filter{
+  display:flex; gap:8px; align-items:center; margin:16px 0 24px;
+  font-size:13px;
+}
+.filter input{
+  flex:1; max-width:380px;
+  padding:6px 10px; border:1px solid var(--line); background:#fff;
+  font:inherit; color:inherit;
+}
+.filter input:focus{outline:2px solid var(--indigo); outline-offset:1px}
+.chip{
+  padding:3px 8px; font-family:var(--font-mono); font-size:11px;
+  background:var(--lavender); color:#4338CA; border:1px solid #c7d2fe;
+}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Afterward · Design archive</h1>
+  <span class="meta">128 artboards across 13 generations</span>
+  <nav id="jump">
+<a href="#g-v13">Keeper v2 — latest</a>
+<a href="#g-v11">Glacier — every other screen</a>
+<a href="#g-v10">Glacier — the whole app</a>
+<a href="#g-v12">Glacier — supplementary</a>
+<a href="#g-v7">Strata — distinct identity</a>
+<a href="#g-v8">Geode — a world to tend</a>
+<a href="#g-v9">Geode in white — four themes</a>
+<a href="#g-v6">macOS native variants</a>
+<a href="#g-v5">Cleanup, full Mac cleaner</a>
+<a href="#g-v3">Calm, ambient app</a>
+<a href="#g-v2">Cleanup, rethought</a>
+<a href="#g-v4">Today variants</a>
+<a href="#g-v1">Streamlined app + Explorations</a>
+</nav>
+</header>
+<main>
+  <div class="filter">
+    <input id="q" type="text" placeholder="Filter by title or file name…" autocomplete="off" />
+    <span class="chip" id="visible-count">loading…</span>
+  </div>
+<section id="g-v13" data-group="v13"><h2>Keeper v2 — latest <span class="count">14</span></h2>
+<p class="sub">Generation <code>v13</code></p>
+<div class="grid">
+<a class="card" href="KeeperIA.dc.html" target="_blank" data-title="the rethink: 29 pages to 9" data-file="keeperia.dc.html"><div class="thumb" data-src="KeeperIA.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">The rethink: 29 pages to 9</span><span class="file">KeeperIA.dc.html</span></div></a>
+<a class="card" href="KeeperFoundations.dc.html" target="_blank" data-title="design system: foundations" data-file="keeperfoundations.dc.html"><div class="thumb" data-src="KeeperFoundations.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Design system: foundations</span><span class="file">KeeperFoundations.dc.html</span></div></a>
+<a class="card" href="KeeperComponents.dc.html" target="_blank" data-title="design system: components" data-file="keepercomponents.dc.html"><div class="thumb" data-src="KeeperComponents.dc.html" data-w="1440" data-h="1100"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Design system: components</span><span class="file">KeeperComponents.dc.html</span></div></a>
+<a class="card" href="KeeperToday.dc.html" target="_blank" data-title="today" data-file="keepertoday.dc.html"><div class="thumb" data-src="KeeperToday.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Today</span><span class="file">KeeperToday.dc.html</span></div></a>
+<a class="card" href="KeeperSessions.dc.html" target="_blank" data-title="traces › sessions" data-file="keepersessions.dc.html"><div class="thumb" data-src="KeeperSessions.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces › Sessions</span><span class="file">KeeperSessions.dc.html</span></div></a>
+<a class="card" href="KeeperTrace.dc.html" target="_blank" data-title="trace: span tree and one step" data-file="keepertrace.dc.html"><div class="thumb" data-src="KeeperTrace.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Trace: span tree and one step</span><span class="file">KeeperTrace.dc.html</span></div></a>
+<a class="card" href="KeeperInsights.dc.html" target="_blank" data-title="insights" data-file="keeperinsights.dc.html"><div class="thumb" data-src="KeeperInsights.dc.html" data-w="1440" data-h="1180"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights</span><span class="file">KeeperInsights.dc.html</span></div></a>
+<a class="card" href="KeeperSmartScan.dc.html" target="_blank" data-title="cleanup › smart scan" data-file="keepersmartscan.dc.html"><div class="thumb" data-src="KeeperSmartScan.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup › Smart scan</span><span class="file">KeeperSmartScan.dc.html</span></div></a>
+<a class="card" href="KeeperApps.dc.html" target="_blank" data-title="cleanup › apps" data-file="keeperapps.dc.html"><div class="thumb" data-src="KeeperApps.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup › Apps</span><span class="file">KeeperApps.dc.html</span></div></a>
+<a class="card" href="KeeperFiles.dc.html" target="_blank" data-title="cleanup › files, with models" data-file="keeperfiles.dc.html"><div class="thumb" data-src="KeeperFiles.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup › Files, with Models</span><span class="file">KeeperFiles.dc.html</span></div></a>
+<a class="card" href="KeeperAutomations.dc.html" target="_blank" data-title="cleanup › automations" data-file="keeperautomations.dc.html"><div class="thumb" data-src="KeeperAutomations.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup › Automations</span><span class="file">KeeperAutomations.dc.html</span></div></a>
+<a class="card" href="KeeperAgents.dc.html" target="_blank" data-title="agents" data-file="keeperagents.dc.html"><div class="thumb" data-src="KeeperAgents.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Agents</span><span class="file">KeeperAgents.dc.html</span></div></a>
+<a class="card" href="KeeperSettings.dc.html" target="_blank" data-title="settings" data-file="keepersettings.dc.html"><div class="thumb" data-src="KeeperSettings.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Settings</span><span class="file">KeeperSettings.dc.html</span></div></a>
+<a class="card" href="KeeperMenuBar.dc.html" target="_blank" data-title="menu bar" data-file="keepermenubar.dc.html"><div class="thumb" data-src="KeeperMenuBar.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Menu bar</span><span class="file">KeeperMenuBar.dc.html</span></div></a>
+</div></section>
+<section id="g-v11" data-group="v11"><h2>Glacier — every other screen <span class="count">9</span></h2>
+<p class="sub">Generation <code>v11</code></p>
+<div class="grid">
+<a class="card" href="GlacierTraces.dc.html" target="_blank" data-title="traces: sessions and what one did" data-file="glaciertraces.dc.html"><div class="thumb" data-src="GlacierTraces.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces: sessions and what one did</span><span class="file">GlacierTraces.dc.html</span></div></a>
+<a class="card" href="GlacierInsights.dc.html" target="_blank" data-title="insights: a short feed of what to change" data-file="glacierinsights.dc.html"><div class="thumb" data-src="GlacierInsights.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights: a short feed of what to change</span><span class="file">GlacierInsights.dc.html</span></div></a>
+<a class="card" href="GlacierCost.dc.html" target="_blank" data-title="insights, cost: spend by agent and model" data-file="glaciercost.dc.html"><div class="thumb" data-src="GlacierCost.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights, Cost: spend by agent and model</span><span class="file">GlacierCost.dc.html</span></div></a>
+<a class="card" href="GlacierCleanup.dc.html" target="_blank" data-title="cleanup: your mac at a glance" data-file="glaciercleanup.dc.html"><div class="thumb" data-src="GlacierCleanup.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup: your Mac at a glance</span><span class="file">GlacierCleanup.dc.html</span></div></a>
+<a class="card" href="GlacierAgents.dc.html" target="_blank" data-title="agents: what we watch, budgets, skills" data-file="glacieragents.dc.html"><div class="thumb" data-src="GlacierAgents.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Agents: what we watch, budgets, skills</span><span class="file">GlacierAgents.dc.html</span></div></a>
+<a class="card" href="GlacierToday.dc.html" target="_blank" data-title="today: agents, spend and cleanup together" data-file="glaciertoday.dc.html"><div class="thumb" data-src="GlacierToday.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Today: agents, spend and cleanup together</span><span class="file">GlacierToday.dc.html</span></div></a>
+<a class="card" href="GlacierRun.dc.html" target="_blank" data-title="tending: the lantern at work, with sonar rings and ticks" data-file="glacierrun.dc.html"><div class="thumb" data-src="GlacierRun.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Tending: the lantern at work, with sonar rings and ticks</span><span class="file">GlacierRun.dc.html</span></div></a>
+<a class="card" href="GlacierDone.dc.html" target="_blank" data-title="all tended: a number counts up, the bar fills" data-file="glacierdone.dc.html"><div class="thumb" data-src="GlacierDone.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">All tended: a number counts up, the bar fills</span><span class="file">GlacierDone.dc.html</span></div></a>
+<a class="card" href="GlacierMotion.dc.html" target="_blank" data-title="motion and states: easing, choreography, signals" data-file="glaciermotion.dc.html"><div class="thumb" data-src="GlacierMotion.dc.html" data-w="1440" data-h="1130"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Motion and states: easing, choreography, signals</span><span class="file">GlacierMotion.dc.html</span></div></a>
+</div></section>
+<section id="g-v10" data-group="v10"><h2>Glacier — the whole app <span class="count">5</span></h2>
+<p class="sub">Generation <code>v10</code></p>
+<div class="grid">
+<a class="card" href="GeodeWhitePalettes.dc.html" target="_blank" data-title="four white themes for the cave" data-file="geodewhitepalettes.dc.html"><div class="thumb" data-src="GeodeWhitePalettes.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Four white themes for the cave</span><span class="file">GeodeWhitePalettes.dc.html</span></div></a>
+<a class="card" href="GeodeWhitePorcelain.dc.html" target="_blank" data-title="porcelain: today, cool white and ultramarine" data-file="geodewhiteporcelain.dc.html"><div class="thumb" data-src="GeodeWhitePorcelain.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Porcelain: Today, cool white and ultramarine</span><span class="file">GeodeWhitePorcelain.dc.html</span></div></a>
+<a class="card" href="GeodeWhiteSorbet.dc.html" target="_blank" data-title="sorbet: today, warm white and citrus" data-file="geodewhitesorbet.dc.html"><div class="thumb" data-src="GeodeWhiteSorbet.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Sorbet: Today, warm white and citrus</span><span class="file">GeodeWhiteSorbet.dc.html</span></div></a>
+<a class="card" href="GeodeWhiteGlacier.dc.html" target="_blank" data-title="glacier: today, icy white and pastel jelly" data-file="geodewhiteglacier.dc.html"><div class="thumb" data-src="GeodeWhiteGlacier.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Glacier: Today, icy white and pastel jelly</span><span class="file">GeodeWhiteGlacier.dc.html</span></div></a>
+<a class="card" href="GeodeWhiteInk.dc.html" target="_blank" data-title="ink: today, white paper, navy sidebar, coral lantern" data-file="geodewhiteink.dc.html"><div class="thumb" data-src="GeodeWhiteInk.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Ink: Today, white paper, navy sidebar, coral lantern</span><span class="file">GeodeWhiteInk.dc.html</span></div></a>
+</div></section>
+<section id="g-v12" data-group="v12"><h2>Glacier — supplementary <span class="count">21</span></h2>
+<p class="sub">Generation <code>v12</code></p>
+<div class="grid">
+<a class="card" href="GlacierLive.dc.html" target="_blank" data-title="traces, live: every agent at a glance" data-file="glacierlive.dc.html"><div class="thumb" data-src="GlacierLive.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces, Live: every agent at a glance</span><span class="file">GlacierLive.dc.html</span></div></a>
+<a class="card" href="GlacierTraceDetail.dc.html" target="_blank" data-title="trace: span tree and one call" data-file="glaciertracedetail.dc.html"><div class="thumb" data-src="GlacierTraceDetail.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Trace: span tree and one call</span><span class="file">GlacierTraceDetail.dc.html</span></div></a>
+<a class="card" href="GlacierLogs.dc.html" target="_blank" data-title="traces, logs" data-file="glacierlogs.dc.html"><div class="thumb" data-src="GlacierLogs.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces, Logs</span><span class="file">GlacierLogs.dc.html</span></div></a>
+<a class="card" href="GlacierPrompts.dc.html" target="_blank" data-title="traces, prompts you repeat" data-file="glacierprompts.dc.html"><div class="thumb" data-src="GlacierPrompts.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces, Prompts you repeat</span><span class="file">GlacierPrompts.dc.html</span></div></a>
+<a class="card" href="GlacierSpeed.dc.html" target="_blank" data-title="insights, speed" data-file="glacierspeed.dc.html"><div class="thumb" data-src="GlacierSpeed.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights, Speed</span><span class="file">GlacierSpeed.dc.html</span></div></a>
+<a class="card" href="GlacierReliability.dc.html" target="_blank" data-title="insights, reliability" data-file="glacierreliability.dc.html"><div class="thumb" data-src="GlacierReliability.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights, Reliability</span><span class="file">GlacierReliability.dc.html</span></div></a>
+<a class="card" href="GlacierAdvisor.dc.html" target="_blank" data-title="insights, advisor: which agent for which task" data-file="glacieradvisor.dc.html"><div class="thumb" data-src="GlacierAdvisor.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights, Advisor: which agent for which task</span><span class="file">GlacierAdvisor.dc.html</span></div></a>
+<a class="card" href="GlacierClean.dc.html" target="_blank" data-title="cleanup, clean: trust gems and the basket" data-file="glacierclean.dc.html"><div class="thumb" data-src="GlacierClean.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup, Clean: trust gems and the basket</span><span class="file">GlacierClean.dc.html</span></div></a>
+<a class="card" href="GlacierApps.dc.html" target="_blank" data-title="cleanup, apps: remove with every leftover" data-file="glacierapps.dc.html"><div class="thumb" data-src="GlacierApps.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup, Apps: remove with every leftover</span><span class="file">GlacierApps.dc.html</span></div></a>
+<a class="card" href="GlacierFiles.dc.html" target="_blank" data-title="cleanup, files: large and old" data-file="glacierfiles.dc.html"><div class="thumb" data-src="GlacierFiles.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup, Files: large and old</span><span class="file">GlacierFiles.dc.html</span></div></a>
+<a class="card" href="GlacierOptimize.dc.html" target="_blank" data-title="cleanup, optimize: startup and maintenance" data-file="glacieroptimize.dc.html"><div class="thumb" data-src="GlacierOptimize.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup, Optimize: startup and maintenance</span><span class="file">GlacierOptimize.dc.html</span></div></a>
+<a class="card" href="GlacierAutomate.dc.html" target="_blank" data-title="cleanup, automate: rules and runs" data-file="glacierautomate.dc.html"><div class="thumb" data-src="GlacierAutomate.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup, Automate: rules and runs</span><span class="file">GlacierAutomate.dc.html</span></div></a>
+<a class="card" href="GlacierConfirm.dc.html" target="_blank" data-title="cleanup: confirm before the trash" data-file="glacierconfirm.dc.html"><div class="thumb" data-src="GlacierConfirm.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cleanup: confirm before the Trash</span><span class="file">GlacierConfirm.dc.html</span></div></a>
+<a class="card" href="GlacierSkills.dc.html" target="_blank" data-title="agents, skills to look at" data-file="glacierskills.dc.html"><div class="thumb" data-src="GlacierSkills.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Agents, Skills to look at</span><span class="file">GlacierSkills.dc.html</span></div></a>
+<a class="card" href="GlacierTools.dc.html" target="_blank" data-title="agents, tools and mcp servers" data-file="glaciertools.dc.html"><div class="thumb" data-src="GlacierTools.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Agents, Tools and MCP servers</span><span class="file">GlacierTools.dc.html</span></div></a>
+<a class="card" href="GlacierBudgets.dc.html" target="_blank" data-title="agents, budgets" data-file="glacierbudgets.dc.html"><div class="thumb" data-src="GlacierBudgets.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Agents, Budgets</span><span class="file">GlacierBudgets.dc.html</span></div></a>
+<a class="card" href="GlacierMenuBar.dc.html" target="_blank" data-title="menu bar popover" data-file="glaciermenubar.dc.html"><div class="thumb" data-src="GlacierMenuBar.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Menu bar popover</span><span class="file">GlacierMenuBar.dc.html</span></div></a>
+<a class="card" href="GlacierSettings.dc.html" target="_blank" data-title="settings" data-file="glaciersettings.dc.html"><div class="thumb" data-src="GlacierSettings.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Settings</span><span class="file">GlacierSettings.dc.html</span></div></a>
+<a class="card" href="GlacierFirstRun.dc.html" target="_blank" data-title="first run: three steps" data-file="glacierfirstrun.dc.html"><div class="thumb" data-src="GlacierFirstRun.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">First run: three steps</span><span class="file">GlacierFirstRun.dc.html</span></div></a>
+<a class="card" href="GlacierNotifications.dc.html" target="_blank" data-title="notifications and widgets" data-file="glaciernotifications.dc.html"><div class="thumb" data-src="GlacierNotifications.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Notifications and widgets</span><span class="file">GlacierNotifications.dc.html</span></div></a>
+<a class="card" href="GlacierPalette.dc.html" target="_blank" data-title="command palette" data-file="glacierpalette.dc.html"><div class="thumb" data-src="GlacierPalette.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Command palette</span><span class="file">GlacierPalette.dc.html</span></div></a>
+</div></section>
+<section id="g-v7" data-group="v7"><h2>Strata — distinct identity <span class="count">4</span></h2>
+<p class="sub">Generation <code>v7</code></p>
+<div class="grid">
+<a class="card" href="StrataSystem.dc.html" target="_blank" data-title="strata: the identity" data-file="stratasystem.dc.html"><div class="thumb" data-src="StrataSystem.dc.html" data-w="1440" data-h="1000"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Strata: the identity</span><span class="file">StrataSystem.dc.html</span></div></a>
+<a class="card" href="StrataOverview.dc.html" target="_blank" data-title="overview in strata" data-file="strataoverview.dc.html"><div class="thumb" data-src="StrataOverview.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Overview in Strata</span><span class="file">StrataOverview.dc.html</span></div></a>
+<a class="card" href="StrataClean.dc.html" target="_blank" data-title="clean in strata: basket with before and after" data-file="strataclean.dc.html"><div class="thumb" data-src="StrataClean.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Clean in Strata: basket with before and after</span><span class="file">StrataClean.dc.html</span></div></a>
+<a class="card" href="Nav2.dc.html" target="_blank" data-title="strata navigation component" data-file="nav2.dc.html"><div class="thumb" data-src="Nav2.dc.html" data-w="232" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Strata navigation component</span><span class="file">Nav2.dc.html</span></div></a>
+</div></section>
+<section id="g-v8" data-group="v8"><h2>Geode — a world to tend <span class="count">5</span></h2>
+<p class="sub">Generation <code>v8</code></p>
+<div class="grid">
+<a class="card" href="MacA.dc.html" target="_blank" data-title="a: tahoe glass. floating sidebar and toolbar over the content" data-file="maca.dc.html"><div class="thumb" data-src="MacA.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">A: Tahoe glass. Floating sidebar and toolbar over the content</span><span class="file">MacA.dc.html</span></div></a>
+<a class="card" href="MacB.dc.html" target="_blank" data-title="b: system settings. inset groups, one centred column" data-file="macb.dc.html"><div class="thumb" data-src="MacB.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">B: System Settings. Inset groups, one centred column</span><span class="file">MacB.dc.html</span></div></a>
+<a class="card" href="MacC.dc.html" target="_blank" data-title="c: disk map. a ring chart and a basket tray (dark)" data-file="macc.dc.html"><div class="thumb" data-src="MacC.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">C: Disk map. A ring chart and a basket tray (dark)</span><span class="file">MacC.dc.html</span></div></a>
+<a class="card" href="MacD.dc.html" target="_blank" data-title="d: source list, table and inspector. a pro utility" data-file="macd.dc.html"><div class="thumb" data-src="MacD.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">D: Source list, table and inspector. A pro utility</span><span class="file">MacD.dc.html</span></div></a>
+<a class="card" href="MacE.dc.html" target="_blank" data-title="e: menu bar first. popover, with a native sheet (dark)" data-file="mace.dc.html"><div class="thumb" data-src="MacE.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">E: Menu bar first. Popover, with a native sheet (dark)</span><span class="file">MacE.dc.html</span></div></a>
+</div></section>
+<section id="g-v9" data-group="v9"><h2>Geode in white — four themes <span class="count">6</span></h2>
+<p class="sub">Generation <code>v9</code></p>
+<div class="grid">
+<a class="card" href="GeodeTheme.dc.html" target="_blank" data-title="geode: the theme, three gems and a lantern" data-file="geodetheme.dc.html"><div class="thumb" data-src="GeodeTheme.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Geode: the theme, three gems and a lantern</span><span class="file">GeodeTheme.dc.html</span></div></a>
+<a class="card" href="GeodeHome.dc.html" target="_blank" data-title="tend: what we found" data-file="geodehome.dc.html"><div class="thumb" data-src="GeodeHome.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Tend: what we found</span><span class="file">GeodeHome.dc.html</span></div></a>
+<a class="card" href="GeodeStart.dc.html" target="_blank" data-title="start: one pass, one lantern" data-file="geodestart.dc.html"><div class="thumb" data-src="GeodeStart.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Start: one pass, one lantern</span><span class="file">GeodeStart.dc.html</span></div></a>
+<a class="card" href="GeodeMap.dc.html" target="_blank" data-title="cavern map: bubbles sized by space" data-file="geodemap.dc.html"><div class="thumb" data-src="GeodeMap.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Cavern map: bubbles sized by space</span><span class="file">GeodeMap.dc.html</span></div></a>
+<a class="card" href="GeodeRun.dc.html" target="_blank" data-title="tending: the lantern at work" data-file="geoderun.dc.html"><div class="thumb" data-src="GeodeRun.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Tending: the lantern at work</span><span class="file">GeodeRun.dc.html</span></div></a>
+<a class="card" href="GeodeDone.dc.html" target="_blank" data-title="all tended: what you got back" data-file="geodedone.dc.html"><div class="thumb" data-src="GeodeDone.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">All tended: what you got back</span><span class="file">GeodeDone.dc.html</span></div></a>
+</div></section>
+<section id="g-v6" data-group="v6"><h2>macOS native variants <span class="count">8</span></h2>
+<p class="sub">Generation <code>v6</code></p>
+<div class="grid">
+<a class="card" href="CleanGap.dc.html" target="_blank" data-title="gap: what a mac cleaner covers" data-file="cleangap.dc.html"><div class="thumb" data-src="CleanGap.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Gap: what a Mac cleaner covers</span><span class="file">CleanGap.dc.html</span></div></a>
+<a class="card" href="CleanStorage.dc.html" target="_blank" data-title="overview: your disk, by category" data-file="cleanstorage.dc.html"><div class="thumb" data-src="CleanStorage.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Overview: your disk, by category</span><span class="file">CleanStorage.dc.html</span></div></a>
+<a class="card" href="CleanSmart.dc.html" target="_blank" data-title="clean: junk, developer, agent data" data-file="cleansmart.dc.html"><div class="thumb" data-src="CleanSmart.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Clean: junk, developer, agent data</span><span class="file">CleanSmart.dc.html</span></div></a>
+<a class="card" href="CleanApps.dc.html" target="_blank" data-title="apps: uninstall with every leftover" data-file="cleanapps.dc.html"><div class="thumb" data-src="CleanApps.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Apps: uninstall with every leftover</span><span class="file">CleanApps.dc.html</span></div></a>
+<a class="card" href="CleanFiles.dc.html" target="_blank" data-title="files: large and old" data-file="cleanfiles.dc.html"><div class="thumb" data-src="CleanFiles.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Files: large and old</span><span class="file">CleanFiles.dc.html</span></div></a>
+<a class="card" href="CleanOptimize.dc.html" target="_blank" data-title="optimize: startup items and maintenance" data-file="cleanoptimize.dc.html"><div class="thumb" data-src="CleanOptimize.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Optimize: startup items and maintenance</span><span class="file">CleanOptimize.dc.html</span></div></a>
+<a class="card" href="CleanRules.dc.html" target="_blank" data-title="automate: rules and history" data-file="cleanrules.dc.html"><div class="thumb" data-src="CleanRules.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Automate: rules and history</span><span class="file">CleanRules.dc.html</span></div></a>
+<a class="card" href="CleanEverywhere.dc.html" target="_blank" data-title="storage everywhere" data-file="cleaneverywhere.dc.html"><div class="thumb" data-src="CleanEverywhere.dc.html" data-w="1440" data-h="640"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Storage everywhere</span><span class="file">CleanEverywhere.dc.html</span></div></a>
+</div></section>
+<section id="g-v5" data-group="v5"><h2>Cleanup, full Mac cleaner <span class="count">5</span></h2>
+<p class="sub">Generation <code>v5</code></p>
+<div class="grid">
+<a class="card" href="TodayA.dc.html" target="_blank" data-title="a: a briefing in words" data-file="todaya.dc.html"><div class="thumb" data-src="TodayA.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">A: a briefing in words</span><span class="file">TodayA.dc.html</span></div></a>
+<a class="card" href="TodayB.dc.html" target="_blank" data-title="b: four numbers and a timeline" data-file="todayb.dc.html"><div class="thumb" data-src="TodayB.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">B: four numbers and a timeline</span><span class="file">TodayB.dc.html</span></div></a>
+<a class="card" href="TodayC.dc.html" target="_blank" data-title="c: your mac first" data-file="todayc.dc.html"><div class="thumb" data-src="TodayC.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">C: your Mac first</span><span class="file">TodayC.dc.html</span></div></a>
+<a class="card" href="TodayD.dc.html" target="_blank" data-title="d: agents first" data-file="todayd.dc.html"><div class="thumb" data-src="TodayD.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">D: agents first</span><span class="file">TodayD.dc.html</span></div></a>
+<a class="card" href="TodayE.dc.html" target="_blank" data-title="e: briefing and numbers (a + b)" data-file="todaye.dc.html"><div class="thumb" data-src="TodayE.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">E: briefing and numbers (A + B)</span><span class="file">TodayE.dc.html</span></div></a>
+</div></section>
+<section id="g-v3" data-group="v3"><h2>Calm, ambient app <span class="count">8</span></h2>
+<p class="sub">Generation <code>v3</code></p>
+<div class="grid">
+<a class="card" href="CleanFindings.dc.html" target="_blank" data-title="findings: what cleanup needs" data-file="cleanfindings.dc.html"><div class="thumb" data-src="CleanFindings.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Findings: what Cleanup needs</span><span class="file">CleanFindings.dc.html</span></div></a>
+<a class="card" href="CleanReview.dc.html" target="_blank" data-title="review: the trust ladder" data-file="cleanreview.dc.html"><div class="thumb" data-src="CleanReview.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Review: the trust ladder</span><span class="file">CleanReview.dc.html</span></div></a>
+<a class="card" href="CleanDetail.dc.html" target="_blank" data-title="review: why one item is safe" data-file="cleandetail.dc.html"><div class="thumb" data-src="CleanDetail.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Review: why one item is safe</span><span class="file">CleanDetail.dc.html</span></div></a>
+<a class="card" href="CleanBasket.dc.html" target="_blank" data-title="basket: confirm, then undo" data-file="cleanbasket.dc.html"><div class="thumb" data-src="CleanBasket.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Basket: confirm, then undo</span><span class="file">CleanBasket.dc.html</span></div></a>
+<a class="card" href="CleanMap.dc.html" target="_blank" data-title="map: the whole disk by trust" data-file="cleanmap.dc.html"><div class="thumb" data-src="CleanMap.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Map: the whole disk by trust</span><span class="file">CleanMap.dc.html</span></div></a>
+<a class="card" href="CleanAgentData.dc.html" target="_blank" data-title="agent data: keep for how long" data-file="cleanagentdata.dc.html"><div class="thumb" data-src="CleanAgentData.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Agent data: keep for how long</span><span class="file">CleanAgentData.dc.html</span></div></a>
+<a class="card" href="CleanAutomate.dc.html" target="_blank" data-title="automate: rules with a dry run" data-file="cleanautomate.dc.html"><div class="thumb" data-src="CleanAutomate.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Automate: rules with a dry run</span><span class="file">CleanAutomate.dc.html</span></div></a>
+<a class="card" href="CleanQuick.dc.html" target="_blank" data-title="sidebar: reclaim and rescan anywhere" data-file="cleanquick.dc.html"><div class="thumb" data-src="CleanQuick.dc.html" data-w="1440" data-h="560"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Sidebar: reclaim and rescan anywhere</span><span class="file">CleanQuick.dc.html</span></div></a>
+</div></section>
+<section id="g-v2" data-group="v2"><h2>Cleanup, rethought <span class="count">10</span></h2>
+<p class="sub">Generation <code>v2</code></p>
+<div class="grid">
+<a class="card" href="Structure.dc.html" target="_blank" data-title="how the pages fold together" data-file="structure.dc.html"><div class="thumb" data-src="Structure.dc.html" data-w="2000" data-h="1040"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">How the pages fold together</span><span class="file">Structure.dc.html</span></div></a>
+<a class="card" href="Today.dc.html" target="_blank" data-title="1 today" data-file="today.dc.html"><div class="thumb" data-src="Today.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">1 Today</span><span class="file">Today.dc.html</span></div></a>
+<a class="card" href="Sessions.dc.html" target="_blank" data-title="2 sessions" data-file="sessions.dc.html"><div class="thumb" data-src="Sessions.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">2 Sessions</span><span class="file">Sessions.dc.html</span></div></a>
+<a class="card" href="Nav.dc.html" target="_blank" data-title="navigation component" data-file="nav.dc.html"><div class="thumb" data-src="Nav.dc.html" data-w="220" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Navigation component</span><span class="file">Nav.dc.html</span></div></a>
+<a class="card" href="InsightsHub.dc.html" target="_blank" data-title="3 insights" data-file="insightshub.dc.html"><div class="thumb" data-src="InsightsHub.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">3 Insights</span><span class="file">InsightsHub.dc.html</span></div></a>
+<a class="card" href="Cleanup.dc.html" target="_blank" data-title="4 cleanup" data-file="cleanup.dc.html"><div class="thumb" data-src="Cleanup.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">4 Cleanup</span><span class="file">Cleanup.dc.html</span></div></a>
+<a class="card" href="AgentsSetup.dc.html" target="_blank" data-title="5 agents" data-file="agentssetup.dc.html"><div class="thumb" data-src="AgentsSetup.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">5 Agents</span><span class="file">AgentsSetup.dc.html</span></div></a>
+<a class="card" href="Palette.dc.html" target="_blank" data-title="search and commands" data-file="palette.dc.html"><div class="thumb" data-src="Palette.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Search and commands</span><span class="file">Palette.dc.html</span></div></a>
+<a class="card" href="TodayReclaim.dc.html" target="_blank" data-title="today: reclaim tab" data-file="todayreclaim.dc.html"><div class="thumb" data-src="TodayReclaim.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Today: Reclaim tab</span><span class="file">TodayReclaim.dc.html</span></div></a>
+<a class="card" href="TodayOptimize.dc.html" target="_blank" data-title="today: optimize tab" data-file="todayoptimize.dc.html"><div class="thumb" data-src="TodayOptimize.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Today: Optimize tab</span><span class="file">TodayOptimize.dc.html</span></div></a>
+</div></section>
+<section id="g-v4" data-group="v4"><h2>Today variants <span class="count">6</span></h2>
+<p class="sub">Generation <code>v4</code></p>
+<div class="grid">
+<a class="card" href="InsightsFeed.dc.html" target="_blank" data-title="insights: a short feed" data-file="insightsfeed.dc.html"><div class="thumb" data-src="InsightsFeed.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights: a short feed</span><span class="file">InsightsFeed.dc.html</span></div></a>
+<a class="card" href="MenuBar.dc.html" target="_blank" data-title="menu bar: the main way in" data-file="menubar.dc.html"><div class="thumb" data-src="MenuBar.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Menu bar: the main way in</span><span class="file">MenuBar.dc.html</span></div></a>
+<a class="card" href="FirstRun.dc.html" target="_blank" data-title="first run: three screens" data-file="firstrun.dc.html"><div class="thumb" data-src="FirstRun.dc.html" data-w="1440" data-h="800"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">First run: three screens</span><span class="file">FirstRun.dc.html</span></div></a>
+<a class="card" href="SettingsWin.dc.html" target="_blank" data-title="settings: like system settings" data-file="settingswin.dc.html"><div class="thumb" data-src="SettingsWin.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Settings: like System Settings</span><span class="file">SettingsWin.dc.html</span></div></a>
+<a class="card" href="Widgets.dc.html" target="_blank" data-title="widgets, spotlight, shortcuts" data-file="widgets.dc.html"><div class="thumb" data-src="Widgets.dc.html" data-w="1440" data-h="760"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Widgets, Spotlight, Shortcuts</span><span class="file">Widgets.dc.html</span></div></a>
+<a class="card" href="Notifications.dc.html" target="_blank" data-title="notifications you can act on" data-file="notifications.dc.html"><div class="thumb" data-src="Notifications.dc.html" data-w="1440" data-h="700"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Notifications you can act on</span><span class="file">Notifications.dc.html</span></div></a>
+</div></section>
+<section id="g-v1" data-group="v1"><h2>Streamlined app + Explorations <span class="count">27</span></h2>
+<p class="sub">Generation <code>v1</code></p>
+<div class="grid">
+<a class="card" href="Main.dc.html" target="_blank" data-title="today: every screen as it ships" data-file="main.dc.html"><div class="thumb" data-src="Main.dc.html" data-w="1920" data-h="2620"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Today: every screen as it ships</span><span class="file">Main.dc.html</span></div></a>
+<a class="card" href="Principles.dc.html" target="_blank" data-title="what changes" data-file="principles.dc.html"><div class="thumb" data-src="Principles.dc.html" data-w="1280" data-h="780"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">What changes</span><span class="file">Principles.dc.html</span></div></a>
+<a class="card" href="Overview.dc.html" target="_blank" data-title="proposed: overview" data-file="overview.dc.html"><div class="thumb" data-src="Overview.dc.html" data-w="1280" data-h="860"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Proposed: Overview</span><span class="file">Overview.dc.html</span></div></a>
+<a class="card" href="Sidebar.dc.html" target="_blank" data-title="sidebar component" data-file="sidebar.dc.html"><div class="thumb" data-src="Sidebar.dc.html" data-w="236" data-h="860"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Sidebar component</span><span class="file">Sidebar.dc.html</span></div></a>
+<a class="card" href="Home.dc.html" target="_blank" data-title="suite: home" data-file="home.dc.html"><div class="thumb" data-src="Home.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Suite: Home</span><span class="file">Home.dc.html</span></div></a>
+<a class="card" href="Traces.dc.html" target="_blank" data-title="suite: traces" data-file="traces.dc.html"><div class="thumb" data-src="Traces.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Suite: Traces</span><span class="file">Traces.dc.html</span></div></a>
+<a class="card" href="TraceTree.dc.html" target="_blank" data-title="traces: span tree" data-file="tracetree.dc.html"><div class="thumb" data-src="TraceTree.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces: span tree</span><span class="file">TraceTree.dc.html</span></div></a>
+<a class="card" href="Highlights.dc.html" target="_blank" data-title="traces: highlights" data-file="highlights.dc.html"><div class="thumb" data-src="Highlights.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces: highlights</span><span class="file">Highlights.dc.html</span></div></a>
+<a class="card" href="Speed.dc.html" target="_blank" data-title="speed: where agent time goes" data-file="speed.dc.html"><div class="thumb" data-src="Speed.dc.html" data-w="1440" data-h="1500"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Speed: where agent time goes</span><span class="file">Speed.dc.html</span></div></a>
+<a class="card" href="Trends.dc.html" target="_blank" data-title="speed: over time and against last week" data-file="trends.dc.html"><div class="thumb" data-src="Trends.dc.html" data-w="1440" data-h="1500"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Speed: over time and against last week</span><span class="file">Trends.dc.html</span></div></a>
+<a class="card" href="Advisor.dc.html" target="_blank" data-title="advisor: which agent and tools for which task" data-file="advisor.dc.html"><div class="thumb" data-src="Advisor.dc.html" data-w="1440" data-h="1400"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Advisor: which agent and tools for which task</span><span class="file">Advisor.dc.html</span></div></a>
+<a class="card" href="Workspaces.dc.html" target="_blank" data-title="proposed: workspaces" data-file="workspaces.dc.html"><div class="thumb" data-src="Workspaces.dc.html" data-w="1280" data-h="860"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Proposed: Workspaces</span><span class="file">Workspaces.dc.html</span></div></a>
+<a class="card" href="Agents.dc.html" target="_blank" data-title="proposed: agents" data-file="agents.dc.html"><div class="thumb" data-src="Agents.dc.html" data-w="1280" data-h="860"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Proposed: Agents</span><span class="file">Agents.dc.html</span></div></a>
+<a class="card" href="TraceDetail.dc.html" target="_blank" data-title="suite: trace detail" data-file="tracedetail.dc.html"><div class="thumb" data-src="TraceDetail.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Suite: Trace detail</span><span class="file">TraceDetail.dc.html</span></div></a>
+<a class="card" href="Logs.dc.html" target="_blank" data-title="suite: logs" data-file="logs.dc.html"><div class="thumb" data-src="Logs.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Suite: Logs</span><span class="file">Logs.dc.html</span></div></a>
+<a class="card" href="Insights.dc.html" target="_blank" data-title="insights: how you work" data-file="insights.dc.html"><div class="thumb" data-src="Insights.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights: how you work</span><span class="file">Insights.dc.html</span></div></a>
+<a class="card" href="Prompts.dc.html" target="_blank" data-title="insights: prompt library" data-file="prompts.dc.html"><div class="thumb" data-src="Prompts.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Insights: prompt library</span><span class="file">Prompts.dc.html</span></div></a>
+<a class="card" href="Reliability.dc.html" target="_blank" data-title="reliability: what fails and loops" data-file="reliability.dc.html"><div class="thumb" data-src="Reliability.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Reliability: what fails and loops</span><span class="file">Reliability.dc.html</span></div></a>
+<a class="card" href="Context.dc.html" target="_blank" data-title="context and cache" data-file="context.dc.html"><div class="thumb" data-src="Context.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Context and cache</span><span class="file">Context.dc.html</span></div></a>
+<a class="card" href="System.dc.html" target="_blank" data-title="proposed: system" data-file="system.dc.html"><div class="thumb" data-src="System.dc.html" data-w="1280" data-h="860"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Proposed: System</span><span class="file">System.dc.html</span></div></a>
+<a class="card" href="Skills.dc.html" target="_blank" data-title="proposed: skills" data-file="skills.dc.html"><div class="thumb" data-src="Skills.dc.html" data-w="1280" data-h="860"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Proposed: Skills</span><span class="file">Skills.dc.html</span></div></a>
+<a class="card" href="Fleet.dc.html" target="_blank" data-title="suite: agent fleet" data-file="fleet.dc.html"><div class="thumb" data-src="Fleet.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Suite: Agent fleet</span><span class="file">Fleet.dc.html</span></div></a>
+<a class="card" href="Usage.dc.html" target="_blank" data-title="suite: usage and budgets" data-file="usage.dc.html"><div class="thumb" data-src="Usage.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Suite: Usage and budgets</span><span class="file">Usage.dc.html</span></div></a>
+<a class="card" href="Compare.dc.html" target="_blank" data-title="traces: compare two runs" data-file="compare.dc.html"><div class="thumb" data-src="Compare.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces: compare two runs</span><span class="file">Compare.dc.html</span></div></a>
+<a class="card" href="Share.dc.html" target="_blank" data-title="traces: share with redaction" data-file="share.dc.html"><div class="thumb" data-src="Share.dc.html" data-w="1440" data-h="900"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Traces: share with redaction</span><span class="file">Share.dc.html</span></div></a>
+<a class="card" href="Metrics.dc.html" target="_blank" data-title="every metric we collect" data-file="metrics.dc.html"><div class="thumb" data-src="Metrics.dc.html" data-w="2960" data-h="1100"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Every metric we collect</span><span class="file">Metrics.dc.html</span></div></a>
+<a class="card" href="Confirm.dc.html" target="_blank" data-title="proposed: confirm cleanup" data-file="confirm.dc.html"><div class="thumb" data-src="Confirm.dc.html" data-w="1280" data-h="860"><div class="pending">loading…</div></div><div class="meta-row"><span class="title">Proposed: Confirm cleanup</span><span class="file">Confirm.dc.html</span></div></a>
+</div></section>
+
+<script>
+// Lazy-load iframes as they come into view
+const io = new IntersectionObserver((entries)=>{
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    const thumb = e.target;
+    if (thumb.dataset.loaded) continue;
+    thumb.dataset.loaded = '1';
+    const iframe = document.createElement('iframe');
+    iframe.setAttribute('loading','lazy');
+    iframe.setAttribute('sandbox','allow-scripts allow-same-origin');
+    iframe.setAttribute('scrolling','no');
+    iframe.src = thumb.dataset.src;
+    // Scale to fit current card width (card is responsive; target width 1440).
+    const scale = thumb.clientWidth / parseInt(thumb.dataset.w, 10);
+    iframe.style.width = thumb.dataset.w + 'px';
+    iframe.style.height = thumb.dataset.h + 'px';
+    iframe.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    iframe.onload = ()=>{
+      const p = thumb.querySelector('.pending'); if (p) p.remove();
+    };
+    thumb.appendChild(iframe);
+    io.unobserve(thumb);
+  }
+}, { rootMargin: '400px 0px' });
+document.querySelectorAll('.thumb').forEach(t => io.observe(t));
+
+// Rescale on resize
+let rz;
+window.addEventListener('resize', ()=>{
+  clearTimeout(rz);
+  rz = setTimeout(()=>{
+    document.querySelectorAll('.thumb').forEach(t => {
+      const iframe = t.querySelector('iframe');
+      if (!iframe) return;
+      const scale = t.clientWidth / parseInt(t.dataset.w, 10);
+      iframe.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    });
+  }, 120);
+});
+
+// Filter
+const q = document.getElementById('q');
+const cards = Array.from(document.querySelectorAll('.card'));
+const count = document.getElementById('visible-count');
+function applyFilter(){
+  const v = q.value.trim().toLowerCase();
+  let visible = 0;
+  for (const c of cards) {
+    const show = !v || c.dataset.title.includes(v) || c.dataset.file.includes(v);
+    c.classList.toggle('hidden', !show);
+    if (show) visible++;
+  }
+  count.textContent = visible + ' / ' + cards.length + ' shown';
+  // Hide empty sections
+  document.querySelectorAll('section').forEach(s=>{
+    const any = Array.from(s.querySelectorAll('.card')).some(c=>!c.classList.contains('hidden'));
+    s.classList.toggle('hidden', !any);
+  });
+}
+q.addEventListener('input', applyFilter);
+applyFilter();
+</script>
+</main>
+</body></html>

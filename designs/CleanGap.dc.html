@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup gap</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}.ak a{color:var(--primary-text);text-decoration:none}.ak a:hover{text-decoration:underline}.mx{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 92px 92px;align-items:center;padding:9px 20px;border-top:1px solid var(--border);gap:8px}.mx>span:not(:first-child){text-align:center}.y{color:var(--ok-text);font-weight:600}.p{color:var(--reclaim-text);font-weight:600}.n{color:var(--muted-foreground)}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px; padding: 40px 48px; display: flex; flex-direction: column; gap: 22px;">
+<div style="max-width: 900px;"><h1 style="font: 600 28px/34px var(--sans); letter-spacing: -0.8px;">A Mac cleaner starts by showing your disk. Ours never did.</h1><p class="muted" style="font-size: 15px; line-height: 22px; margin-top: 4px;">You could not see how much storage the Mac has, or where it went. CleanMyMac and Mole both begin from that picture, then offer the same few jobs: junk, apps, big files, startup items and maintenance. We have the part nobody else has, agent data and the trust ladder. This board shows the gap and the new shape of Cleanup.</p></div>
+<div style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; flex: 1; min-height: 0;">
+<div class="card" style="overflow: hidden; display: flex; flex-direction: column;">
+<div class="mx" style="border-top: 0; padding-top: 16px;"><span class="sec">What a Mac cleaner covers</span><span class="cap">CleanMyMac</span><span class="cap">Mole</span><span class="cap">Today</span><span class="cap" style="color: var(--primary-text); font-weight: 600;">Proposed</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
+<div class="mx"><span style="font-weight: 500;">{{r.n}}<span class="cap" style="display: block; font-weight: 400;">{{r.s}}</span></span><span class="{{r.a}}">{{r.av}}</span><span class="{{r.b}}">{{r.bv}}</span><span class="{{r.c}}">{{r.cv}}</span><span class="{{r.d}}">{{r.dv}}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px;">
+<div class="card" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;">
+<span class="sec">Six tabs, down from the old five lists</span>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><div style="display: flex; gap: 12px;"><span class="ichip {{t.c}}" style="width: 28px; height: 28px; border-radius: 8px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{t.d}}"></path></svg></span><div><div style="font-weight: 600;">{{t.n}}</div><div class="muted" style="font-size: 12px; line-height: 17px;">{{t.t}}</div></div></div></sc-for>
+</div>
+<div class="card" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 8px;">
+<span class="sec">Where this comes from</span>
+<div style="font-size: 12px; line-height: 18px;"><a href="https://github.com/tw93/Mole">Mole</a>: clean, uninstall, optimize, analyze, status and purge. Removals go to Trash after confirmation, except clean and purge. <a href="https://macpaw.com/support/cleanmymac/knowledgebase/smart-care">CleanMyMac Smart Care</a>: protection, performance, applications, clutter and cleanup run as one scan. We skip malware scanning: macOS already does it, and it is not our job.</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"dark","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const Y = ['y', '●'], P = ['p', 'Part'], N = ['n', '–'];
+const R = function (n, s, a, b, c, d) { return { n: n, s: s, a: a[0], av: a[1], b: b[0], bv: b[1], c: c[0], cv: c[1], d: d[0], dv: d[1] }; };
+return { theme: this.props.theme === undefined ? 'dark' : this.props.theme,
+rows: [
+R('Storage overview by category', 'How much the Mac has, and where it went', P, N, N, Y),
+R('System junk', 'Caches, logs, Trash, language files', Y, Y, N, Y),
+R('Developer clutter', 'Build folders, Xcode, package caches, Docker', N, Y, Y, Y),
+R('Agent data and worktrees', 'Transcripts, merged workspaces, tool caches', N, N, Y, Y),
+R('Uninstall apps with leftovers', 'Plus leftovers of apps already removed', Y, Y, N, Y),
+R('Large and old files', 'A map and a list, with Downloads installers', Y, Y, P, Y),
+R('Duplicates', 'Identical files that can share one copy', Y, N, Y, Y),
+R('Startup items', 'Login items and background launch agents', Y, P, N, Y),
+R('Maintenance tasks', 'DNS, Launch Services, font caches, Spotlight', Y, Y, N, Y),
+R('Trust verdict on every item', 'Why it is safe, what regret costs', N, N, P, Y),
+R('Undo and rules with a dry run', 'Restore from Trash or GitHub; run on a schedule', P, N, Y, Y)
+],
+tabs: [
+{ c: 'blue', d: 'M3 12a5 5 0 0 1 10 0M8 3v1.5M3.5 6l1 1M12.5 6l-1 1M8 12l2.5-3', n: 'Overview', t: 'Your disk, by category, with what you can clear in each.' },
+{ c: 'green', d: 'M3.5 4.5h9M6 4.5V3h4v1.5M5 4.5l.5 8h5l.5-8', n: 'Clean', t: 'System junk, developer clutter and agent data in one scan, sorted by trust.' },
+{ c: 'violet', d: 'M3 3h4v4H3zM9 3h4v4H9zM3 9h4v4H3zM9 9h4v4H9z', n: 'Apps', t: 'Uninstall with every leftover, or sweep leftovers of apps already gone.' },
+{ c: 'amber', d: 'M3 2.5h6l3 3v8H3zM9 2.5v3h3', n: 'Files', t: 'Large and old files, Downloads installers, duplicates and the folder map.' },
+{ c: 'blue', d: 'M8 2v6M4.5 4.5a5 5 0 1 0 7 0', n: 'Optimize', t: 'Startup items and maintenance tasks, each with what it does.' },
+{ c: 'violet', d: 'M9 2 4 9h4l-1 5 5-7H8z', n: 'Automate', t: 'Rules with a dry run, and the history of what ran, with Undo.' }
+] };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--background:#f5f5f7;--foreground:#1d1d1f;--card:#ffffff;--card-foreground:#1d1d1f;--popover:#ffffff;--popover-foreground:#1d1d1f;--sidebar:#f6f6f8b8;--muted:#efeff2;--muted-foreground:#66666b;--secondary:#ebebf0;--secondary-foreground:#1d1d1f;--hover:#0000000d;--selected:#2f45ff1a;--border:#00000014;--input:#8e8e93;--ring:#2f45ff;--primary:#2f45ff;--primary-foreground:#ffffff;--primary-text:#2f45ff;--primary-tint:#2f45ff1a;--reclaim:#ff9f0a;--reclaim-foreground:#1d1d1f;--reclaim-text:#b25e00;--reclaim-tint:#ff9f0a29;--merged:#7c3aed;--merged-tint:#7c3aed1a;--destructive:#d70015;--destructive-foreground:#ffffff;--destructive-tint:#d7001514;--pixel-off:#0000001a;--brand-ink:#0c1240;--shadow-hairline:0 0 0 1px rgba(0,0,0,0.06);--shadow-card:0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12);--shadow-popover:0 0 0 1px rgba(0,0,0,0.06), 0 12px 32px -8px rgba(0,0,0,0.18);--shadow-window:0 24px 60px -20px rgba(0,0,0,0.35);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:20px;--radius-pill:999px;--font-sans:"Bricolage Grotesque", -apple-system, "SF Pro Text", system-ui, sans-serif;--font-pixel:"Jersey 15", "Bricolage Grotesque", monospace;--font-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;--text-display-xl:600 56px/60px var(--font-sans);--text-display:600 40px/44px var(--font-sans);--text-title-1:600 28px/34px var(--font-sans);--text-title-2:600 22px/28px var(--font-sans);--text-title-3:600 18px/24px var(--font-sans);--text-headline:600 15px/20px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:500 15px/22px var(--font-sans);--text-callout:400 14px/20px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-small-strong:500 13px/18px var(--font-sans);--text-caption:400 12px/16px var(--font-sans);--text-micro:500 11px/14px var(--font-sans);--text-figure-xl:400 96px/88px var(--font-pixel);--text-figure-lg:400 56px/52px var(--font-pixel);--text-figure-md:400 32px/32px var(--font-pixel);--text-tag:400 15px/16px var(--font-pixel);--text-code:400 13px/20px var(--font-mono);--text-code-sm:400 12px/18px var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleanup Agent data</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ak.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="ak {{theme}}" style="width: 1440px; height: 900px;">
+<div class="win">
+<div style="width: 220px; flex: none;"><dc-import name="Nav" active="Cleanup" theme="{{theme}}" hint-size="220px,900px"></dc-import></div>
+<div class="main">
+<div class="bar"><span class="t">Cleanup</span><span class="s">What agents and dev tools keep on this Mac, and how long to keep it</span><span class="sp"></span><button class="btn btn-g">Rescan</button></div>
+<div class="tabs"><span>Review</span><span>Map</span><span class="on">Agent data</span><span>Automate</span><span>History</span></div>
+<div class="body" style="padding-top: 16px; gap: 14px;">
+<div class="card" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: baseline; gap: 12px;"><span class="px" style="font-size: 40px;">96.4</span><span class="px muted" style="font-size: 18px;">GB</span><span style="font-size: 14px;">across 11 places. 41 GB of it is rebuildable.</span></div>
+<div style="display: flex; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden;"><sc-for list="{{seg}}" as="s" hint-placeholder-count="6"><i style="flex: {{s.n}}; background: {{s.c}};"></i></sc-for></div>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; flex: 1; min-height: 0;">
+<div class="card" style="overflow: hidden; display: flex; flex-direction: column;">
+<div class="th" style="padding: 10px 20px;"><span style="flex: 1;">Source</span><span style="width: 110px;">Trust</span><span style="width: 200px;">Keep for</span><span style="width: 66px; text-align: right;">Size</span><span style="width: 64px;"></span></div>
+<div class="list" style="flex: 1; overflow: hidden;">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+<div class="row" style="padding: 9px 20px;"><span class="ichip {{r.ic}}" style="width: 30px; height: 30px;"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="{{r.d}}"></path></svg></span><div class="grow"><div class="n">{{r.n}}</div><div class="d">{{r.s}}</div></div><span style="width: 110px;"><span class="tag {{r.tc}}">{{r.t}}</span></span><span style="width: 200px;"><span class="sel-ctl">{{r.keep}}<svg class="i" viewBox="0 0 16 16" aria-hidden="true" style="width: 12px; height: 12px;"><path d="M4 6.5 8 10l4-3.5"></path></svg></span></span><span class="num" style="width: 66px;">{{r.size}}</span><span style="width: 64px; text-align: right;"><span class="btn btn-o" style="height: 26px; font-size: 12px; padding: 0 10px;">{{r.a}}</span></span></div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-height: 0;">
+<div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="sec">Claude Code transcripts</span><span class="cap">~/.claude/projects</span></div>
+<div style="display: flex; align-items: baseline; gap: 6px;"><span class="px" style="font-size: 30px;">6.2</span><span class="px muted" style="font-size: 14px;">GB</span><span class="cap" style="margin-left: 6px;">525 sessions</span></div>
+<div class="stack" style="height: 70px; gap: 3px;"><sc-for list="{{age}}" as="a" hint-placeholder-count="12"><div class="col" style="height: {{a.h}}%;"><i style="flex: 1; background: {{a.c}};"></i></div></sc-for></div>
+<div class="legend"><span><i class="dot blue"></i>Last 30 days 2.4 GB</span><span><i class="dot amber"></i>Older 3.8 GB</span></div>
+<div style="background: var(--muted); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 17px;">Archive sessions older than 60 days to a zip. They stay searchable in Traces and open on demand.</div>
+<button class="btn btn-t" style="justify-content: center;">Archive 3.8 GB</button>
+</div>
+<div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+<span class="sec">Not here on purpose</span>
+<p class="muted" style="font-size: 12px; line-height: 17px;">Keeper never lists these as cleanable: your Documents, Photos, iCloud Drive, Mail and system files. If a folder is not made by an agent or a dev tool, it is not ours to remove.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"","options":["","dark"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+const box = 'M8 2 14 5 8 8 2 5ZM2 8l6 3 6-3M2 11l6 3 6-3';
+const doc = 'M4 2.5h5l3 3v8H4zM9 2.5v3h3';
+const fold = 'M2 4.5h4l1.5 1.5H14v6.5H2z';
+const bolt = 'M9 2 4 9h4l-1 5 5-7H8z';
+const R = function (ic, d, n, s, t, tc, keep, size, a) { return { ic: ic, d: d, n: n, s: s, t: t, tc: tc, keep: keep, size: size, a: a }; };
+const ages = []; for (let i = 0; i < 14; i++) { ages.push({ h: [18, 22, 30, 26, 38, 44, 52, 60, 66, 74, 82, 90, 96, 100][i], c: i > 7 ? 'var(--primary)' : 'var(--reclaim)' }); }
+return { theme: this.props.theme || '', age: ages,
+seg: [
+{ n: 41, c: 'var(--merged)' }, { n: 24.6, c: 'var(--ok)' }, { n: 14.8, c: 'var(--a-codex)' }, { n: 7.9, c: 'var(--primary)' }, { n: 8, c: 'var(--reclaim)' }
+],
+rows: [
+R('violet', fold, 'Worktrees from Conductor and Superset', 'Folders agents created per task', 'On a remote', 'violet', 'Until PR merges + 3 days', '41.0 GB', 'Review'),
+R('green', box, 'Docker and OrbStack', 'Images, build cache, stopped containers', 'Rebuildable', 'green', 'Build cache 14 days', '24.6 GB', 'Prune'),
+R('green', box, 'Xcode', 'DerivedData, device support, simulators', 'Rebuildable', 'green', 'Unused 30 days', '14.8 GB', 'Clear'),
+R('green', box, 'Package caches', 'pnpm store, npm, cargo registry, pip', 'Rebuildable', 'green', 'Unreferenced 30 days', '7.9 GB', 'Clear'),
+R('amber', doc, 'Claude Code transcripts', '525 sessions in ~/.claude/projects', 'Only here', 'amber', 'Archive after 60 days', '6.2 GB', 'Archive'),
+R('amber', doc, 'Codex and Pi sessions', '~/.codex/sessions, ~/.pi', 'Only here', 'amber', 'Archive after 60 days', '1.4 GB', 'Archive'),
+R('green', bolt, 'MCP and tool caches', 'Downloaded servers and indexes', 'Rebuildable', 'green', 'Unused 14 days', '0.9 GB', 'Clear'),
+R('amber', doc, 'Keeper logs and screenshots', 'This app’s own files', 'Only here', 'amber', 'Keep 30 days', '0.2 GB', 'Clear')
+] };
+}
+}
+</script>
+</body>
+</html>
