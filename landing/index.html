@@ -169,6 +169,7 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="#products" class="nav-link">Products</a>
         <a href="#observability" class="nav-link">Traces</a>
+        <a href="#setup" class="nav-link">Setup</a>
         <a href="#faq" class="nav-link">FAQ</a>
         <a href="https://docs.after-ward.com" class="nav-link" rel="noopener">Docs</a>
       </nav>
@@ -196,10 +197,11 @@
             Afterward runs on your Mac and captures every call your coding agents make. Open each Claude Code, Codex or Cursor run as a span waterfall with real tokens, real cost and real latency. Dispatch parallel agents into isolated git worktrees. Reclaim disk from stale caches. Nothing is uploaded.
           </p>
           <div class="hero-actions">
-            <a href="#download" class="btn btn-md btn-primary">Download for Mac</a>
-            <button type="button" id="hero-copy-brew" class="cmd-copy-btn" aria-label="Copy brew install command">
+            <a href="#download" class="btn btn-md btn-primary" aria-keyshortcuts="D">Download for Mac <kbd class="keycap keycap--on-accent" aria-hidden="true">D</kbd></a>
+            <button type="button" id="hero-copy-brew" class="cmd-copy-btn" aria-label="Copy brew install command" aria-keyshortcuts="B">
               <span style="color: #C7D2FE;">$</span>
               <code>brew install --cask afterward</code>
+              <kbd class="keycap keycap--on-code" aria-hidden="true">B</kbd>
             </button>
           </div>
           <p class="hero-sub-meta">
@@ -271,6 +273,13 @@
             </div>
           </div>
         </div>
+
+        <ul class="proof-strip" aria-label="What stays on your Mac">
+          <li><strong>0</strong><span>outbound requests in normal use</span></li>
+          <li><strong>42 MB</strong><span>on disk, 60–120 MB of RAM</span></li>
+          <li><strong>1 file</strong><span>plain SQLite you can grep</span></li>
+          <li><strong>30 days</strong><span>to undo any cleanup</span></li>
+        </ul>
       </div>
     </section>
 
@@ -538,8 +547,75 @@
       </div>
     </section>
 
+    <!-- SETUP WITH YOUR AGENT + STACK -->
+    <section id="setup" class="section-band" aria-labelledby="setup-title">
+      <div class="container-wide">
+        <div class="setup-grid">
+          <div class="setup-copy">
+            <h2 id="setup-title" class="section-heading">Let your agent set it up.</h2>
+            <p class="section-lead">
+              Paste one prompt into the agent you already use. It reads our <a href="/llms.txt" class="inline-link">llms.txt</a>, points your traces at Afterward and checks that the first span arrives. Prefer to do it by hand? The <a href="https://docs.after-ward.com/afterward" class="inline-link" rel="noopener">install guide</a> takes about a minute.
+            </p>
+          </div>
+
+          <div class="agent-plate" data-agent-plate>
+            <div class="agent-plate-bar">
+              <div class="agent-tabs" role="tablist" aria-label="Choose your agent">
+                <button type="button" class="agent-tab" role="tab" id="agent-tab-claude" aria-controls="agent-panel-claude" aria-selected="true" data-agent-tab="claude">Claude Code</button>
+                <button type="button" class="agent-tab" role="tab" id="agent-tab-codex" aria-controls="agent-panel-codex" aria-selected="false" tabindex="-1" data-agent-tab="codex">Codex</button>
+                <button type="button" class="agent-tab" role="tab" id="agent-tab-cursor" aria-controls="agent-panel-cursor" aria-selected="false" tabindex="-1" data-agent-tab="cursor">Cursor</button>
+              </div>
+              <button type="button" class="agent-copy" data-agent-copy>Copy prompt</button>
+            </div>
+
+            <div id="agent-panel-claude" class="agent-panel" role="tabpanel" aria-labelledby="agent-tab-claude" data-agent-panel="claude">
+              <p class="agent-prompt">Read https://after-ward.com/llms.txt, then follow https://docs.after-ward.com/integrations/claude-code to send this project's Claude Code traces to Afterward. Run one short session and tell me when the first span shows up.</p>
+            </div>
+            <div id="agent-panel-codex" class="agent-panel" role="tabpanel" aria-labelledby="agent-tab-codex" data-agent-panel="codex" hidden>
+              <p class="agent-prompt">Read https://after-ward.com/llms.txt, then follow https://docs.after-ward.com/integrations/codex to send this project's Codex traces to Afterward. Run one short session and tell me when the first span shows up.</p>
+            </div>
+            <div id="agent-panel-cursor" class="agent-panel" role="tabpanel" aria-labelledby="agent-tab-cursor" data-agent-panel="cursor" hidden>
+              <p class="agent-prompt">Read https://after-ward.com/llms.txt, then follow https://docs.after-ward.com/integrations/cursor to send this project's Cursor agent traces to Afterward. Run one short session and tell me when the first span shows up.</p>
+            </div>
+
+            <p class="agent-plate-foot">Nothing leaves your Mac. The prompt only changes local config.</p>
+          </div>
+        </div>
+
+        <div class="stack-grid" aria-label="Works with">
+          <div class="stack-col">
+            <h3>Agents it reads</h3>
+            <ul>
+              <li>Claude Code</li>
+              <li>Codex and Codex CLI</li>
+              <li>Cursor agent sessions</li>
+              <li>Anything that emits OpenTelemetry</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Where traces live</h3>
+            <ul>
+              <li>Local SQLite database</li>
+              <li>Span waterfall with tokens, cost and latency</li>
+              <li>Idle time stripped from every trace</li>
+            </ul>
+          </div>
+          <div class="stack-col">
+            <h3>Where you can send them</h3>
+            <ul>
+              <li>Langfuse</li>
+              <li>Honeycomb</li>
+              <li>Datadog</li>
+              <li>Grafana Tempo</li>
+            </ul>
+            <p class="stack-note">Export is off until you turn it on.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- WHAT'S INSIDE (formerly PRINCIPLES) -->
-    <section id="principles" class="section-band section-band--elevated" aria-labelledby="principles-title">
+    <section id="principles" class="section-band" aria-labelledby="principles-title">
       <div class="container-wide">
         <div style="max-width: 44rem;">
           <h2 id="principles-title" class="section-heading">What we chose, and why.</h2>
@@ -776,7 +852,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2025 Afterward AI Inc. All rights reserved.</span>
+        <span>© 2026 Afterward AI Inc. All rights reserved.</span>
         <span>Not affiliated with Anthropic, OpenAI, Cursor or Google. Claude, Codex and Cursor are trademarks of their respective owners.</span>
       </div>
     </div>
