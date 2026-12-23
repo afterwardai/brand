@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Afterward AI — brand asset builder.
+Afterward — brand asset builder.
 
 Regenerates every logo, icon, social graphic and design-token file in this
 folder from the master geometry and palette defined below. Edit values here,
@@ -9,21 +9,24 @@ never in the generated files.
     python3 scripts/build.py              # SVGs + tokens (no dependencies)
     python3 scripts/build.py --png        # also PNG renders + favicon.ico
 
-Optional extras (each is skipped with a note if missing):
-  * fontTools  (pip install fonttools)  -> outlined, font-independent SVGs in
-    logos/outlined/ and social/outlined/, once the brand fonts are in fonts/
-  * rsvg-convert (brew install librsvg) -> PNG renders
-  * Pillow     (pip install pillow)     -> icons/favicon.ico
+PNGs use rsvg-convert, cairosvg or Google Chrome, whichever is found first.
+The logo is drawn, so it needs no font. The social images have a headline in Inter:
+with fontTools installed and Inter in fonts/, outlined copies go to social/outlined/.
 """
 from __future__ import annotations
 
 import argparse
 import glob
 import json
+import math
 import os
+import re
 import shutil
+import struct
 import subprocess
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,56 +36,92 @@ ROOT = Path(__file__).resolve().parent.parent
 # ---------------------------------------------------------------------------
 COLORS = {
     # name: (hex, role)
-    "obsidian":  ("#09090B", "Primary dark canvas & ink"),
-    "charcoal":  ("#18181B", "Elevated dark surfaces"),
-    "alabaster": ("#FAFAFA", "Primary light canvas"),
-    "indigo":    ("#4F46E5", "Primary brand accent (Electric Indigo)"),
-    "cyan":      ("#06B6D4", "Catalyst node & telemetry (Signal Cyan)"),
-    "violet":    ("#7C3AED", "Gradient transition midpoint (Violet Pulse)"),
-    "ash":       ("#71717A", "Secondary UI & metadata (Muted Ash)"),
+    "ink":     ("#09090B", "Text, primary buttons, dark surfaces"),
+    "slate":   ("#575762", "Secondary text"),
+    "mist":    ("#DCDCE3", "Dividers"),
+    "sunken":  ("#E9E9EE", "Wells, tile backgrounds, segmented controls"),
+    "canvas":  ("#F3F3F6", "Page background"),
+    "surface": ("#FFFFFF", "Windows, cards, the floating nav"),
+    "indigo":  ("#4F46E5", "What Afterward selected, found or can do next"),
+    "amber":   ("#92400E", "Needs you: unpushed work, waiting agents"),
+    "violet":  ("#7C3AED", "Mark gradient only"),
+    "cyan":    ("#06B6D4", "Mark and wake only"),
 }
-DISPLAY_NAMES = {
-    "obsidian": "Obsidian", "charcoal": "Slate Charcoal", "alabaster": "Alabaster",
-    "indigo": "Electric Indigo", "cyan": "Signal Cyan", "violet": "Violet Pulse",
-    "ash": "Muted Ash",
-}
-# Supporting values that appear in the kit but are not core palette colours.
+DISPLAY_NAMES = {k: k.capitalize() for k in COLORS}
 SUPPORT = {
-    "white": "#FFFFFF",
+    "paper": "#FAFAFA",        # the mark on dark and indigo surfaces
     "indigo-700": "#4338CA",   # iOS icon gradient end
-    "zinc-800": "#27272A",     # dark borders / construction lines
-    "zinc-200": "#E4E4E7",     # light borders
-    "cyan-200": "#A5F3FC",     # sub-line on Indigo surface
+    "zinc-200": "#E4E4E7",     # light app icon border
 }
-O, CH, AL = COLORS["obsidian"][0], COLORS["charcoal"][0], COLORS["alabaster"][0]
-IN, CY, VI, ASH = COLORS["indigo"][0], COLORS["cyan"][0], COLORS["violet"][0], COLORS["ash"][0]
+O, CH, CANVAS, AL = COLORS["ink"][0], "#18181B", COLORS["canvas"][0], SUPPORT["paper"]
+IN, CY, VI, SLATE = COLORS["indigo"][0], COLORS["cyan"][0], COLORS["violet"][0], COLORS["slate"][0]
 
+# The Mac's own type first, with Inter off the Mac. The logo is drawn, so it needs no font.
+# Inter also sets the headlines in the social images ("headline").
+_UI = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif"
 FONTS = {
-    "display": {"family": "Plus Jakarta Sans", "weights": [600, 700, 800],
-                "stack": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-                "file_prefix": os.environ.get("AFTERWARD_DISPLAY_PREFIX", "PlusJakartaSans")},
-    "sans":    {"family": "Inter", "weights": [400, 500, 600, 700],
-                "stack": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-                "file_prefix": "Inter"},
-    "mono":    {"family": "JetBrains Mono", "weights": [400, 500, 600],
-                "stack": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
-                "file_prefix": os.environ.get("AFTERWARD_MONO_PREFIX", "JetBrainsMono")},
+    "display": {"family": "SF Pro Display", "weights": [600], "file_prefix": "Inter",
+                "stack": _UI.replace("Text", "Display")},
+    "sans":    {"family": "SF Pro Text", "weights": [400, 500, 600], "file_prefix": "Inter", "stack": _UI},
+    "mono":    {"family": "SF Mono", "weights": [400], "file_prefix": "JetBrainsMono",
+                "stack": "ui-monospace, 'SF Mono', Menlo, monospace"},
+    "headline": {"family": "Inter", "weights": [600], "file_prefix": "Inter",
+                "stack": "Inter, -apple-system, BlinkMacSystemFont, sans-serif"},
 }
 
 # ---------------------------------------------------------------------------
 # 2. Master monogram geometry (64-unit grid)
 # ---------------------------------------------------------------------------
-ECHO_64 = "M12 50L27 14H34L19 50H12Z"
-RIBBON_64 = "M23 50L38 14H46L56 50H47.5L41.5 26.5L31.5 50H23Z"
-NODE_64 = (43.5, 43.5, 4.0)
+# Blob: a fat, soft A with its echo tucked behind and a node underneath. Drawn as
+# round strokes. The echo sits under an opaque ribbon, so it can be translucent.
+MARK_W = 14
+ECHO_64 = "M14.5 45C17.5 35 22.5 26 27.5 19"
+RIBBON_64 = "M23.5 45C25.5 36 30.5 26 35.5 19C41.5 26 47.5 36 49.5 45M29.5 35.5H43.5"
+NODE_64 = (36.5, 47.5, 4.2)
+ROUND = f'fill="none" stroke-width="{MARK_W}" stroke-linecap="round" stroke-linejoin="round"'
 
 
-def mark64(echo, echo_op, ribbon, node, node_r=4.0, defs=""):
-    """The monogram as a 64x64 <svg> fragment (no outer size)."""
+def mark64(echo, echo_op, ribbon, node, node_r=NODE_64[2], defs=""):
+    """The mark as a 64x64 <svg> fragment (no outer size). Ink spans x 7.5-56.5, y 12-52."""
     cx, cy, _ = NODE_64
-    return (f'{defs}<path d="{ECHO_64}" fill="{echo}" fill-opacity="{echo_op}"/>'
-            f'<path d="{RIBBON_64}" fill="{ribbon}"/>'
+    return (f'{defs}<path d="{ECHO_64}" {ROUND} stroke="{echo}" stroke-opacity="{echo_op}"/>'
+            f'<path d="{RIBBON_64}" {ROUND} stroke="{ribbon}"/>'
             f'<circle cx="{cx}" cy="{cy}" r="{node_r}" fill="{node}"/>')
+
+
+def mark_gradient(id_):
+    return (f'<defs><linearGradient id="{id_}" x1="17.5" y1="13" x2="51.5" y2="49" gradientUnits="userSpaceOnUse">'
+            f'<stop stop-color="{IN}"/><stop offset=".55" stop-color="{VI}"/><stop offset="1" stop-color="{CY}"/></linearGradient></defs>')
+
+
+def surface_mark(s, id_):
+    """The mark coloured for a light, dark or indigo surface."""
+    if s == "light":
+        return mark64(CY, "0.35", f"url(#{id_})", CY, defs=mark_gradient(id_))
+    return mark64(AL if s == "indigo" else CY, "0.38" if s == "indigo" else "0.45", AL, CY)
+
+
+# The lettering: (path, x, y, tilt), baseline at y=0. Ink spans x -8 to 420, y -67 to 8.
+_BOWL = "M34-19C34-32 27-39 17-39C6-39 0-30 0-19C0-8 6 0 17 0C27 0 34-7 34-19"
+_R = "M3-39C5-26 3-12 4 0M4-22C6-34 13-41 23-37"
+LETTERS = [
+    ("M0 0C5-20 13-43 20-58C22-63 28-63 30-58C38-42 44-20 48 0M11-18C20-20 29-20 38-18", 0, 0, 0),
+    ("M24-59C13-65 8-57 8-46C8-30 7-15 9 0M-3-37C5-39 13-39 20-38", 65, 1, 2),
+    ("M8-55C7-38 6-22 8-10C9-1 16 2 22-2M-3-37C5-39 13-39 21-38", 97, -1, -2),
+    ("M2-19C12-18 25-18 36-20C36-32 29-39 19-39C8-39 1-30 1-19C1-8 8 0 20 0C27 0 31-2 34-5", 132, 1, 2),
+    (_R, 185, 0, -2),
+    ("M0-39C3-26 7-12 12-1C16-12 20-22 24-32C28-22 32-11 37-1C41-12 45-26 48-39", 221, -1, 1),
+    (_BOWL + "M34-38C36-26 33-12 36 0", 286, 1, -2),
+    (_R, 341, -1, 2),
+    (_BOWL + "M34-60C36-42 33-18 36 0", 377, 0, -1),
+]
+
+
+def lettering(x, y, scale, colour):
+    """The drawn word "Afterward" with its baseline at y."""
+    return (f'<g transform="translate({x} {y}) scale({scale})" fill="none" stroke="{colour}" stroke-width="13" '
+            f'stroke-linecap="round" stroke-linejoin="round">'
+            + "".join(f'<path d="{d}" transform="translate({lx} {ly}) rotate({t})"/>' for d, lx, ly, t in LETTERS) + "</g>")
 
 
 # ---------------------------------------------------------------------------
@@ -236,10 +275,10 @@ def esc(s):
 
 
 # ---------------------------------------------------------------------------
-# 4. Logo lockups (geometry identical to the v2.4 brand kit)
+# 4. Logo lockups (drawn, so no fonts are needed)
 # ---------------------------------------------------------------------------
 SURFACES = ("light", "dark", "indigo")
-SURFACE_BG = {"light": AL, "dark": O, "indigo": IN}
+SURFACE_BG = {"light": CANVAS, "dark": O, "indigo": IN}
 
 
 def svg(w, h, body, title):
@@ -248,66 +287,31 @@ def svg(w, h, body, title):
 
 
 def primary_horizontal(T, s):
-    light, indigo = s == "light", s == "indigo"
-    text = O if light else AL
-    domain = CY if indigo else (IN if light else CY)
-    echo = AL if indigo else CY
-    echo_op = "0.35" if indigo else ("0.32" if light else "0.42")
-    ribbon = "url(#aw-ph-grad)" if light else AL
-    body = (f'<defs><linearGradient id="aw-ph-grad" x1="16" y1="14" x2="64" y2="66" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0%" stop-color="{IN}"/><stop offset="100%" stop-color="{VI}"/></linearGradient></defs>\n'
-            f'<path d="M16 66L33 14H41.5L24.5 66H16Z" fill="{echo}" fill-opacity="{echo_op}"/>\n'
-            f'<path d="M29 66L46 14H55.5L68 66H58L51 37L39 66H29Z" fill="{ribbon}"/>\n'
-            f'<circle cx="53.5" cy="57.5" r="4.8" fill="{CY}"/>\n'
-            + T.text(84, 51, [("afterward", text), (".ai", domain)], "display", 800, 34, -1.1))
-    return svg(360, 80, body, "Afterward AI")
+    body = (f'<g transform="translate(-2 6.500) scale(1.05)">{surface_mark(s, "aw-ph-grad")}</g>\n'
+            + lettering(73, 53, 0.45, O if s == "light" else AL))
+    return svg(270, 80, body, "Afterward")
 
 
 def stacked_emblem(T, s):
-    light, indigo = s == "light", s == "indigo"
-    text = O if light else AL
-    sub = SUPPORT["cyan-200"] if indigo else (IN if light else CY)
-    echo = AL if indigo else CY
-    echo_op = "0.35" if indigo else ("0.32" if light else "0.45")
-    ribbon = "url(#aw-st-grad)" if light else AL
-    body = (f'<defs><linearGradient id="aw-st-grad" x1="84" y1="18" x2="156" y2="86" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0%" stop-color="{IN}"/><stop offset="100%" stop-color="{CY}"/></linearGradient></defs>\n'
-            f'<path d="M84 86L106 18H117L95 86H84Z" fill="{echo}" fill-opacity="{echo_op}"/>\n'
-            f'<path d="M101 86L123 18H135.5L152 86H139L129.5 48L114 86H101Z" fill="{ribbon}"/>\n'
-            f'<circle cx="133" cy="75" r="6" fill="{CY}"/>\n'
-            + T.text(120, 122, [("afterward", text)], "display", 800, 28, -0.8, "middle") + "\n"
-            + T.text(120, 142, [("INTELLIGENCE", sub)], "mono", 600, 11, 3.5, "middle"))
-    return svg(240, 160, body, "Afterward AI — Intelligence")
+    body = (f'<g transform="translate(66 1) scale(1.7)">{surface_mark(s, "aw-st-grad")}</g>\n'
+            + lettering(33, 137, 0.42, O if s == "light" else AL))
+    return svg(240, 160, body, "Afterward")
 
 
 def monogram(T, s):
-    light, indigo = s == "light", s == "indigo"
-    echo = AL if indigo else CY
-    echo_op = "0.38" if indigo else ("0.35" if light else "0.45")
-    ribbon = "url(#aw-mono-grad)" if light else AL
-    body = (f'<defs><linearGradient id="aw-mono-grad" x1="22" y1="20" x2="98" y2="100" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0%" stop-color="{IN}"/><stop offset="55%" stop-color="{VI}"/>'
-            f'<stop offset="100%" stop-color="{CY}"/></linearGradient></defs>\n'
-            f'<path d="M22 100L48 20H61L35 100H22Z" fill="{echo}" fill-opacity="{echo_op}"/>\n'
-            f'<path d="M42 100L68 20H82.5L102 100H86.5L75.5 55L57 100H42Z" fill="{ribbon}"/>\n'
-            f'<circle cx="79.5" cy="87" r="7.5" fill="{CY}"/>')
-    return svg(120, 120, body, "Afterward AI monogram")
+    body = f'<g transform="translate(-1.6 -1.6) scale(1.925)">{surface_mark(s, "aw-mono-grad")}</g>'
+    return svg(120, 120, body, "Afterward monogram")
 
 
 def wordmark(T, s):
-    light, indigo = s == "light", s == "indigo"
-    text = O if light else AL
-    accent = CY if indigo else (IN if light else CY)
-    body = (T.text(150, 47, [("afterward", text), (".ai", accent)], "display", 800, 38, -1.3, "middle") + "\n"
-            f'<rect x="218" y="55" width="38" height="3.5" rx="1.75" fill="{CY}"/>')
-    return svg(300, 72, body, "Afterward AI")
+    return svg(240, 72, lettering(12, 51, 0.525, O if s == "light" else AL), "Afterward")
 
 
 LOCKUPS = {
-    "primary-horizontal": (primary_horizontal, 360, 80),
+    "primary-horizontal": (primary_horizontal, 270, 80),
     "stacked-emblem": (stacked_emblem, 240, 160),
     "monogram": (monogram, 120, 120),
-    "wordmark": (wordmark, 300, 72),
+    "wordmark": (wordmark, 240, 72),
 }
 
 
@@ -324,25 +328,17 @@ def master_sheet(T):
             body = inner(name, s).replace('id="aw-', f'id="aw-{s}-').replace("url(#aw-", f"url(#aw-{s}-")
             parts.append(f'<svg x="{x}" y="{y0 + (220 - h) / 2}" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>')
             x += w + 30
-    return svg(1160, 660, "\n".join(parts), "Afterward AI master logo sheet")
+    return svg(1160, 660, "\n".join(parts), "Afterward master logo sheet")
 
 
 def construction(T):
-    """FIG 01 — Echo Vector geometry, from the kit's hero card."""
-    body = (f'<defs><linearGradient id="aw-fig-grad" x1="0%" y1="0%" x2="100%" y2="100%">'
-            f'<stop offset="0%" stop-color="{IN}"/><stop offset="55%" stop-color="{VI}"/>'
-            f'<stop offset="100%" stop-color="{CY}"/></linearGradient></defs>\n'
-            f'<rect width="360" height="180" rx="12" fill="{CH}"/>\n'
-            f'<line x1="20" y1="30" x2="340" y2="30" stroke="#27272A" stroke-dasharray="4 4"/>\n'
-            f'<line x1="20" y1="150" x2="340" y2="150" stroke="#27272A" stroke-dasharray="4 4"/>\n'
-            f'<line x1="95" y1="15" x2="45" y2="165" stroke="{IN}" stroke-opacity="0.35" stroke-dasharray="3 3"/>\n'
-            f'<line x1="132" y1="15" x2="82" y2="165" stroke="{CY}" stroke-opacity="0.35" stroke-dasharray="3 3"/>\n'
-            f'<path d="M52 150L102 30H123L73 150H52Z" fill="{CY}" fill-opacity="0.32"/>\n'
-            f'<path d="M86 150L136 30H162L196 150H169L149 74L115 150H86Z" fill="url(#aw-fig-grad)"/>\n'
-            f'<circle cx="155" cy="129" r="12" fill="{CY}"/>\n'
-            + T.text(212, 102, [("afterward", AL)], "display", 800, 28, -0.8) + "\n"
-            + T.text(213, 130, [("INTELLIGENCE", CY)], "mono", 600, 14, 2))
-    return svg(360, 180, body, "Afterward AI construction figure")
+    """The strokes the mark is drawn from, over the finished shape."""
+    line = f'fill="none" stroke="{O}" stroke-width=".5" stroke-dasharray="1.2 1.2"'
+    body = (f'<rect width="360" height="180" rx="12" fill="#FFFFFF"/>\n'
+            f'<svg x="8" y="0" width="180" height="180" viewBox="0 0 64 64">{surface_mark("light", "aw-fig-grad")}'
+            f'<path d="{ECHO_64}" {line}/><path d="{RIBBON_64}" {line} stroke-opacity=".9"/></svg>\n'
+            + lettering(198, 101, 0.34, O))
+    return svg(360, 180, body, "Afterward construction figure")
 
 
 # ---------------------------------------------------------------------------
@@ -354,7 +350,7 @@ def nested_mark(x, y, size, inner):
 
 def icon_macos_dark(rounded=True):
     S, r = 1024, 1024 * 22 / 80 if rounded else 0
-    m = S * 44 / 80
+    m = S * 58 / 80
     g = ('<linearGradient id="aw-mac-mark" x1="0%" y1="0%" x2="100%" y2="100%">'
          f'<stop offset="0%" stop-color="{IN}"/><stop offset="100%" stop-color="{CY}"/></linearGradient>')
     body = (f'<defs><linearGradient id="aw-mac-rim" x1="0" y1="0" x2="0" y2="1">'
@@ -365,7 +361,7 @@ def icon_macos_dark(rounded=True):
             f'<rect x="13" y="13" width="{S-26}" height="{S-26}" rx="{max(r-13,0)}" fill="{O}"/>\n'
             f'<g clip-path="url(#aw-mac-clip)"><circle cx="{S-softpos(S)}" cy="{softpos(S)}" r="{S*0.2}" fill="{IN}" fill-opacity="0.3" filter="url(#aw-mac-blur)"/></g>\n'
             + nested_mark((S - m) / 2, (S - m) / 2, m, mark64(CY, "0.45", "url(#aw-mac-mark)", AL, defs=f"<defs>{g}</defs>")))
-    return svg(S, S, body, "Afterward AI app icon — dark")
+    return svg(S, S, body, "Afterward app icon — dark")
 
 
 def softpos(S):
@@ -374,87 +370,92 @@ def softpos(S):
 
 def icon_ios_primary(rounded=True):
     S, r = 1024, 1024 * 22 / 80 if rounded else 0
-    m = S * 44 / 80
+    m = S * 58 / 80
     body = (f'<defs><linearGradient id="aw-ios-bg" x1="0" y1="0" x2="1" y2="1">'
             f'<stop offset="0%" stop-color="{IN}"/><stop offset="50%" stop-color="{VI}"/>'
             f'<stop offset="100%" stop-color="{SUPPORT["indigo-700"]}"/></linearGradient></defs>\n'
             f'<rect width="{S}" height="{S}" rx="{r}" fill="url(#aw-ios-bg)"/>\n'
             + nested_mark((S - m) / 2, (S - m) / 2, m, mark64(AL, "0.38", AL, CY)))
-    return svg(S, S, body, "Afterward AI app icon — primary")
+    return svg(S, S, body, "Afterward app icon — primary")
 
 
 def icon_light_tile(rounded=True):
     S, r = 1024, 1024 * 22 / 80 if rounded else 0
-    m = S * 44 / 80
+    m = S * 58 / 80
     border = (f'<rect x="6" y="6" width="{S-12}" height="{S-12}" rx="{max(r-6,0)}" fill="#FFFFFF" '
               f'stroke="{SUPPORT["zinc-200"]}" stroke-width="12"/>') if rounded else f'<rect width="{S}" height="{S}" fill="#FFFFFF"/>'
     body = border + "\n" + nested_mark((S - m) / 2, (S - m) / 2, m, mark64(IN, "0.3", O, CY))
-    return svg(S, S, body, "Afterward AI app icon — light")
+    return svg(S, S, body, "Afterward app icon — light")
 
 
 def favicon_svg():
-    # Optical adjustments for 16-32px: brighter echo (0.5) and larger node (r 4.5).
+    # Optical adjustments for 16-32px: brighter echo and a larger mark.
     body = (f'<rect width="64" height="64" rx="14" fill="{O}"/>\n'
-            + nested_mark(4, 4, 56, mark64(CY, "0.5", AL, CY, node_r=4.5)))
-    return svg(64, 64, body, "Afterward AI")
+            + nested_mark(0, 0, 64, mark64(CY, "0.55", AL, CY)))
+    return svg(64, 64, body, "Afterward")
 
 
 def favicon_adaptive_svg():
     """Transparent favicon that follows the browser's colour scheme."""
-    body = (f'<style>.r{{fill:{O}}}.e{{fill:{IN};fill-opacity:.35}}'
-            f'@media (prefers-color-scheme: dark){{.r{{fill:{AL}}}.e{{fill:{CY};fill-opacity:.5}}}}</style>\n'
-            f'<path class="e" d="{ECHO_64}"/>\n<path class="r" d="{RIBBON_64}"/>\n'
-            f'<circle cx="43.5" cy="43.5" r="4.5" fill="{CY}"/>')
-    return svg(64, 64, body, "Afterward AI")
+    body = (f'<style>.r{{stroke:{O}}}.e{{stroke:{IN};stroke-opacity:.35}}'
+            f'@media (prefers-color-scheme: dark){{.r{{stroke:{AL}}}.e{{stroke:{CY};stroke-opacity:.5}}}}</style>\n'
+            f'<path class="e" d="{ECHO_64}" {ROUND}/>\n<path class="r" d="{RIBBON_64}" {ROUND}/>\n'
+            f'<circle cx="{NODE_64[0]}" cy="{NODE_64[1]}" r="4.2" fill="{CY}"/>')
+    return svg(64, 64, body, "Afterward")
 
 
 def avatar_svg():
-    S, m = 400, 400 * 36 / 64
+    S, m = 400, 400 * 46 / 64
     body = (f'<rect width="{S}" height="{S}" fill="{O}"/>\n'
             + nested_mark((S - m) / 2, (S - m) / 2 + 4, m, mark64(CY, "0.45", AL, CY)))
-    return svg(S, S, body, "Afterward AI")
+    return svg(S, S, body, "Afterward")
 
 
 def safari_pinned_svg():
-    body = (f'<path d="{ECHO_64}" fill="#000" fill-opacity="0.45"/>'
-            f'<path d="{RIBBON_64}" fill="#000"/><circle cx="43.5" cy="43.5" r="4.5" fill="#000"/>')
-    return svg(64, 64, body, "Afterward AI")
+    return svg(64, 64, mark64("#000", "0.45", "#000", "#000"), "Afterward")
 
 
 # ---------------------------------------------------------------------------
 # 6. Social graphics (contain type)
 # ---------------------------------------------------------------------------
-def glows(w, h, prefix):
-    return (f'<defs><radialGradient id="{prefix}-tr" cx="{w}" cy="0" r="{max(w,h)*0.55}" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0%" stop-color="{IN}" stop-opacity="0.6"/><stop offset="100%" stop-color="{IN}" stop-opacity="0"/></radialGradient>'
-            f'<radialGradient id="{prefix}-bl" cx="0" cy="{h}" r="{max(w,h)*0.5}" gradientUnits="userSpaceOnUse">'
-            f'<stop offset="0%" stop-color="{CY}" stop-opacity="0.35"/><stop offset="100%" stop-color="{CY}" stop-opacity="0"/></radialGradient></defs>\n'
-            f'<rect width="{w}" height="{h}" fill="{O}"/>\n'
-            f'<rect width="{w}" height="{h}" fill="url(#{prefix}-tr)"/>\n'
-            f'<rect width="{w}" height="{h}" fill="url(#{prefix}-bl)"/>\n')
+def wake(dark=False):
+    """The wake: bands leaning 22.5 degrees, forward like the mark. Each is wider than the last, so the past narrows
+    behind you. One indigo band and one cyan echo, two bands behind it, as in the mark."""
+    W, H, lean = 1600, 1000, math.tan(math.radians(22.5)) * 1000
+    base = O if dark else "#D3D5DE"
+    fills = ({"b": ("#34343D", .85, "#15151A", .2), "r": (IN, 1, "#4038C9", .8), "e": (CY, .6, "#0E4A57", .4)} if dark else
+             {"b": ("#FFFFFF", .78, "#E4E5EC", .1), "r": (IN, 1, "#6D64F0", .86), "e": (CY, .5, "#A5DFEA", .35)})
+    out = ["<defs>"] + [f'<linearGradient id="aw-wake-{k}"><stop stop-color="{a}" stop-opacity="{ao}"/><stop offset="1" stop-color="{b}" stop-opacity="{bo}"/></linearGradient>'
+                        for k, (a, ao, b, bo) in fills.items()] + [f'</defs><path fill="{base}" d="M0 0h{W}v{H}H0z"/>']
+    x, w, n, ribbon = -60.0, 26.0, 0, 9
+    while x < W + lean + 100:
+        k = "r" if n == ribbon else "e" if n == ribbon - 2 else "b"
+        out.append(f'<path fill="url(#aw-wake-{k})" d="M{x:.0f} 0h{w:.0f}L{x + w - lean:.0f} {H}h-{w:.0f}z"/>')
+        x, w, n = x + w, min(w * 1.272, 300), n + 1
+    return "".join(out)
+
+
+def wake_svg(dark=False):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">{wake(dark)}</svg>\n')
 
 
 def social_banner(T):
     W, H = 1500, 500
-    body = (glows(W, H, "aw-bn")
-            + T.text(120, 222, [("POST-MEETING INTELLIGENCE", CY)], "mono", 600, 20, 4) + "\n"
-            + T.text(120, 288, [("Turn every interaction into action.", "#FFFFFF")], "display", 700, 52, -1.2) + "\n"
-            + f'<g opacity="0.2">{nested_mark(1150, 110, 280, mark64(CY, "1", AL, CY))}</g>')
-    return svg(W, H, body, "Afterward AI — Turn every interaction into action.")
+    body = (f'<svg width="{W}" height="{H}" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">{wake(True)}</svg>\n'
+            + T.text(790, 238, [("See what your coding", AL)], "headline", 600, 50, -1.7) + "\n"
+            + T.text(790, 298, [("agents cost, and clean", AL)], "headline", 600, 50, -1.7) + "\n"
+            + T.text(790, 358, [("up after them", AL)], "headline", 600, 50, -1.7))
+    return svg(W, H, body, "Afterward")
 
 
 def og_image(T):
     W, H = 1200, 630
-    grad = (f'<defs><linearGradient id="aw-og-next" x1="0" y1="0" x2="1" y2="0">'
-            f'<stop offset="0%" stop-color="{IN}"/><stop offset="50%" stop-color="{VI}"/>'
-            f'<stop offset="100%" stop-color="{CY}"/></linearGradient></defs>\n')
-    lock = primary_horizontal(T, "dark").split("\n", 2)[2].rsplit("</svg>", 1)[0].replace("aw-ph-grad", "aw-og-ph")
-    body = (glows(W, H, "aw-og") + grad
-            + f'<svg x="80" y="70" width="360" height="80" viewBox="0 0 360 80">{lock}</svg>\n'
-            + T.text(96, 300, [("Temporal Intelligence for", "#FFFFFF")], "display", 800, 72, -2) + "\n"
-            + T.text(96, 386, [("what comes ", "#FFFFFF"), ("next.", "url(#aw-og-next)")], "display", 800, 72, -2) + "\n"
-            + T.text(98, 520, [("POST-MEETING INTELLIGENCE  ·  AFTERWARD.AI", CY)], "mono", 600, 20, 3))
-    return svg(W, H, body, "Afterward AI — Temporal Intelligence for what comes next.")
+    lock = primary_horizontal(T, "light").split("\n", 2)[2].rsplit("</svg>", 1)[0].replace("aw-ph-grad", "aw-og-ph")
+    body = (f'<rect width="{W}" height="{H}" fill="{CANVAS}"/>\n<svg y="400" width="{W}" height="230" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">{wake()}</svg>\n'
+            f'<svg x="64" y="56" width="243" height="72" viewBox="0 0 270 80">{lock}</svg>\n'
+            + T.text(80, 232, [("See what your coding agents cost,", O)], "headline", 600, 62, -2.3) + "\n"
+            + T.text(80, 306, [("and clean up after them", O)], "headline", 600, 62, -2.3))
+    return svg(W, H, body, "Afterward")
 
 
 # ---------------------------------------------------------------------------
@@ -472,19 +473,17 @@ def contrast(a, b):
 
 
 GRADIENTS = {
-    "spectrum": f"linear-gradient(90deg, {IN} 0%, {VI} 55%, {CY} 100%)",
-    "ribbon": f"linear-gradient(135deg, {IN} 0%, {VI} 100%)",
-    "signal": f"linear-gradient(135deg, {IN} 0%, {CY} 100%)",
-    "ios-icon": f"linear-gradient(135deg, {IN} 0%, {VI} 50%, {SUPPORT['indigo-700']} 100%)",
+    # The mark on light surfaces. Nowhere else.
+    "mark": f"linear-gradient(135deg, {IN} 0%, {VI} 55%, {CY} 100%)",
 }
-RADII = {"sm": "6px", "md": "8px", "lg": "12px", "xl": "16px", "icon": "22.5%", "pill": "9999px"}
+RADII = {"control": "999px", "window": "14px", "tile": "20px", "scene": "24px", "icon": "22.5%"}
 
 
 def write_tokens():
     d = ROOT / "tokens"
     d.mkdir(exist_ok=True)
     # CSS
-    lines = ["/* Afterward AI design tokens — generated by scripts/build.py. Do not edit by hand. */", ":root {"]
+    lines = ["/* Afterward design tokens — generated by scripts/build.py. Do not edit by hand. */", ":root {"]
     for k, (hx, role) in COLORS.items():
         r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
         lines.append(f"  --color-{k}: {hx}; /* {DISPLAY_NAMES[k]} — {role} */")
@@ -495,32 +494,24 @@ def write_tokens():
     lines.append("")
     for k, v in FONTS.items():
         lines.append(f"  --font-{k}: {v['stack']};")
-    lines += ["  --tracking-display: -0.025em;", "  --tracking-mono-caps: 0.12em;", ""]
+    lines += ["  --tracking-display: -0.038em;", "  --tracking-heading: -0.034em;", ""]
     for k, v in RADII.items():
         lines.append(f"  --radius-{k}: {v};")
     lines += ["",
-              "  /* Semantic aliases (light theme) */",
-              "  --surface-canvas: var(--color-alabaster);",
-              "  --surface-raised: #FFFFFF;",
-              "  --text-primary: var(--color-obsidian);",
-              "  --text-secondary: var(--color-ash);",
-              "  --accent: var(--color-indigo);",
-              "  --signal: var(--color-cyan);",
-              "  --border: #E4E4E7;",
-              "}", "",
-              "[data-theme=\"dark\"], .theme-dark {",
-              "  --surface-canvas: var(--color-obsidian);",
-              "  --surface-raised: var(--color-charcoal);",
-              "  --text-primary: var(--color-alabaster);",
-              "  --text-secondary: #A1A1AA;",
-              "  --accent: #818CF8; /* indigo-400: Electric Indigo fails AA as text on Obsidian */",
-              "  --signal: var(--color-cyan);",
-              "  --border: #27272A;",
+              "  --shadow-lift: 0 0 0 .5px rgba(9,9,11,.14), 0 2px 6px rgba(9,9,11,.06), 0 24px 48px -20px rgba(9,9,11,.32);",
+              "  --ease-out: cubic-bezier(.22,.8,.24,1);",
+              "  --wake-angle: 22.5deg;",
+              "",
+              "  /* Status tints, always with the text colour beside them */",
+              "  --tint-indigo: #E8E7FC; --on-tint-indigo: #3730A3;",
+              "  --tint-amber: #FBF0DC; --on-tint-amber: #92400E;",
+              "  --tint-green: #E0F2E6; --on-tint-green: #166534;",
+              "  --tint-red: #FDE9E6; --on-tint-red: #B42318;",
               "}", ""]
     (d / "tokens.css").write_text("\n".join(lines))
 
     # SCSS
-    scss = ["// Afterward AI design tokens — generated by scripts/build.py"]
+    scss = ["// Afterward design tokens — generated by scripts/build.py"]
     scss += [f"$color-{k}: {hx};" for k, (hx, _) in COLORS.items()]
     scss += [f"$gradient-{k}: {v};" for k, v in GRADIENTS.items()]
     scss += [f"$font-{k}: {v['stack']};" for k, v in FONTS.items()]
@@ -528,10 +519,10 @@ def write_tokens():
     (d / "tokens.scss").write_text("\n".join(scss) + "\n")
 
     # DTCG JSON
-    tok = {"$description": "Afterward AI design tokens (W3C DTCG format). Generated by scripts/build.py.",
+    tok = {"$description": "Afterward design tokens (W3C DTCG format). Generated by scripts/build.py.",
            "color": {k: {"$type": "color", "$value": hx, "$description": f"{DISPLAY_NAMES[k]} — {role}",
-                         "$extensions": {"ai.afterward.contrast": {"onAlabaster": contrast(hx, AL),
-                                                                   "onObsidian": contrast(hx, O),
+                         "$extensions": {"ai.afterward.contrast": {"onCanvas": contrast(hx, CANVAS),
+                                                                   "onInk": contrast(hx, O),
                                                                    "onWhite": contrast(hx, "#FFFFFF")}}}
                      for k, (hx, role) in COLORS.items()},
            "gradient": {k: {"$type": "gradient", "$value": v} for k, v in GRADIENTS.items()},
@@ -541,50 +532,30 @@ def write_tokens():
            "radius": {k: {"$type": "dimension", "$value": v} for k, v in RADII.items()}}
     (d / "tokens.json").write_text(json.dumps(tok, indent=2) + "\n")
 
-    # Tailwind preset (matches the kit's tailwind.config)
-    tw = f"""/** Afterward AI Tailwind preset — generated by scripts/build.py.
- * Usage: module.exports = {{ presets: [require('./brand/tokens/tailwind.preset.js')], ... }}
- * Colour names match the v2.4 brand kit (bg-obsidian, text-indigoBrand, ...). */
-module.exports = {{
-  theme: {{
-    extend: {{
-      fontFamily: {{
-        display: ['"Plus Jakarta Sans"', 'sans-serif'],
-        sans: ['"Inter"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-      }},
-      colors: {{
-        obsidian: '{O}',
-        charcoal: '{CH}',
-        alabaster: '{AL}',
-        indigoBrand: '{IN}',
-        cyanSignal: '{CY}',
-        violetPulse: '{VI}',
-        mutedAsh: '{ASH}',
-      }},
-      backgroundImage: {{
-        'aw-spectrum': '{GRADIENTS["spectrum"]}',
-        'aw-ribbon': '{GRADIENTS["ribbon"]}',
-        'aw-signal': '{GRADIENTS["signal"]}',
-      }},
-    }},
-  }},
-}};
-"""
+    # Tailwind preset
+    js = json.dumps({"theme": {"extend": {
+        "colors": {k: hx for k, (hx, _) in COLORS.items()},
+        "fontFamily": {k: [f.strip().strip("'") for f in v["stack"].split(",")] for k, v in FONTS.items()},
+        "borderRadius": RADII,
+        "backgroundImage": {"mark": GRADIENTS["mark"]},
+    }}}, indent=2)
+    tw = ("/** Afterward Tailwind preset, generated by scripts/build.py.\n"
+          " * Usage: module.exports = { presets: [require('./brand/tokens/tailwind.preset.js')] } */\n"
+          f"module.exports = {js};\n")
     (d / "tailwind.preset.js").write_text(tw)
 
     # Swift (SwiftUI)
     def sw(hx):
         r, g, b = (int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5))
         return f"Color(red: {r:.3f}, green: {g:.3f}, blue: {b:.3f})"
-    swift = ["// Afterward AI brand colours — generated by scripts/build.py", "import SwiftUI", "",
+    swift = ["// Afterward brand colours — generated by scripts/build.py", "import SwiftUI", "",
              "public enum AfterwardBrand {"]
     for k, (hx, role) in COLORS.items():
         swift.append(f"    /// {DISPLAY_NAMES[k]} {hx} — {role}")
         swift.append(f"    public static let {k} = {sw(hx)}")
     swift += ["",
-              "    /// Indigo → Violet → Cyan, as used on the hero headline and monogram.",
-              "    public static let spectrum = LinearGradient(colors: [indigo, violet, cyan], startPoint: .leading, endPoint: .trailing)",
+              "    /// Indigo → Violet → Cyan. The mark on light surfaces, nowhere else.",
+              "    public static let mark = LinearGradient(colors: [indigo, violet, cyan], startPoint: .topLeading, endPoint: .bottomTrailing)",
               "}", ""]
     (d / "AfterwardBrand.swift").write_text("\n".join(swift))
 
@@ -600,7 +571,36 @@ def find_renderer():
         import cairosvg  # noqa
         return lambda src, dst, w, h=None: cairosvg.svg2png(url=str(src), write_to=str(dst), output_width=w, output_height=h)
     except ImportError:
-        return None
+        pass
+    chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    return chrome_renderer(chrome) if chrome.exists() and shutil.which("sips") else None
+
+
+def chrome_renderer(chrome):
+    """Render with headless Chrome, then shrink with sips. Small windows are unreliable, so draw big."""
+    def render(src, dst, w, h=None):
+        text = Path(src).read_text()
+        vw, vh = (float(n) for n in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', text).groups())
+        h = h or round(w * vh / vw)
+        k = math.ceil(600 / min(w, h))
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "page.html"
+            page.write_text(f'<style>*{{margin:0}}svg{{display:block}}body>svg{{width:{w*k}px;height:{h*k}px}}</style>{text}')
+            subprocess.run([str(chrome), "--headless", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={tmp}/profile",
+                            "--default-background-color=00000000", f"--window-size={w*k},{h*k}",
+                            f"--screenshot={dst}", page.as_uri()], check=True, capture_output=True)
+        subprocess.run(["sips", "-z", str(h), str(w), str(dst)], check=True, capture_output=True)
+    return render
+
+
+def write_ico(path, pngs):
+    """An .ico is a small directory followed by PNG files."""
+    out, offset = struct.pack("<3H", 0, 1, len(pngs)), 6 + 16 * len(pngs)
+    blobs = [(size, Path(p).read_bytes()) for size, p in pngs]
+    for size, data in blobs:
+        out += struct.pack("<4B2H2I", size, size, 0, 0, 1, 32, len(data), offset)
+        offset += len(data)
+    Path(path).write_bytes(out + b"".join(d for _, d in blobs))
 
 
 def write(path: Path, text: str):
@@ -631,6 +631,9 @@ def main():
     write(ROOT / "social/svg/afterward-ai-x-banner-1500x500.svg", social_banner(live))
     write(ROOT / "social/svg/afterward-ai-og-image-1200x630.svg", og_image(live))
 
+    write(ROOT / "wake/wake.svg", wake_svg())
+    write(ROOT / "wake/wake-dark.svg", wake_svg(True))
+
     # Pure-geometry assets
     write(ROOT / "icons/svg/app-icon-macos-dark.svg", icon_macos_dark())
     write(ROOT / "icons/svg/app-icon-ios-primary.svg", icon_ios_primary())
@@ -641,7 +644,7 @@ def main():
     write(ROOT / "icons/svg/safari-pinned-tab.svg", safari_pinned_svg())
     write(ROOT / "social/svg/afterward-ai-avatar-400.svg", avatar_svg())
     write(ROOT / "icons/site.webmanifest", json.dumps({
-        "name": "Afterward AI", "short_name": "Afterward",
+        "name": "Afterward", "short_name": "Afterward",
         "icons": [{"src": "png/icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "png/icon-512.png", "sizes": "512x512", "type": "image/png"},
                   {"src": "png/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
@@ -654,17 +657,12 @@ def main():
     if outl is None:
         print("· fontTools not installed — skipped outlined SVGs (pip install fonttools)")
     else:
-        for key, w in (("display", 700), ("display", 800), ("mono", 600)):
+        for key, w in (("headline", 600),):
             outl.get(key, w)
     if outl is not None and outl.missing:
         print("· Fonts not found in fonts/: " + ", ".join(sorted(outl.missing))
-              + " — skipped outlined SVGs and lockup PNGs. See fonts/README.md.")
+              + "; skipped outlined social images. See fonts/README.md.")
     elif outl is not None:
-        for name, (fn, _, _) in LOCKUPS.items():
-            for s in SURFACES:
-                write(ROOT / "logos/outlined" / f"afterward-ai-{name}-{s}.svg", fn(outl, s))
-        write(ROOT / "logos/outlined/afterward-ai-master-sheet.svg", master_sheet(outl))
-        write(ROOT / "logos/outlined/afterward-ai-construction.svg", construction(outl))
         write(ROOT / "social/outlined/afterward-ai-x-banner-1500x500.svg", social_banner(outl))
         write(ROOT / "social/outlined/afterward-ai-og-image-1200x630.svg", og_image(outl))
         outlined_ok = True
@@ -676,6 +674,13 @@ def main():
     if render is None:
         print("· No SVG renderer (brew install librsvg) — skipped PNGs")
         return
+    # Renders are independent, so run a few at a time. flush() waits and raises any error.
+    pool, jobs, draw = ThreadPoolExecutor(4), [], render
+    def render(*args):
+        jobs.append(pool.submit(draw, *args))
+    def flush():
+        while jobs:
+            jobs.pop().result()
     png = ROOT / "icons/png"
     png.mkdir(parents=True, exist_ok=True)
     ico = ROOT / "icons/svg"
@@ -687,45 +692,34 @@ def main():
     # Maskable: mark inside the 80% safe zone on a full-bleed obsidian square
     mask = ROOT / "icons/svg/_maskable.svg"
     mask.write_text(svg(512, 512, f'<rect width="512" height="512" fill="{O}"/>'
-                        + nested_mark(128, 128, 256, mark64(CY, "0.45", AL, CY)), "Afterward AI"))
+                        + nested_mark(86, 86, 340, mark64(CY, "0.45", AL, CY)), "Afterward"))
     render(mask, png / "icon-maskable-512.png", 512)
-    mask.unlink()
     for n in ("app-icon-macos-dark", "app-icon-ios-primary", "app-icon-light-tile", "app-icon-ios-primary-fullbleed"):
         render(ico / f"{n}.svg", png / f"{n}-1024.png", 1024)
     (ROOT / "social/png").mkdir(exist_ok=True)
     render(ROOT / "social/svg/afterward-ai-avatar-400.svg", ROOT / "social/png/afterward-ai-avatar-400.png", 400)
-    try:
-        from PIL import Image
-        imgs = [Image.open(png / f"favicon-{s}.png") for s in (16, 32, 48)]
-        imgs[2].save(ROOT / "icons/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)], append_images=imgs[:2])
-        print("✓ favicon.ico written")
-    except ImportError:
-        print("· Pillow not installed — skipped favicon.ico")
+    flush()
+    mask.unlink()
+    write_ico(ROOT / "icons/favicon.ico", [(n, png / f"favicon-{n}.png") for n in (16, 32, 48)])
     print("✓ Icon PNGs written")
 
-    # PNGs of type-bearing assets only from outlined sources (so the font is baked in)
-    if outlined_ok:
-        lp = ROOT / "logos/png"
-        lp.mkdir(exist_ok=True)
-        for name, (_, w, _) in LOCKUPS.items():
-            for s in SURFACES:
-                src = ROOT / "logos/outlined" / f"afterward-ai-{name}-{s}.svg"
-                for scale in (1, 2, 4):
-                    sfx = "" if scale == 1 else f"@{scale}x"
-                    render(src, lp / f"afterward-ai-{name}-{s}{sfx}.png", w * scale)
-        sp = ROOT / "social/png"
-        render(ROOT / "social/outlined/afterward-ai-x-banner-1500x500.svg", sp / "afterward-ai-x-banner-1500x500.png", 1500)
-        render(ROOT / "social/outlined/afterward-ai-og-image-1200x630.svg", sp / "afterward-ai-og-image-1200x630.png", 1200)
-        print("✓ Logo and social PNGs written")
-    else:
-        # The monogram has no type, so it can always be rendered.
-        lp = ROOT / "logos/png"
-        lp.mkdir(exist_ok=True)
-        for s in SURFACES:
+    lp = ROOT / "logos/png"
+    lp.mkdir(exist_ok=True)
+    for name, (_, w, _) in LOCKUPS.items():
+        for surface in SURFACES:
             for scale in (1, 2, 4, 8):
                 sfx = "" if scale == 1 else f"@{scale}x"
-                render(ROOT / "logos/svg" / f"afterward-ai-monogram-{s}.svg", lp / f"afterward-ai-monogram-{s}{sfx}.png", 120 * scale)
-        print("· Lockup/social PNGs need the brand fonts in fonts/ (monogram PNGs written)")
+                render(ROOT / "logos/svg" / f"afterward-ai-{name}-{surface}.svg", lp / f"afterward-ai-{name}-{surface}{sfx}.png", w * scale)
+    flush()
+    print("✓ Logo PNGs written")
+    # The social headlines are type, so only the outlined copies are safe to render.
+    if outlined_ok:
+        for n, w in (("x-banner-1500x500", 1500), ("og-image-1200x630", 1200)):
+            render(ROOT / f"social/outlined/afterward-ai-{n}.svg", ROOT / f"social/png/afterward-ai-{n}.png", w)
+        flush()
+        print("✓ Social PNGs written")
+    else:
+        print("· Social headline PNGs need Inter in fonts/")
 
 
 if __name__ == "__main__":

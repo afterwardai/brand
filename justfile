@@ -1,4 +1,4 @@
-# Afterward AI — task runner
+# Afterward brand task runner
 
 # List available recipes
 default:

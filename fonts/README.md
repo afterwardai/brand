@@ -1,27 +1,14 @@
-# Brand fonts
+# Fonts
 
-All three typefaces are free under the SIL Open Font License 1.1, so you can commit them here.
+The logo is drawn, so it needs no font. The site and app use the Mac system font and load nothing.
 
-| Typeface | Get it | Files to drop in this folder |
-|---|---|---|
-| Plus Jakarta Sans | https://fonts.google.com/specimen/Plus+Jakarta+Sans · https://github.com/tokotype/PlusJakartaSans | `PlusJakartaSans[wght].ttf` (variable) **or** `PlusJakartaSans-Bold.ttf` + `PlusJakartaSans-ExtraBold.ttf` |
-| Inter | https://rsms.me/inter/ · https://fonts.google.com/specimen/Inter | not needed by the build script, but install it for design work |
-| JetBrains Mono | https://www.jetbrains.com/lp/mono/ · https://fonts.google.com/specimen/JetBrains+Mono | `JetBrainsMono[wght].ttf` (variable) **or** `JetBrainsMono-SemiBold.ttf` |
+Only the headlines in `social/svg/` (X banner and link preview) are live text, set in **Inter SemiBold**, free under the SIL Open Font License 1.1: https://rsms.me/inter/
 
-## Why this matters
-
-Logo SVGs in `logos/svg/` set "afterward.ai" as live text, exactly like the brand kit. They display correctly only on machines that have Plus Jakarta Sans installed, or on web pages that load it.
-
-Once the files above are in this folder, run:
+To make copies of those two that need no font, put `Inter[wght].ttf` or `Inter-SemiBold.ttf` in this folder and run:
 
 ```bash
-pip install fonttools pillow     # once
-brew install librsvg             # once, for PNG renders
+pip install fonttools
 python3 scripts/build.py --png
 ```
 
-That creates:
-
-- `logos/outlined/`: every lockup with the type converted to vector paths. Use these for anything sent outside the team (press kits, vendors, print, Figma imports).
-- `logos/png/`: 1×, 2× and 4× PNGs of every lockup.
-- `social/outlined/` and `social/png/`: the X banner and OG image as finished PNGs.
+That writes `social/outlined/` and the matching PNGs.

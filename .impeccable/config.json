@@ -203,6 +203,24 @@
         ],
         "createdAt": "2026-12-04T14:48:04.143Z",
         "reason": "Gallery thumbnail: aspect-ratio 16/10 media container holding a scaled-down iframe that correctly fills its box edge-to-edge. Edge contact is the thumbnail pattern, not cramped padding."
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "brand-kit.html"
+        ],
+        "createdAt": "2026-12-23T02:19:13.859Z",
+        "reason": "Agent decision: the indigo-violet-cyan gradient is Afterward's existing logo gradient, carried over from brand kit v2.4 and used only in the mark"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "brand-kit.html"
+        ],
+        "createdAt": "2026-12-23T02:19:21.343Z",
+        "reason": "Agent decision: false positives. Divided list rows have 18px padding or 44px min-height with centred content, and the flagged svg is the mark construction figure with its own inset"
       }
     ]
   }
