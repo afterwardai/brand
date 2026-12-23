@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glean · Today redesign and design system v2</title><meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../system.css" /><link rel="stylesheet" href="../resizer.css" />
+<style>:root{--canvas:#FAFAF7;--ink:#141413;--ink2:#525258;--ink3:#5f5f59;--line:#e2e1da;--line2:#141413;--indigo:#4F46E5;--font-sans:'Inter',-apple-system,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--canvas);color:var(--ink);font:450 14px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,247,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:18px 32px;display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em}header .meta{color:var(--ink2);font-size:13px}
+header nav{margin-left:auto;display:flex;gap:4px}header nav a{padding:4px 10px;font-size:12px;text-decoration:none;color:var(--ink2);border:1px solid var(--line)}header nav a:hover{background:#E0E2FF;color:var(--ink)}
+main{padding:32px}
+.gl-shot{margin:0;border:1px solid var(--line)}.gl-shot img{display:block;width:100%;height:auto}
+.gl-list{margin:0;padding-left:20px;max-width:74ch;color:var(--ink2);font-size:14px;line-height:1.65}.gl-list li{margin-bottom:10px}.gl-list b{color:var(--ink);font-weight:600}
+.gl-table{border:1px solid var(--line)}.gl-table .r{display:grid;grid-template-columns:140px minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.55;color:var(--ink2)}
+.gl-table .r:last-child{border-bottom:0}.gl-table .r.h{color:var(--ink3);font-weight:500;background:#f3f2ec}.gl-table b{color:var(--ink);font-weight:600}
+@media(max-width:760px){.gl-table .r{grid-template-columns:1fr;gap:4px}.gl-table .r.h{display:none}}
+.gl-themebar{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:13px;color:var(--ink2)}.gl-themebar span{margin-right:6px}
+.gl-themebar button{height:28px;padding:0 12px;font:500 13px var(--font-sans);color:var(--ink2);background:transparent;border:1px solid var(--line);cursor:pointer}
+.gl-themebar button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.gl-themebar button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+/* mock */
+.gl-win{min-width:0;max-width:1280px;container-type:inline-size;position:relative}
+.gl-win .bd{min-height:640px}.gl-win .pg{gap:16px;padding:20px 24px 24px;overflow-x:clip}
+.gl-win .dim{color:var(--t-faint)}.gl-win .mono{font-family:var(--t-mono);font-variant-numeric:tabular-nums}
+.gl-burger{display:none;width:32px;height:32px;place-content:center;border:1px solid var(--t-line3);border-radius:var(--t-r-ctl);background:transparent;color:var(--t-fg);cursor:pointer;padding:0}
+.gl-pick{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;margin-bottom:8px;border:1px solid var(--t-line);border-radius:var(--t-r-ctl);background:var(--t-card);font-weight:500}.gl-pick i{width:8px;height:8px;border-radius:50%;background:var(--t-l1)}.gl-pick .dim{margin-left:auto}
+.gl-freed{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-top:1px solid var(--t-line);font-size:12px;color:var(--t-faint)}.gl-freed b{color:var(--t-fg);font-weight:600;font-size:13px}
+.gl-sub{color:var(--t-muted);font-size:13px;margin-top:2px}
+.gl-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.gl-ch{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}.gl-ch b{font-size:15px;font-weight:600;letter-spacing:-.01em}.gl-ch .gl-link{margin-left:auto;color:var(--t-primary-text);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.gl-ch2{margin-top:14px;padding-top:14px;border-top:1px solid var(--t-line)}
+.gl-attn{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}.gl-attn b{display:block;font-weight:600;font-size:13px}.gl-attn small{display:block;color:var(--t-muted);font-size:12px}
+.gl-ic{width:36px;height:36px;border-radius:10px;display:grid;place-content:center;color:var(--c)}.gl-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.gl-ic.ok{--c:var(--t-ok);background:var(--t-ok-bg)}.gl-ic.warn{--c:var(--t-warn);background:var(--t-warn-bg)}.gl-ic.mute{--c:var(--t-done);background:color-mix(in srgb,var(--t-done) 12%,transparent)}
+.gl-rec{display:flex;flex-direction:column;gap:8px}.gl-win .gl-big{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gl-seg{display:flex;gap:2px;height:8px;margin-top:6px}.gl-seg i{width:var(--w);background:var(--c);border-radius:4px}
+.gl-leg{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--t-muted);margin:4px 0 12px}.gl-leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:8px}
+.gl-kpis{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0}.gl-grp{padding:14px 16px}.gl-grp+.gl-grp{border-left:1px solid var(--t-line)}
+.gl-gh{font-size:12px;color:var(--t-faint);font-weight:500;margin-bottom:10px}.gl-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gl-tile .t{font-size:12px;color:var(--t-muted)}.gl-tile .v{white-space:nowrap;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}.gl-tile .n{font-size:12px;color:var(--t-faint);min-height:18px}
+.gl-spark{display:block;width:100%;height:32px;margin-top:8px;color:var(--t-muted)}
+.gl-bot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.gl-srow{display:grid;grid-template-columns:8px minmax(0,1fr) auto 84px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--t-line)}.gl-srow:first-of-type{border-top:0}
+.gl-ag{width:8px;height:8px;border-radius:50%;background:var(--t-l1)}.gl-srow .tt b{display:block;font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl-srow .tt small{color:var(--t-faint);font-size:12px}
+.gl-srow .cost{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px}.gl-srow .cost i{display:block;width:100%;height:3px;background:linear-gradient(90deg,var(--t-muted) var(--w),var(--t-sec) var(--w))}
+.gl-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin-top:14px}
+.gl-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}.gl-day i{display:block;width:100%;height:calc(var(--h) * .6);min-height:3px;background:var(--t-sec);border-radius:4px 4px 0 0}.gl-day.now i{background:var(--t-primary)}
+.gl-day .val{font-size:11px;color:var(--t-faint)}.gl-day.now .val{color:var(--t-fg);font-weight:600}.gl-day .lbl{font-size:12px;color:var(--t-muted)}
+/* responsive ranges follow the mock's own width */
+@container (max-width: 879px){
+ .gl-win .bd{grid-template-columns:56px minmax(0,1fr)}.gl-win .sb{padding:10px 6px;align-items:center}
+ .gl-win .sb .lb,.gl-win .sb .ct{display:none}.gl-win .sb .ni{width:38px;height:36px;padding:0;justify-content:center}.gl-win .sb .ni svg{width:16px;height:16px}
+ .gl-pick{width:38px;padding:0;justify-content:center}.gl-freed{display:none}
+ .gl-tiles{gap:10px}.gl-tile .v{font-size:18px}
+}
+@container (max-width: 719px){
+ .gl-top,.gl-bot{grid-template-columns:minmax(0,1fr)}.gl-kpis{grid-template-columns:1fr}.gl-grp+.gl-grp{border-left:0;border-top:1px solid var(--t-line)}.gl-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width: 559px){
+ .gl-win .bd{grid-template-columns:minmax(0,1fr)}.gl-win .sb{display:none}.gl-burger{display:inline-grid}.gl-win .tb .dots{display:none}
+ .gl-win.nav-open .sb{display:flex;position:absolute;left:8px;top:48px;bottom:8px;width:220px;z-index:5;align-items:stretch;padding:12px 8px;box-shadow:0 20px 50px -12px rgba(0,0,0,.45);background:var(--t-card);border:1px solid var(--t-line);border-radius:var(--t-r-card)}
+ .gl-win.nav-open .sb .lb{display:inline}.gl-win.nav-open .sb .ct{display:inline}.gl-win.nav-open .sb .ni{width:auto;height:34px;padding:0 10px;justify-content:flex-start}.gl-win.nav-open .gl-pick{width:auto;padding:0 10px;justify-content:flex-start}.gl-win.nav-open .gl-freed{display:flex}
+ .gl-tiles{grid-template-columns:minmax(0,1fr)}.gl-win .pg{padding:14px 14px 16px}.gl-win .hd{flex-wrap:wrap;align-items:flex-start}
+ .gl-attn{grid-template-columns:36px minmax(0,1fr)}.gl-attn .c-btn{grid-column:2;justify-self:start}
+ .gl-win .c-btn{height:36px}.gl-win .c-btn--sm{height:34px}.gl-srow{grid-template-columns:8px minmax(0,1fr) 72px}.gl-srow .c-badge{display:none}.gl-win .c-seg{max-width:100%;overflow-x:auto}
+}
+@media(max-width:960px){main{padding:20px}}
+@media(max-width:640px){header{position:static;padding:14px 16px;gap:10px}header nav{margin-left:0}main{padding:16px}.mock-wrap{padding:10px}}
+
+.gl-tile{display:flex;flex-direction:column;min-width:0}.gl-tile .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gl-tile .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gl-tile .gl-spark{margin-top:auto;padding-top:8px}.gl-grp{display:flex;flex-direction:column}.gl-grp .gl-tiles{flex:1}
+.gl-week{display:flex;flex-direction:column}.gl-week .gl-days{flex:1;min-height:150px}
+</style></head><body>
+<header><h1>Glean · Today</h1><span class="meta">Redesign and design system v2</span><nav><a href="index.html">All Glean pages</a><a href="../index.html">Design system</a><a href="../forkhand-screens.html">Forkhand screens</a></nav></header>
+<main><div class="ds"><aside class="ds-toc"><div class="ds-toc-head">On this page</div><ul><li><a href="#gl-now">Today as it is</a></li><li><a href="#gl-find">What I found</a></li><li><a href="#gl-sys">System v2</a></li><li><a href="#gl-new">Redesign</a></li></ul></aside><div class="ds-body">
+<div class="ds-hero"><h1>Today should answer one question first: what can I do now?</h1><p>Glean’s Today screen is a good summary but a flat one: six equal metrics, two cards that end half empty, and the same number in four places. This page reads the screen as shipped, lists what is wrong with it, sets the rules that fix it (design system v2), and redraws the screen with them.</p></div>
+<div class="ds-block" id="gl-now"><h2 class="ds-h">Today as it is</h2><p class="ds-lead">Your screenshot of the current app, unedited.</p><figure class="gl-shot"><img src="today-current.jpg" alt="Glean Today screen as shipped" width="2000" height="1299" loading="lazy"></figure></div>
+<div class="ds-block" id="gl-find"><h2 class="ds-h">What I found</h2><p class="ds-lead">From the screenshot and from <code>TodayHome.swift</code>, <code>Tokens.swift</code>, <code>BrandStyle.swift</code> and <code>Metrics.swift</code>.</p><ol class="gl-list"><li><b>Three different live counts.</b> Five sessions say “Working”, the Agents card says “2 working”, the sidebar says “11 live”. Each may be right for its own definition, but the screen never says which.</li><li><b>Numbers disagree on decimals.</b> “$231.59” uses a point, “142,02 GB” and “45,02 GB” use a comma, and “$1.561 in 7 days” reads as one dollar fifty-six. In code, <code>MetricFmt.money</code> always formats with a point, and <code>bytesString</code> follows the Mac’s locale.</li><li><b>Six sparklines, six colors.</b> Periwinkle, peach, sky, mint, lilac and pink carry no meaning; the same pastels also mean “reclaim”, “suggestion” and “merged” elsewhere.</li><li><b>The same number appears up to four times.</b> Reclaimable space shows in the sidebar (48.95 GB), “Space reclaimed” (142.02 GB), the Safe to reclaim card and the Clear button (45.02 GB). They are different quantities with near-identical names.</li><li><b>Two blues.</b> Review and Clear are cobalt, “Open all sessions” is system blue. The “2 things” and “+72% vs yesterday” chips share one peach, which elsewhere means “reclaimable”.</li><li><b>Empty space and truncation.</b> The left card ends half empty while session titles are cut to “…”. Needs you and Worth changing use the same heading size inside one card, so they read as one list.</li><li><b>Ten grey pills in the Agents card.</b> I could not tell from the screen or the code I read what they count, so the redesign does not carry them over. Tell me what they are and I will bring them back labeled.</li></ol></div>
+<div class="ds-block" id="gl-sys"><h2 class="ds-h">Design system v2</h2><p class="ds-lead">Kept: the SF type, the card lift ring, the per-agent colors, light and dark. Changed: the rules below. Everything maps to existing names in <code>Tokens.swift</code> and <code>BrandStyle.swift</code>, so it can be applied there without new files.</p>
+<div class="gl-table" role="table" aria-label="Token changes"><div class="r h" role="row"><span>Rule</span><span>Now</span><span>Proposed</span></div><div class="r" role="row"><b>Action color</b><span>Cobalt <code>#4C58E0</code> for buttons, system blue for links</span><span>One action color. Buttons and links both use <code>primaryText</code>; nothing else is blue.</span></div><div class="r" role="row"><b>Series color</b><span>Six jelly pastels, one per metric</span><span>Sparklines and meters are one neutral ink; the last point takes the action color. Color is kept for status.</span></div><div class="r" role="row"><b>Status tones</b><span>blue, amber, red, violet, gray, green; peach reused for deltas</span><span>amber = needs you, green = ok or safe, red = failing or destructive, violet = optional suggestion, peach = reclaimable space only. Deltas are neutral text, red only past +25%.</span></div><div class="r" role="row"><b>Agent identity</b><span><code>AgentColor</code> per tool</span><span>Unchanged. Used only for the small agent mark on a row, never for a metric or status.</span></div><div class="r" role="row"><b>Numbers</b><span>Two formatters, mixed locale</span><span>One formatter for money, bytes, tokens and counts. Decimal separator follows the Mac everywhere, tabular figures, and thousands separators are never used for decimals.</span></div><div class="r" role="row"><b>Type scale</b><span>11, 12, 13, 15, 22, 30</span><span>11 caption, 12 secondary, 13 body, 15 section, 22 page title, 28 metric. 30 is gone; empty states use 13 or 15.</span></div><div class="r" role="row"><b>Spacing and shape</b><span>Mixed 10/12/14/16/20</span><span>4-point steps: 8, 12, 16, 24. Cards 12 radius, controls 8, chips 6. A card holds one idea.</span></div><div class="r" role="row"><b>Naming</b><span>Reclaimed, Reclaim, Cleanup, Freed</span><span>Reclaimable = could be removed now. Reclaimed = already removed. Freed = reclaimed over all time. Each shown once per screen.</span></div></div></div>
+<div class="ds-block" id="gl-new"><h2 class="ds-h">Today, redesigned</h2><p class="ds-lead">Sample data from your screenshot. Resize the window to see the rail and the menu button.</p>
+<div class="gl-themebar" role="group" aria-label="Theme"><span>Theme</span><button type="button" data-theme="paper" aria-pressed="true">Paper</button><button type="button" data-theme="obsidian" aria-pressed="false">Obsidian</button></div>
+<div class="mock-wrap floor-paper"><div class="mock gl-win theme-paper" role="img" aria-label="Glean Today redesign"><div class="tb"><button type="button" class="gl-burger" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><div class="dots"><i></i><i></i><i></i></div><span class="ttl">Glean</span><div class="sp"><span class="c-kbd">⌘K</span></div></div><div class="bd"><div class="sb"><div class="gl-pick"><i></i><span class="lb">All agents</span><span class="lb dim">⇅</span></div><div class="ni on" title="Today"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span class="lb">Today</span></div><div class="ni" title="Traces"><svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h6"/></svg><span class="lb">Traces</span><span class="ct">11 live</span></div><div class="ni" title="Insights"><svg viewBox="0 0 16 16"><path d="M3 13V9M7 13V4M11 13V7"/></svg><span class="lb">Insights</span></div><div class="ni" title="Cleanup"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg><span class="lb">Cleanup</span><span class="ct">48.95 GB</span></div><div class="ni" title="Agents"><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 6h4v4H6z"/></svg><span class="lb">Agents</span></div><div class="fill"></div><div class="gl-freed lb"><b>293.09 GB freed</b><span>Macintosh HD · 408.99 GB free</span></div></div><div class="pg">
+<div class="hd"><div><h3 class="mock-title">Today</h3><div class="gl-sub">41 sessions · 261.2M tokens in, 988K out · last 24 hours</div></div><div class="c-seg" role="group" aria-label="Period"><span class="on">24 hours</span><span>7 days</span><span>30 days</span><span>90 days</span></div></div>
+<div class="gl-top">
+ <div class="c-card gl-need"><div class="gl-ch"><b>Needs you</b><span class="c-badge is-warn"><i></i>2</span></div>
+ <div class="gl-attn"><span class="gl-ic ok"><svg viewBox="0 0 16 16"><path d="M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5"/></svg></span><div><b>8 workspaces ready to remove</b><small>Merged or idle · 4.35 GB</small></div><button class="c-btn c-btn--primary c-btn--sm">Review</button></div>
+ <div class="gl-attn"><span class="gl-ic warn"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 019-3M13 8a5 5 0 01-9 3M12 2v3h-3M4 14v-3h3"/></svg></span><div><b>30 loops in the last 30 days</b><small>Edited the same file 28 times in a row</small></div><button class="c-btn c-btn--sm">See</button></div>
+ <div class="gl-ch gl-ch2"><b>Worth changing</b><span class="c-badge"><i></i>5 suggestions</span></div>
+ <div class="gl-attn"><span class="gl-ic mute"><svg viewBox="0 0 16 16"><path d="M6 12h4M6.5 14h3M8 2a4 4 0 00-2 7.4V11h4V9.4A4 4 0 008 2z"/></svg></span><div><b>2 MCP servers were never called</b><small>0 calls in 30 days</small></div><button class="c-btn c-btn--sm">See all</button></div></div>
+ <div class="c-card gl-rec"><div class="gl-ch"><b>Safe to reclaim</b></div><div class="gl-big">45.02 GB</div><div class="gl-sub">17.15 GB more needs a look</div>
+ <div class="gl-seg" role="img" aria-label="29.40 GB rebuildable, 3.02 GB on a remote, 12.60 GB only here"><i style="--w:65%;--c:var(--t-ok)"></i><i style="--w:7%;--c:var(--t-done)"></i><i style="--w:28%;--c:var(--t-warn)"></i></div>
+ <div class="gl-leg"><span style="--c:var(--t-ok)">Rebuildable 29.40</span><span style="--c:var(--t-done)">On a remote 3.02</span><span style="--c:var(--t-warn)">Only here 12.60</span></div>
+ <button class="c-btn c-btn--primary" style="width:100%;margin-top:auto">Clear 45.02 GB</button></div>
+</div>
+<div class="c-card gl-kpis"><div class="gl-grp"><div class="gl-gh">Agent use</div><div class="gl-tiles">
+ <div class="gl-tile"><div class="t">Tokens used</div><div class="v">261.2M</div><div class="n">97% from cache</div><svg class="gl-spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2.0,28.6 L7.0,28.1 L12.1,28.4 L17.1,28.0 L22.2,27.9 L27.2,28.9 L32.3,29.0 L37.3,27.6 L42.3,28.6 L47.4,28.6 L52.4,27.3 L57.5,28.2 L62.5,27.5 L67.6,27.1 L72.6,21.9 L77.7,12.3 L82.7,5.0 L87.7,11.1 L92.8,22.1 L97.8,26.6 L102.9,27.8 L107.9,28.9 L113.0,27.7 L118.0,28.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div><div class="gl-tile"><div class="t">Spend</div><div class="v">$231.59</div><div class="n">$5.65 a session</div><svg class="gl-spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2.0,28.5 L7.0,29.0 L12.1,27.5 L17.1,28.2 L22.2,27.8 L27.2,27.5 L32.3,27.8 L37.3,27.4 L42.3,28.4 L47.4,27.6 L52.4,28.3 L57.5,27.3 L62.5,26.3 L67.6,22.6 L72.6,11.9 L77.7,5.0 L82.7,10.4 L87.7,22.0 L92.8,26.8 L97.8,28.4 L102.9,28.1 L107.9,28.4 L113.0,28.4 L118.0,28.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div><div class="gl-tile"><div class="t">Time working</div><div class="v">38.4 h</div><div class="n">8,684 tool calls</div><svg class="gl-spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2.0,28.2 L7.0,27.6 L12.1,28.0 L17.1,27.6 L22.2,27.7 L27.2,27.5 L32.3,28.1 L37.3,29.0 L42.3,27.7 L47.4,27.5 L52.4,27.6 L57.5,28.2 L62.5,28.0 L67.6,28.8 L72.6,26.6 L77.7,21.9 L82.7,11.4 L87.7,5.0 L92.8,10.4 L97.8,21.1 L102.9,27.9 L107.9,27.7 L113.0,28.5 L118.0,29.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div></div></div>
+ <div class="gl-grp"><div class="gl-gh">On this Mac</div><div class="gl-tiles">
+ <div class="gl-tile"><div class="t">Space reclaimed</div><div class="v">142.02 GB</div><div class="n">1.63 TB all time</div><svg class="gl-spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2.0,28.5 L7.0,27.7 L12.1,27.5 L17.1,29.0 L22.2,28.0 L27.2,29.0 L32.3,27.8 L37.3,28.5 L42.3,27.5 L47.4,27.3 L52.4,28.2 L57.5,27.3 L62.5,28.5 L67.6,28.9 L72.6,28.0 L77.7,29.0 L82.7,28.6 L87.7,27.1 L92.8,21.6 L97.8,11.6 L102.9,5.0 L107.9,10.3 L113.0,22.2 L118.0,26.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div><div class="gl-tile"><div class="t">Agent data</div><div class="v">40.37 GB</div><div class="n">sessions and caches</div><svg class="gl-spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2.0,27.5 L7.0,28.4 L12.1,28.2 L17.1,28.1 L22.2,27.9 L27.2,28.0 L32.3,27.9 L37.3,26.8 L42.3,21.2 L47.4,11.5 L52.4,5.0 L57.5,11.1 L62.5,22.5 L67.6,27.3 L72.6,27.2 L77.7,28.1 L82.7,28.1 L87.7,29.0 L92.8,28.3 L97.8,28.0 L102.9,29.0 L107.9,27.9 L113.0,27.9 L118.0,28.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div><div class="gl-tile"><div class="t">Memory in use</div><div class="v">420.6 MB</div><div class="n">28 running now</div><svg class="gl-spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2.0,27.9 L7.0,28.2 L12.1,27.8 L17.1,28.4 L22.2,27.8 L27.2,27.7 L32.3,29.0 L37.3,28.9 L42.3,27.8 L47.4,27.3 L52.4,28.6 L57.5,28.2 L62.5,28.0 L67.6,28.5 L72.6,28.3 L77.7,27.3 L82.7,22.2 L87.7,11.1 L92.8,5.0 L97.8,11.5 L102.9,21.5 L107.9,27.8 L113.0,27.9 L118.0,27.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div></div></div></div>
+<div class="gl-bot">
+ <div class="c-card gl-sess"><div class="gl-ch"><b>Sessions today</b><span class="c-badge is-live pulse"><i></i>2 working</span><a class="gl-link">Open all sessions</a></div><div class="gl-srow"><span class="gl-ag" title="Claude Code"></span><div class="tt"><b title="Untitled session">Untitled session</b><small><span class="mono">src</span></small></div><span class="c-badge"><i></i>Open</span><div class="cost"><span class="mono">$2.63</span><i style="--w:2%"></i></div></div><div class="gl-srow"><span class="gl-ag" title="Claude Code"></span><div class="tt"><b title="we introduce “Discount by the platform” m…">we introduce “Discount by the platform” m…</b><small><span class="mono">inferx</span></small></div><span class="c-badge is-live pulse"><i></i>Working</span><div class="cost"><span class="mono">$21.05</span><i style="--w:14%"></i></div></div><div class="gl-srow"><span class="gl-ag" title="Claude Code"></span><div class="tt"><b title="please learn from https://langfuse.com/ an…">please learn from https://langfuse.com/ an…</b><small><span class="mono">afterward</span></small></div><span class="c-badge is-live pulse"><i></i>Working</span><div class="cost"><span class="mono">$15.15</span><i style="--w:10%"></i></div></div><div class="gl-srow"><span class="gl-ag" title="Claude Code"></span><div class="tt"><b title="https://kinesis.network/ https://kinesis.net…">https://kinesis.network/ https://kinesis.net…</b><small><span class="mono">inferx</span></small></div><span class="c-badge"><i></i>Open</span><div class="cost"><span class="mono">$35.35</span><i style="--w:24%"></i></div></div><div class="gl-srow"><span class="gl-ag" title="Claude Code"></span><div class="tt"><b title="Yes, fix it">Yes, fix it</b><small><span class="mono">inferx</span></small></div><span class="c-badge"><i></i>Open</span><div class="cost"><span class="mono">$3.08</span><i style="--w:2%"></i></div></div><div class="gl-srow"><span class="gl-ag" title="Claude Code"></span><div class="tt"><b title="A few things, we already cut the book servi…">A few things, we already cut the book servi…</b><small><span class="mono">inferx</span></small></div><span class="c-badge"><i></i>Open</span><div class="cost"><span class="mono">$149.04</span><i style="--w:100%"></i></div></div></div>
+ <div class="c-card gl-week"><div class="gl-ch"><b>Spend this week</b></div><div class="gl-big">$1,561</div><div class="gl-sub">Today $231.59, up 72% on yesterday</div><div class="gl-days" role="img" aria-label="Spend per day, Monday to Sunday"><div class="gl-day"><span class="mono val">$420</span><i style="--h:100%"></i><span class="lbl">M</span></div><div class="gl-day"><span class="mono val">$310</span><i style="--h:74%"></i><span class="lbl">T</span></div><div class="gl-day"><span class="mono val">$214</span><i style="--h:51%"></i><span class="lbl">W</span></div><div class="gl-day"><span class="mono val">$150</span><i style="--h:36%"></i><span class="lbl">T</span></div><div class="gl-day"><span class="mono val">$100</span><i style="--h:24%"></i><span class="lbl">F</span></div><div class="gl-day"><span class="mono val">$135</span><i style="--h:32%"></i><span class="lbl">S</span></div><div class="gl-day now"><span class="mono val">$232</span><i style="--h:55%"></i><span class="lbl">S</span></div></div></div>
+</div></div></div></div></div>
+<h3 class="ds-h3">What changed on the screen</h3><ul class="gl-list"><li>Actions first: Needs you and Safe to reclaim sit side by side. Both end in a button, so the first screen answers “what can I do now”.</li><li>Worth changing keeps its place but gets its own divider and a quiet badge, so a suggestion no longer reads like an alert.</li><li>Metrics are two groups of three, with one ink sparkline each: Agent use, and On this Mac.</li><li>Sessions: one line per title with a status word, the agent mark, project in mono and cost with a bar scaled to the day’s largest session.</li><li>Spend this week replaces the unlabeled peach bars; every day has a value and today is marked.</li><li>Live count: “Working” means a tool call in the last minute; anything else open is “Open”. This is a proposal, not what the app does today.</li><li>The ten grey pills are dropped until I know what they count.</li></ul></div>
+</div></div></main>
+<script>
+(function(){
+ var btns=[].slice.call(document.querySelectorAll('.gl-themebar button'));
+ function set(t){var w=document.querySelector('.gl-win'),f=document.querySelector('.mock-wrap');w.classList.toggle('theme-paper',t==='paper');w.classList.toggle('theme-obsidian',t==='obsidian');f.classList.toggle('floor-paper',t==='paper');f.classList.toggle('floor-dark',t==='obsidian');btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.theme===t?'true':'false');});}
+ btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.theme);});});
+ var bg=document.querySelector('.gl-burger');bg.addEventListener('click',function(){var w=bg.closest('.gl-win');var o=w.classList.toggle('nav-open');bg.setAttribute('aria-expanded',o?'true':'false');});
+})();
+</script>
+<script>/* Wraps each responsive mock (.mock-wrap > .gl-win | .fs-win) in a frame you can drag to any width.
+   Handles on both edges, size presets, a live width readout, and arrow keys on a focused handle.
+   The mock itself answers with container queries, so nothing here knows about breakpoints except the readout label. */
+(function () {
+  'use strict';
+  var MIN = 320, MAX = 2560;
+  var PRESETS = [['Phone', 390], ['Tablet', 768], ['Laptop', 1024], ['Desktop', 1440], ['Large', 1920], ['Ultra', 2560], ['Fit', null]];
+  function label(w) { return w >= 880 ? 'Wide' : w >= 720 ? 'Icon rail' : w >= 560 ? 'Stacked' : 'Phone layout'; }
+
+  document.querySelectorAll('.mock-wrap').forEach(function (wrap) {
+    var mock = wrap.querySelector('.gl-win, .fs-win');
+    if (!mock) return;
+    var frame = document.createElement('div');
+    frame.className = 'rz';
+    var outer = document.createElement('div');
+    outer.className = 'rz-o';
+    mock.parentNode.insertBefore(outer, mock);
+    outer.appendChild(frame);
+    frame.appendChild(mock);
+
+    var bar = document.createElement('div');
+    bar.className = 'rz-bar';
+    bar.innerHTML = '<span>Preview width</span>';
+    var read = document.createElement('span');
+    read.className = 'rz-read';
+    var btns = PRESETS.map(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = p[0]; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { set(p[1]); });
+      bar.appendChild(b);
+      return b;
+    });
+    bar.appendChild(read);
+    wrap.parentNode.insertBefore(bar, wrap);
+
+    function avail() {
+      var cs = getComputedStyle(wrap);
+      var inner = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      return Math.max(MIN, inner);
+    }
+    var current = null; // null = fit the column
+    function maxVis() { return Math.max(avail(), window.innerWidth - 72); }
+    function zoomFor(w) { var m = maxVis(); return w > m ? m / w : 1; }
+    function set(w) {
+      var a = avail();
+      current = w == null ? null : Math.max(MIN, Math.min(w, MAX));
+      if (current != null && Math.abs(current - a) <= 1) current = null;
+      var tw = current == null ? a : current, z = zoomFor(tw), vis = tw * z;
+      frame.style.setProperty('--rz-w', z < 1 || current != null ? tw + 'px' : '100%');
+      frame.style.transform = z < 1 ? 'scale(' + z + ')' : '';
+      var ml = '';
+      if (vis > a + 1) { // break out of the column, centred in the window
+        var left = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
+        ml = ((window.innerWidth - vis) / 2 - left) + 'px';
+      }
+      outer.style.width = current == null ? '100%' : vis + 'px';
+      outer.style.marginLeft = ml; outer.style.marginRight = ml ? '0' : '';
+      fit();
+      sync();
+    }
+    function fit() {
+      var z = zoomFor(current == null ? avail() : current);
+      outer.style.height = z < 1 ? Math.round(frame.offsetHeight * z) + 'px' : '';
+    }
+    function sync() {
+      var a = avail(), tw = current == null ? Math.round(a) : Math.round(current), z = zoomFor(tw);
+      read.innerHTML = tw + ' px<em>' + label(tw) + (z < 1 ? ' · scaled to ' + Math.round(z * 100) + '%' : '') + '</em>';
+      btns.forEach(function (b, i) {
+        var p = PRESETS[i];
+        b.setAttribute('aria-pressed', String(p[1] == null ? current == null : current === p[1]));
+      });
+    }
+
+    ['l', 'r'].forEach(function (side) {
+      var h = document.createElement('button');
+      h.type = 'button'; h.className = 'rz-h ' + side;
+      h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical');
+      h.setAttribute('aria-label', 'Drag to resize the preview. Arrow keys also work.');
+      frame.appendChild(h);
+      var startX = 0, startW = 0, dir = side === 'r' ? 1 : -1;
+      h.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        startX = e.clientX; startW = current == null ? avail() : current;
+        frame.classList.add('is-drag');
+        h.setPointerCapture(e.pointerId);
+      });
+      h.addEventListener('pointermove', function (e) {
+        if (!frame.classList.contains('is-drag')) return;
+        set(startW + dir * (e.clientX - startX) * 2 / zoomFor(startW)); // frame is centred, so each edge moves half the change
+      });
+      function end(e) { frame.classList.remove('is-drag'); try { h.releasePointerCapture(e.pointerId); } catch (_) {} sync(); }
+      h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+      h.addEventListener('keydown', function (e) {
+        var step = e.shiftKey ? 64 : 16, w = current == null ? avail() : current;
+        if (e.key === 'ArrowRight') { set(w + dir * step * 2); e.preventDefault(); }
+        else if (e.key === 'ArrowLeft') { set(w - dir * step * 2); e.preventDefault(); }
+        else if (e.key === 'Home') { set(MIN); e.preventDefault(); }
+        else if (e.key === 'PageUp') { set(MAX); e.preventDefault(); }
+        else if (e.key === 'End') { set(null); e.preventDefault(); }
+      });
+    });
+    window.addEventListener('resize', function () { if (current != null) set(current); else sync(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { fit(); sync(); }).observe(frame);
+    set(null);
+  });
+})();
+</script></body></html>

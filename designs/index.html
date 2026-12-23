@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Afterward · Design archive (128 artboards)</title>
+<title>Afterward · Design system and archive</title>
 <meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="system.css" />
 <style>
 :root {
-  --canvas:#FAFAF7; --ink:#141413; --ink2:#525258; --ink3:#8a8a84;
+  --canvas:#FAFAF7; --ink:#141413; --ink2:#525258; --ink3:#5f5f59;
   --line:#e2e1da; --line2:#141413;
   --indigo:#4F46E5; --lavender:#E0E2FF;
   --font-sans:'Inter',-apple-system,system-ui,sans-serif;
@@ -96,9 +100,704 @@ section .sub{color:var(--ink2); font-size:13px; margin:0 0 20px}
 </head>
 <body>
 <header>
-  <h1>Afterward · Design archive</h1>
-  <span class="meta">128 artboards across 13 generations</span>
+  <h1>Afterward · Design system</h1>
+  <span class="meta">Afterward and Factory, plus the 128-artboard archive</span>
   <nav id="jump">
+<a href="#system">Design system</a>
+<a href="glean/index.html">Glean pages</a><a href="forkhand-screens.html">Forkhand screens</a><a href="#archive">Archive</a>
+</nav>
+</header>
+<main>
+<div class="ds" id="system">
+<nav class="ds-toc" aria-label="Design system contents">
+  <p class="ds-toc-head">Design system</p>
+  <ul>
+    <li><a href="#ds-intro">Two apps, one system</a></li>
+    <li><a href="#ds-color">Colour</a></li>
+    <li><a href="#ds-type">Type</a></li>
+    <li><a href="#ds-shape">Space, shape, motion</a></li>
+    <li><a href="#ds-comp">Components</a></li>
+    <li><a href="#ds-afterward">Mock: Afterward</a></li>
+    <li><a href="#ds-factory">Mock: Factory</a></li>
+    <li><a href="#ds-flows">Flows</a></li>
+    <li><a href="#ds-patterns">Patterns</a></li>
+    <li><a href="#ds-screens">More screens</a></li>
+    <li><a href="#ds-sources">Sources</a></li>
+    <li><a href="#ds-content">Writing</a></li>
+    <li><a href="#ds-swift">Building it in Swift</a></li>
+    <li><a href="#ds-decide">Decisions to make</a></li>
+    <li><a href="#archive">Archive</a></li>
+  </ul>
+</nav>
+
+<div class="ds-body">
+
+<div class="ds-hero" id="ds-intro">
+  <h1>One system for the app you read and the app you run.</h1>
+  <p>Afterward shows what your coding agents did: traces, cost, cleanup. Afterward Factory sends them out: parallel runs in git worktrees, reviewed and shipped. They share one set of tokens, one component set and one voice. They differ in which theme opens first and how dense the screen is.</p>
+  <div class="ds-hero-split">
+    <div class="theme-paper"><strong>Afterward</strong><span>Opens in paper. Reading room: long traces, one selected span, calm hairlines. Cleanup is the only place amber appears.</span></div>
+    <div class="theme-obsidian"><strong>Factory</strong><span>Opens in obsidian. Control room: floating islands on a darker canvas, many runs at once, one button to approve.</span></div>
+  </div>
+  <table class="ds-t">
+    <thead><tr><th></th><th>Afterward</th><th>Factory</th></tr></thead>
+    <tbody>
+      <tr><td>Source today</td><td>Glean repo, <code>GleanKit/UI</code>, cobalt tokens in <code>Tokens.swift</code></td><td>Forkhand repo, <code>design-system/tokens.json</code>, generated <code>Theme.swift</code></td></tr>
+      <tr><td>Default theme</td><td>Paper</td><td>Obsidian</td></tr>
+      <tr><td>Layout</td><td>Sidebar, one page, optional inspector</td><td>Islands: sidebar and page float on the canvas with an 8px gap</td></tr>
+      <tr><td>The one filled button</td><td>Indigo, e.g. Snapshot and clean up</td><td>Indigo, e.g. Approve and run</td></tr>
+      <tr><td>Live signal</td><td>Cyan: a span still arriving</td><td>Cyan: an agent running now</td></tr>
+      <tr><td>Special colour</td><td>Amber: space you can reclaim</td><td>Violet: merged</td></tr>
+    </tbody>
+  </table>
+  <h2 class="ds-h3">Principles</h2>
+  <table class="ds-t">
+    <tbody>
+      <tr><td>Neutral first</td><td>Surfaces, lines and text are grey. A screen with no colour in it is correct. Colour marks what you can act on and what is alive.</td></tr>
+      <tr><td>One action, one fill</td><td>Each screen has at most one filled indigo button. Everything else is outlined or ghost. Destructive actions are outlined red, never a red slab.</td></tr>
+      <tr><td>Status is a dot and a word</td><td>Never colour alone. A state reads as a 6px dot and its name.</td></tr>
+      <tr><td>Hairlines carry structure</td><td>Surfaces sit 3 to 5 points of lightness apart. The 1px line does the separating. Only popovers and toasts get a shadow.</td></tr>
+      <tr><td>Real numbers</td><td>Durations are clocks (<code>1:42</code>), costs are <code>$0.31</code>, ids and branches are mono. Tokens and cost are never rounded to look tidy.</td></tr>
+      <tr><td>The focus ring is the control</td><td>3px, indigo at 50%, outside the border. Nothing removes it.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="ds-block" id="ds-color">
+  <h2 class="ds-h">Colour</h2>
+  <p class="ds-lead">Built from the brand kit: Obsidian, Alabaster and Electric Indigo, with Signal Cyan as the live signal. Each role has a solid for fills and a text value tuned to pass 4.5:1 on its own surface.</p>
+
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="ds-sw-grid" data-swatches></div>
+    </div>
+  </div>
+
+  <h3 class="ds-h3">What each colour means</h3>
+  <div class="ds-roles">
+    <div><b><i style="background:#4F46E5"></i>Indigo</b><p>You. The selected row, the focus ring, the one filled button, links. It never marks an agent.</p></div>
+    <div><b><i style="background:#06B6D4"></i>Cyan</b><p>Alive. A running agent, a span still arriving, the live timer. The brand's Catalyst node. It stops when the work stops.</p></div>
+    <div><b><i style="background:#E5A13A"></i>Amber</b><p>Reclaimable space in Afterward, and warnings. Never used for anything that is merely important.</p></div>
+    <div><b><i style="background:#4FC18A"></i>Green, red</b><p>Passed and failed. Dot plus word. Red is outlined on buttons.</p></div>
+    <div><b><i style="background:#A78BFA"></i>Violet</b><p>Merged. The only extra hue for a finished state.</p></div>
+    <div><b><i style="background:#8A8A95"></i>Grey</b><p>Everything else, including chart bars. Charts are grey unless colour means something.</p></div>
+  </div>
+
+  <h3 class="ds-h3">Contrast, checked</h3>
+  <p class="ds-note">WCAG 2.x ratios computed from the values above. Body text needs 4.5:1; everything here clears it.</p>
+  <div class="ds-tw"><table class="ds-t">
+    <thead><tr><th>Pair</th><th>Paper</th><th>Obsidian</th></tr></thead>
+    <tbody>
+      <tr><td>Text on page</td><td class="pass">17.6 : 1</td><td class="pass">16.5 : 1</td></tr>
+      <tr><td>Muted text</td><td class="pass">8.5 : 1</td><td class="pass">7.5 : 1</td></tr>
+      <tr><td>Faint text (meta, placeholders)</td><td class="pass">5.6 : 1</td><td class="pass">5.7 : 1</td></tr>
+      <tr><td>Indigo as text</td><td class="pass">7.6 : 1 (#4338CA)</td><td class="pass">6.5 : 1 (#818CF8)</td></tr>
+      <tr><td>White on the indigo button</td><td class="pass">6.3 : 1</td><td class="pass">6.3 : 1</td></tr>
+      <tr><td>Cyan as text</td><td class="pass">5.1 : 1 (#0E7490)</td><td class="pass">10.7 : 1 (#22D3EE)</td></tr>
+      <tr><td>Amber, green, red as text</td><td class="pass">6.8 / 4.8 / 6.2 : 1</td><td class="pass">8.7 / 8.6 / 6.5 : 1</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="ds-h3">Lane colours</h3>
+  <p class="ds-note">One hue per stream of work: an agent, a worktree, a stack. The same name always gets the same hue. Shown as a 3px rail on rows and as chart series. A lane colour is never the only identifier; the name is always beside it.</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="sw-lane"><i style="--c:var(--t-l1)"></i><i style="--c:var(--t-l2)"></i><i style="--c:var(--t-l3)"></i><i style="--c:var(--t-l4)"></i><i style="--c:var(--t-l5)"></i><i style="--c:var(--t-l6)"></i></div>
+      <span class="ds-sub">Indigo, cyan, violet, amber, pink, green. Charts show at most five and fold the rest into a hatched "Other".</span>
+    </div>
+  </div>
+</div>
+
+<div class="ds-block" id="ds-type">
+  <h2 class="ds-h">Type</h2>
+  <p class="ds-lead">The apps use the system fonts, SF Pro and SF Mono, so they feel native and respect Dynamic Type. Brand typefaces stay on the logo and the website. Three weights: 400, 500, 600. Sentence case everywhere; no tracked capitals.</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="t-row"><small>Number 28/32</small><span class="t-num">$12.40</span></div>
+      <div class="t-row"><small>Page 20/26</small><span class="t-page">Mission control</span></div>
+      <div class="t-row"><small>Title 15/20</small><span class="t-title">Cleanup that can be undone</span></div>
+      <div class="t-row"><small>Strong 13/18</small><span class="t-strong">Snapshot and clean up</span></div>
+      <div class="t-row"><small>Body 13/18</small><span class="t-body">Each cleanup lists exactly what will be removed and how much space it frees.</span></div>
+      <div class="t-row"><small>Caption 11/14</small><span class="t-caption" style="color:var(--t-muted)">Updated 3m ago from Claude Code</span></div>
+      <div class="t-row"><small>Mono 12/18</small><span class="t-mono">wt/parse-pdf · 1:42 · $0.31</span></div>
+    </div>
+  </div>
+  <table class="ds-t">
+    <thead><tr><th>Surface</th><th>UI</th><th>Data</th><th>Display</th></tr></thead>
+    <tbody>
+      <tr><td>Mac apps</td><td>SF Pro Text</td><td>SF Mono for ids, costs, durations, branches</td><td>None. The largest size is the 28 number.</td></tr>
+      <tr><td>Website</td><td>Inter</td><td>JetBrains Mono</td><td>Instrument Sans, tracking −0.03em</td></tr>
+      <tr><td>Logo and wordmark</td><td colspan="3">Plus Jakarta Sans, converted to outlines in <code>logos/outlined/</code></td></tr>
+    </tbody>
+  </table>
+  <p class="ds-note">Numbers in tables and tiles use tabular figures so columns line up while values change.</p>
+</div>
+
+<div class="ds-block" id="ds-shape">
+  <h2 class="ds-h">Space, shape, motion</h2>
+  <p class="ds-lead">Both apps use Factory's compact scale. It reads well at 13px body size, and it is the tighter of the two, so Afterward loses nothing by adopting it.</p>
+  <div class="ds-tw"><table class="ds-t">
+    <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Space</td><td class="mono">4 8 12 16 24 32 48</td><td>4pt grid. Rows 40, page padding 24, island gap 8.</td></tr>
+      <tr><td>Control height</td><td class="mono">24 · 30 · 36</td><td>Small, default, large. Default is 30 on macOS.</td></tr>
+      <tr><td>Radius chip</td><td class="mono">6</td><td>Badges, tags, kbd (4)</td></tr>
+      <tr><td>Radius control</td><td class="mono">7</td><td>Buttons, fields, segmented</td></tr>
+      <tr><td>Radius card</td><td class="mono">10</td><td>Cards, popovers, toasts, code plates</td></tr>
+      <tr><td>Radius island</td><td class="mono">12</td><td>Sidebar and page panels, command palette, windows</td></tr>
+      <tr><td>Elevation</td><td class="mono">none, or popover</td><td>Only popovers, toasts and the app window cast a shadow. Everything else uses a hairline.</td></tr>
+      <tr><td>Motion</td><td class="mono">120ms ease-out · 200ms snappy</td><td>120 for hover and press. 200 for sheets and toasts. One live pulse (cyan dot). Reduced motion removes all of it.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="ds-note">Marketing pages keep hard corners and corner brackets. That is a website voice, not an app one.</p>
+</div>
+
+<div class="ds-block" id="ds-comp">
+  <h2 class="ds-h">Components</h2>
+  <p class="ds-lead">Each specimen renders in both themes from the same markup. Captions give the SwiftUI name each one should have in the shared package.</p>
+
+  <h3 class="ds-h3">Buttons</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="ds-row"><button class="c-btn c-btn--primary">Snapshot and clean up <span class="c-kbd">⏎</span></button><button class="c-btn">View diff</button><button class="c-btn c-btn--ghost">Cancel</button><button class="c-btn c-btn--danger">Delete snapshot</button></div>
+      <div class="ds-row"><button class="c-btn c-btn--live">Open running run</button><button class="c-btn is-focus">Focus ring</button><button class="c-btn" disabled>Disabled</button></div>
+      <div class="ds-row"><button class="c-btn c-btn--sm">Small 24</button><button class="c-btn">Default 30</button><button class="c-btn c-btn--lg">Large 36</button></div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>FButton</b>(.primary | .secondary | .ghost | .destructive | .live, size:) · one .primary per screen</p>
+
+  <h3 class="ds-h3">Status and tags</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="ds-row">
+        <span class="c-badge is-live pulse"><i></i>Running</span>
+        <span class="c-badge is-ok"><i></i>Passed</span>
+        <span class="c-badge is-you"><i></i>Needs you</span>
+        <span class="c-badge is-bad"><i></i>Failed</span>
+        <span class="c-badge"><i></i>Queued</span>
+        <span class="c-badge is-warn"><i></i>Reclaimable</span>
+        <span class="c-badge is-done"><i></i>Merged</span>
+      </div>
+      <div class="ds-row"><span class="c-badge"><i style="--d:var(--t-l1)"></i>Claude Code</span><span class="c-badge"><i style="--d:var(--t-l2)"></i>Codex</span><span class="c-badge"><i style="--d:var(--t-l3)"></i>Cursor</span><span class="c-badge c-badge--fill" style="--bg:var(--t-warn-bg);--fg:var(--t-warn)">Regret 0.12</span></div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>Badge</b>(.live | .ok | .you | .bad | .neutral | .warn | .done, dot: true) · today <b>Tag</b>/<b>Dot</b> in Glean, <b>Chip</b>/<b>Pill</b> in Forkhand</p>
+
+  <h3 class="ds-h3">Fields, tabs, switches</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-field is-focus"><span class="grow">Search spans, prompts, runs</span><span class="c-kbd">⌘K</span></div>
+      <div><div class="c-field is-bad"><span class="grow">20</span></div><p class="c-help is-bad">Daily budget must be between $1 and $500.</p></div>
+      <div class="c-seg"><span class="on">Working time</span><span>Wall clock</span></div>
+      <div class="c-tabs"><span class="on">Traces</span><span>Agent graph</span><span>Cleanup</span></div>
+      <div class="ds-row"><span class="c-check on"></span><span>Snapshot before deleting</span><span class="c-toggle on" style="margin-left:auto"></span><span class="c-toggle"></span></div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>FTextField</b> · <b>Segmented</b> · <b>TabStrip</b> · <b>Checkbox</b> · <b>Switch</b></p>
+
+  <h3 class="ds-h3">Tiles and the run list</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="c-card c-kpi"><span>Working time</span><b>3.57s</b><svg viewBox="0 0 120 28" preserveAspectRatio="none"><polyline fill="none" stroke="var(--t-primary-text)" stroke-width="1.5" points="0,20 12,18 24,22 36,14 48,16 60,9 72,12 84,7 96,10 108,5 120,6"/></svg></div>
+        <div class="c-card c-kpi"><span>Cache hit</span><b>74%<em>+6</em></b><svg viewBox="0 0 120 28" preserveAspectRatio="none"><polyline fill="none" stroke="var(--t-faint)" stroke-width="1.5" points="0,16 12,17 24,14 36,15 48,12 60,13 72,10 84,11 96,8 108,9 120,7"/></svg></div>
+      </div>
+      <div class="c-list">
+        <div class="c-lhead"><span></span><span>Run</span><span>Status</span><span>Time</span><span>Cost</span></div>
+        <div class="c-lrow sel" style="--lane:var(--t-l1)"><span class="rail"></span><span class="nm">wt/parse-pdf<small>Claude Code · 18/18 tests</small></span><span><span class="c-badge is-ok"><i></i>Passed</span></span><span class="num">1:42</span><span class="num">$0.31</span></div>
+        <div class="c-lrow" style="--lane:var(--t-l2)"><span class="rail"></span><span class="nm">wt/schema-infer<small>Codex · 12/14 tests</small></span><span><span class="c-badge is-live pulse"><i></i>Running</span></span><span class="num">0:58</span><span class="num">$0.22</span></div>
+        <div class="c-lrow" style="--lane:var(--t-l3)"><span class="rail"></span><span class="nm">wt/snapshot-store<small>Cursor · waiting for a slot</small></span><span><span class="c-badge"><i></i>Queued</span></span><span class="num">—</span><span class="num">—</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>Card { }</b> · <b>KPI</b>(title:value:delta:spark:) · <b>RunRow</b>(lane:) with <b>LaneRail</b></p>
+
+  <h3 class="ds-h3">Span waterfall</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-wf">
+        <div class="r"><span>handle-chatbot-message</span><span class="tr"><u style="left:0;width:100%"></u></span><span class="d">1.82s</span></div>
+        <div class="r"><span>├ get-prompt</span><span class="tr"><u class="tool" style="left:0;width:35%"></u></span><span class="d">0.63s</span></div>
+        <div class="r"><span>├ create-mcp-client</span><span class="tr"><u class="tool" style="left:0;width:7%"></u></span><span class="d">0.13s</span></div>
+        <div class="r sel"><span>├ ai.streamText</span><span class="tr"><u style="left:30%;width:70%"></u></span><span class="d">1.46s</span></div>
+        <div class="r mute"><span>└ idle · stripped</span><span class="tr"><u class="idle" style="left:20%;width:80%"></u></span><span class="d">−42m</span></div>
+      </div>
+      <p class="ds-sub">Indigo is a model call, cyan a tool call, hatched is time you were away. Idle time never counts toward cost or latency.</p>
+    </div>
+  </div>
+  <p class="ds-cap"><b>SpanWaterfall</b>(spans:selection:) · Afterward only</p>
+
+  <h3 class="ds-h3">Toast and command palette</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-toast"><svg class="c-ico" viewBox="0 0 16 16" fill="none" stroke="var(--t-ok)" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M5.2 8.2l2 2 3.6-4"/></svg><div><b>Cleanup done</b><span>Freed 129.95 GB. Undo for 30 days.</span></div><span class="undo">Undo</span></div>
+      <div class="c-cmd">
+        <div class="in"><svg class="c-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span style="flex:1">Paste a link, or type a page or command…</span><span class="c-kbd">esc</span></div>
+        <div class="grp">Go to</div>
+        <div class="it on">Traces<span class="c-kbd">⌘2</span></div>
+        <div class="it">Cleanup<span class="c-kbd">⌘4</span></div>
+        <div class="grp">Do</div>
+        <div class="it">Copy brew install command<span class="c-kbd">B</span></div>
+        <div class="pad"></div>
+      </div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>Toaster</b>(.success | .info | .warning | .error | .loading) · <b>CommandPalette</b> · <b>Kbd</b> — all three exist in Forkhand today; Afterward adopts them</p>
+
+  <h3 class="ds-h3">Empty and error</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-empty"><b>No traces yet</b><p>Run Claude Code, Codex or Cursor once and its spans appear here. Nothing is uploaded.</p><button class="c-btn c-btn--primary">Connect Claude Code</button></div>
+      <div class="c-err"><svg class="c-ico" viewBox="0 0 16 16" fill="none" stroke="var(--t-bad)" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5v4M8 11v.2"/></svg><div><b>Today's budget of $40 is spent</b><p>Raise <span class="mono">daily_usd</span> in .factory/budgets.yml to run more.</p></div></div>
+      <div class="c-code"><span class="dim">spec.md → 3 cells</span>
+<span class="x">- parse_pdf(path)</span><span class="a">+ parse_pdf(path, *, ocr=False)</span></div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>EmptyState</b>(title:body:action:) · <b>InlineError</b> · <b>CodePlate</b> with diff rows</p>
+</div>
+
+<div class="ds-block" id="ds-afterward">
+  <h2 class="ds-h">Mock: Afterward</h2>
+  <p class="ds-lead">The trace viewer in paper. One span is selected; the inspector shows exactly what the model saw. Demo data, the same numbers the website uses.</p>
+  <div class="mock-wrap floor-paper">
+    <div class="mock theme-paper" role="img" aria-label="Afterward trace viewer mock: span waterfall with an inspector for ai.streamText">
+      <div class="tb"><div class="dots"><i></i><i></i><i></i></div><span class="ttl">Afterward</span><div class="sp"><span class="c-badge is-live pulse"><i></i>3 agents running</span><span class="c-kbd">⌘K</span></div></div>
+      <div class="bd">
+        <div class="sb">
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.8V8l2.2 1.4"/></svg>Today</div>
+          <div class="ni on"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h8M2 12h5"/></svg>Traces<span class="ct">38</span></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M2.5 13V7M8 13V3M13.5 13V9.5"/></svg>Insights</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M3 5h10l-1 8H4zM6 5V3h4v2"/></svg>Cleanup<span class="ct">129.95 GB</span></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.6 2.4-3.8 5-3.8s4.4 1.2 5 3.8"/></svg>Agents</div>
+          <div class="fill"></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>Settings</div>
+          <div class="foot">Stored on this Mac.<br>Nothing is uploaded.</div>
+        </div>
+        <div class="pg">
+          <div class="hd"><div><div class="crumb">Traces › Sessions › #2411</div><h3 class="mock-title">handle-chatbot-message</h3></div><div class="ds-row"><div class="c-seg"><span class="on">Working time</span><span>Wall clock</span></div><button class="c-btn">Export spans</button></div></div>
+          <div class="kpis">
+            <div class="c-card c-kpi"><span>Working time</span><b>3.57s</b></div>
+            <div class="c-card c-kpi"><span>Tokens</span><b>14,628</b></div>
+            <div class="c-card c-kpi"><span>Cost</span><b>$0.0037</b></div>
+            <div class="c-card c-kpi"><span>Cache hit</span><b>74%</b></div>
+          </div>
+          <div class="split">
+            <div class="c-card" style="padding:12px 10px">
+              <div class="lbl" style="padding:0 8px">Spans · 42 min of idle time stripped</div>
+              <div class="c-wf">
+                <div class="r"><span>handle-chatbot-message</span><span class="tr"><u style="left:0;width:100%"></u></span><span class="d">1.82s</span></div>
+                <div class="r"><span>├ get-prompt</span><span class="tr"><u class="tool" style="left:0;width:35%"></u></span><span class="d">0.63s</span></div>
+                <div class="r"><span>├ create-mcp-client</span><span class="tr"><u class="tool" style="left:0;width:7%"></u></span><span class="d">0.13s</span></div>
+                <div class="r sel"><span>├ ai.streamText</span><span class="tr"><u style="left:30%;width:70%"></u></span><span class="d">1.46s</span></div>
+                <div class="r mute"><span>└ idle · stripped</span><span class="tr"><u class="idle" style="left:20%;width:80%"></u></span><span class="d">−42m</span></div>
+              </div>
+            </div>
+            <div class="stack">
+              <div class="c-card">
+                <div class="ds-row" style="justify-content:space-between"><span class="t-strong">ai.streamText</span><span class="c-badge"><i style="--d:var(--t-l1)"></i>Claude Code</span></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:10px;font:12px var(--t-mono)"><span style="color:var(--t-faint)">Model</span><span>claude-sonnet-5-5</span><span style="color:var(--t-faint)">Input</span><span>12,904 tokens</span><span style="color:var(--t-faint)">Output</span><span>1,724 tokens</span><span style="color:var(--t-faint)">Duration</span><span>1.46s</span></div>
+              </div>
+              <div class="c-code"><span class="dim">Prompt</span>
+Summarise the open pull requests for
+the on-call engineer. Keep each to
+one line and flag anything blocked.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="ds-h3">Cleanup, with an undo</h3>
+  <div class="mock-wrap floor-paper">
+    <div class="mock theme-paper" role="img" aria-label="Afterward cleanup mock: reclaimable space by category with a snapshot-first action">
+      <div class="tb"><div class="dots"><i></i><i></i><i></i></div><span class="ttl">Afterward</span></div>
+      <div class="bd">
+        <div class="sb">
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.8V8l2.2 1.4"/></svg>Today</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h8M2 12h5"/></svg>Traces</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M2.5 13V7M8 13V3M13.5 13V9.5"/></svg>Insights</div>
+          <div class="ni on"><svg viewBox="0 0 16 16"><path d="M3 5h10l-1 8H4zM6 5V3h4v2"/></svg>Cleanup</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.6 2.4-3.8 5-3.8s4.4 1.2 5 3.8"/></svg>Agents</div>
+          <div class="fill"></div>
+          <div class="foot">Stored on this Mac.<br>Nothing is uploaded.</div>
+        </div>
+        <div class="pg">
+          <div class="hd"><div><div class="crumb">Cleanup</div><h3 class="mock-title">You can reclaim <span style="color:var(--t-warn)">129.95 GB</span></h3></div><button class="c-btn c-btn--primary">Snapshot and clean up 3 items</button></div>
+          <div class="c-card"><div class="c-bar"><i style="--c:var(--t-l4);width:52%"></i><i style="--c:var(--t-l1);width:31%"></i><i style="--c:var(--t-line3);width:17%"></i></div>
+            <div class="ds-row" style="margin-top:10px;font-size:12px;color:var(--t-muted);gap:18px"><span>Build caches 67.5 GB</span><span>Agent worktrees 40.3 GB</span><span>Model checkpoints 22.1 GB</span></div></div>
+          <div class="c-list">
+            <div class="c-lhead" style="grid-template-columns:20px minmax(0,2fr) minmax(0,1.2fr) 80px 80px;padding-left:14px"><span></span><span>Item</span><span>Last used</span><span>Regret</span><span>Size</span></div>
+            <div class="c-lrow" style="grid-template-columns:20px minmax(0,2fr) minmax(0,1.2fr) 80px 80px;padding-left:14px"><span class="c-check on"></span><span class="nm">~/Library/Caches/Xcode/DerivedData<small>Build cache</small></span><span>41 days ago</span><span class="num">0.04</span><span class="num">38.2 GB</span></div>
+            <div class="c-lrow" style="grid-template-columns:20px minmax(0,2fr) minmax(0,1.2fr) 80px 80px;padding-left:14px"><span class="c-check on"></span><span class="nm">wt/schema-infer-old<small>Agent worktree · merged</small></span><span>12 days ago</span><span class="num">0.09</span><span class="num">4.1 GB</span></div>
+            <div class="c-lrow" style="grid-template-columns:20px minmax(0,2fr) minmax(0,1.2fr) 80px 80px;padding-left:14px"><span class="c-check"></span><span class="nm">wt/parse-pdf<small>Agent worktree · PR open</small></span><span>today</span><span class="num">0.81</span><span class="num">2.6 GB</span></div>
+          </div>
+          <p class="ds-sub" style="margin:0">A snapshot is written before anything is removed. Undo any cleanup for 30 days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ds-block" id="ds-factory">
+  <h2 class="ds-h">Mock: Factory</h2>
+  <p class="ds-lead">Mission control in obsidian. The sidebar and the page are islands on a darker canvas. Three cells are running in worktrees; the finished one waits for one decision.</p>
+  <div class="mock-wrap floor-dark">
+    <div class="mock islands theme-obsidian" role="img" aria-label="Afterward Factory mission control mock: three worktree runs and an approval bar">
+      <div class="tb"><div class="dots"><i></i><i></i><i></i></div><span class="ttl">Afterward Factory</span><div class="sp"><span class="c-badge"><i></i>$12.40 of $40 today</span><span class="c-kbd">⌘K</span></div></div>
+      <div class="bd">
+        <div class="sb">
+          <div class="ni on"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>Mission control</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M3 3v10M3 8h8M11 5l2 3-2 3"/></svg>Runs<span class="ct">3</span></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="4" cy="3.5" r="1.5"/><circle cx="4" cy="12.5" r="1.5"/><circle cx="12" cy="8" r="1.5"/><path d="M4 5v6M5.5 8h5"/></svg>Pull requests<span class="ct">1</span></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M3 4h10M3 8h10M3 12h6"/></svg>Jobs</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.6 2.4-3.8 5-3.8s4.4 1.2 5 3.8"/></svg>Agents</div>
+          <div class="fill"></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>Settings</div>
+        </div>
+        <div class="pg rel">
+          <div class="hd"><div><div class="crumb">spec.md · 3 cells</div><h3 class="mock-title">Mission control</h3></div><div class="ds-row"><button class="c-btn c-btn--live">Open running run</button><button class="c-btn">Run a job</button></div></div>
+          <div class="kpis">
+            <div class="c-card c-kpi"><span>Running</span><b>1</b></div>
+            <div class="c-card c-kpi"><span>Needs you</span><b>1</b></div>
+            <div class="c-card c-kpi"><span>Tests passing</span><b>30 / 32</b></div>
+            <div class="c-card c-kpi"><span>Spent today</span><b>$12.40</b></div>
+          </div>
+          <div class="c-list">
+            <div class="c-lhead"><span></span><span>Worktree</span><span>Status</span><span>Time</span><span>Cost</span></div>
+            <div class="c-lrow sel" style="--lane:var(--t-l1)"><span class="rail"></span><span class="nm">wt/parse-pdf<small>Claude Code · PDF import pipeline · 18/18 tests</small></span><span><span class="c-badge is-you"><i></i>Needs you</span></span><span class="num">1:42</span><span class="num">$0.31</span></div>
+            <div class="c-lrow" style="--lane:var(--t-l2)"><span class="rail"></span><span class="nm">wt/schema-infer<small>Codex · table schema inference · 12/14 tests</small></span><span><span class="c-badge is-live pulse"><i></i>Running</span></span><span class="num">0:58</span><span class="num">$0.22</span></div>
+            <div class="c-lrow" style="--lane:var(--t-l3)"><span class="rail"></span><span class="nm">wt/snapshot-store<small>Cursor · pre-delete snapshot guard</small></span><span><span class="c-badge"><i></i>Queued</span></span><span class="num">—</span><span class="num">—</span></div>
+          </div>
+          <div class="approve"><p>wt/parse-pdf: 18 of 18 tests passed in 1:42. Nothing on main was touched.</p><button class="c-btn">View diff</button><button class="c-btn c-btn--primary">Approve and run <span class="c-kbd">⏎</span></button></div>
+          <div class="c-code"><span class="dim">wt/parse-pdf · +342 −11 across 6 files</span>
+<span class="x">- def parse_pdf(path):</span><span class="a">+ def parse_pdf(path, *, ocr=False):</span><span class="a">+     pages = render_pages(path)</span>  return extract(pages)</div>
+          <div class="toast-slot"><div class="c-toast"><svg class="c-ico" viewBox="0 0 16 16" fill="none" stroke="var(--t-ok)" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M5.2 8.2l2 2 3.6-4"/></svg><div><b>wt/parse-pdf finished</b><span>18 of 18 tests passed.</span></div><span class="undo">Open</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ds-block" id="ds-flows">
+  <h2 class="ds-h">How people move through the apps</h2>
+  <p class="ds-lead">Read from <code>Areas.swift</code> in Glean and <code>Section</code> in Forkhand. Darker tabs are the ones in the strip; lighter ones open from a "Look deeper" list on that page. Everything under "Proposed" is new and needs code.</p>
+
+  <div class="ds-pair">
+    <div class="ds-pane theme-paper">
+      <div class="t-title">Afterward: five areas</div>
+      <div class="ds-ia">
+        <div><b>Today</b><span>Briefing</span></div>
+        <div><b>Traces</b><span><u>Sessions</u> <u>Prompts</u> Live Logs</span></div>
+        <div><b>Insights</b><span><u>Findings</u> Cost Speed Reliability Context Advisor Machine</span></div>
+        <div><b>Cleanup</b><span><u>Clean</u> <u>Apps</u> <u>Files</u> <u>Containers</u> <u>Automate</u> Overview Models Optimize</span></div>
+        <div><b>Agents</b><span><u>Tools</u> Skills MCP servers Hooks Budgets</span></div>
+      </div>
+      <p class="ds-sub">One question per area: what needs me, what happened, what should change, what can I get back, what can my agents do.</p>
+    </div>
+    <div class="ds-pane theme-obsidian">
+      <div class="t-title">Factory: three groups</div>
+      <div class="ds-ia">
+        <div><b>Work</b><span><u>Overview</u> <u>Decide</u> <u>Pipeline</u> <u>Review</u></span></div>
+        <div><b>Repository</b><span>History Changes Pull Requests Worktrees Activity</span></div>
+        <div><b>Knowledge</b><span>Wiki Readiness Insights</span></div>
+        <div><b>Also</b><span>Agents (Runs is a tab) · Factory · Settings</span></div>
+      </div>
+      <p class="ds-sub">Top group is the daily loop: see what is running, decide, move work along, review.</p>
+    </div>
+  </div>
+
+  <h3 class="ds-h3">Proposed: three links between the apps</h3>
+  <table class="ds-t">
+    <thead><tr><th>Link</th><th>What the person sees</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Run to trace</td><td>On a finished run in Factory: <b>Open trace in Afterward</b>. Opens that run's spans, cost and cache hit.</td><td>Factory knows a run passed. Afterward knows what it cost and where the time went. Today the person has to find it twice.</td></tr>
+      <tr><td>Merged worktree to cleanup</td><td>When a PR merges, its worktree appears in Afterward's Cleanup with a low regret score and a link back to the PR.</td><td>The worktrees Factory creates are the biggest thing Afterward can reclaim.</td></tr>
+      <tr><td>One "Needs you" count</td><td>Both apps lead with it, and the menu bar shows the same number.</td><td>Glean's Today and Forkhand's Overview already open with what waits for the person. Use one name and one place.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="ds-block" id="ds-patterns">
+  <h2 class="ds-h">Patterns added</h2>
+  <p class="ds-lead">Each answers a flow the apps already have and applies a rule from a system we could read. Where a number is ours, it says so.</p>
+
+  <h3 class="ds-h3">Confirming a cleanup, by what it could cost</h3>
+  <p class="ds-note">Afterward already scores regret. Cloudscape tiers deletion by severity: one click, a simple confirmation, or typing a word. We tier by regret. The thresholds are our proposal.</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-tier">
+        <div class="c-tier-h"><span class="c-badge is-ok"><i></i>Regret under 0.2</span><b>Comes back by itself</b></div>
+        <p>Build caches. One step, and a toast that can undo it.</p>
+        <div class="ds-row"><button class="c-btn c-btn--primary">Snapshot and clean up</button><span class="ds-sub">Frees 38.2 GB</span></div>
+      </div>
+      <div class="c-tier">
+        <div class="c-tier-h"><span class="c-badge is-warn"><i></i>Regret 0.2 to 0.6</span><b>Takes time to rebuild</b></div>
+        <p>A sheet says exactly what goes and what it frees.</p>
+        <div class="c-sheet"><b>Clean up 3 agent worktrees?</b><span>wt/schema-infer-old · wt/export-csv · wt/lint-pass<br>Frees 4.1 GB. A snapshot is kept for 30 days.</span><div class="ds-row" style="justify-content:flex-end"><button class="c-btn c-btn--sm">Cancel</button><button class="c-btn c-btn--sm c-btn--primary">Snapshot and clean up</button></div></div>
+      </div>
+      <div class="c-tier">
+        <div class="c-tier-h"><span class="c-badge is-bad"><i></i>Regret over 0.6</span><b>Could be your only copy</b></div>
+        <p>Type the name to continue. The button stays off until it matches.</p>
+        <div class="c-sheet c-sheet--bad"><b>wt/parse-pdf has 4 commits that are not pushed</b><span>Cleaning it up removes them from this Mac. The snapshot can bring them back for 30 days.</span><div class="c-field is-focus"><span class="grow">wt/parse-p</span></div><div class="ds-row" style="justify-content:flex-end"><button class="c-btn c-btn--sm">Cancel</button><button class="c-btn c-btn--sm c-btn--danger" disabled>Clean up anyway</button></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>CleanupConfirm</b>(regret:) picks the tier · same view in Afterward's basket and Factory's worktree cleanup</p>
+
+  <h3 class="ds-h3">Loading, empty, and no results</h3>
+  <p class="ds-note">Primer: show no loading state under 1 second; 1 to 3 seconds indeterminate; 3 to 10 determinate; over 10, make it a background task. Cloudscape: skeleton rows, not a spinner, for tables; keep old data on screen while refreshing; show when it was updated; an empty list and a filter with no matches are different states.</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-card"><div class="ds-row" style="justify-content:space-between"><span class="t-strong">Scanning your disk</span><span class="c-badge is-live pulse"><i></i>Running in background</span></div>
+        <div class="c-prog"><i style="width:38%"></i></div><span class="ds-sub">196 of 512 GB checked · you can leave this page</span></div>
+      <div class="c-list"><div class="c-skel"><i style="width:34%"></i><i style="width:18%"></i><i style="width:10%"></i></div><div class="c-skel"><i style="width:44%"></i><i style="width:14%"></i><i style="width:12%"></i></div><div class="c-skel"><i style="width:28%"></i><i style="width:20%"></i><i style="width:8%"></i></div></div>
+      <div class="ds-row" style="justify-content:space-between"><span class="ds-sub">Traces · 38</span><span class="ds-sub">Updated 12:04</span></div>
+      <div class="c-empty"><b>No traces yet</b><p>Run Claude Code, Codex or Cursor once and its spans appear here.</p><button class="c-btn c-btn--primary">Connect Claude Code</button></div>
+      <div class="c-empty"><b>No traces match "refund"</b><p>0 of 38 traces. Try a shorter word or a wider date range.</p><button class="c-btn">Clear search</button></div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>ScanProgress</b> · <b>SkeletonRows</b> · <b>EmptyState</b>(.none | .noResults) · empty cells show — and a list always shows its count</p>
+
+  <h3 class="ds-h3">Status that does not rely on colour</h3>
+  <p class="ds-note">Carbon asks for at least two of colour, shape and symbol, and uses a plain shape with a label where space is tight. Our dot and word already pass in comfortable rows. In dense rows each state also gets its own glyph. Pull request states follow Primer: Draft, Open, Merged, Closed.</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="ds-row"><span class="c-glyph g-live pulse">Running</span><span class="c-glyph g-ok">Passed</span><span class="c-glyph g-bad">Failed</span><span class="c-glyph g-wait">Queued</span><span class="c-glyph g-warn">Reclaimable</span></div>
+      <div class="ds-row"><span class="c-glyph g-draft">Draft</span><span class="c-glyph g-open">Open</span><span class="c-glyph g-merged">Merged</span><span class="c-glyph g-bad">Closed</span></div>
+      <p class="ds-sub">Delta values carry a sign: <span class="mono" style="color:var(--t-ok)">+6</span> and <span class="mono" style="color:var(--t-bad)">−$0.12</span>, never colour alone.</p>
+    </div>
+  </div>
+  <p class="ds-cap"><b>StatusGlyph</b>(.running | .passed | .failed | .queued | .warn | .draft | .open | .merged) · <b>Badge</b> stays the default</p>
+
+  <h3 class="ds-h3">Charts: few series, always named</h3>
+  <p class="ds-note">Primer: no more than 5 lines, 10 bars or 5 slices; a legend whenever there is more than one series; marks need 3:1 against the background; never colour alone. Six lane hues exist so a lane keeps its colour. A chart shows five and folds the rest into a hatched "Other".</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-card"><div class="t-strong">Spend by agent, last 24 days</div>
+        <div class="c-bars" data-bars></div>
+        <div class="c-legend"><span><i style="--c:var(--t-l1)"></i>Claude Code $41.20</span><span><i style="--c:var(--t-l2)"></i>Codex $22.80</span><span><i style="--c:var(--t-l3)"></i>Cursor $14.10</span><span><i style="--c:var(--t-l4)"></i>Aider $6.40</span><span><i style="--c:var(--t-l5)"></i>Goose $3.90</span><span><i class="hatch"></i>Other $2.10</span></div></div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>StackedBars</b>(series ≤ 5, other: true) · exists in Glean as <b>StackedBars</b> and <b>LineChart</b></p>
+
+  <h3 class="ds-h3">Four kinds of message</h3>
+  <p class="ds-note">Carbon: inline messages stay until resolved; a toast without an action may fade, with an action it stays until dismissed; a timer must not dismiss anything critical; one action per message, two words at most; a toast is three lines at most. Forkhand's toaster already holds three and offers Undo.</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-err" style="--e: var(--t-warn)"><svg class="c-ico" viewBox="0 0 16 16" fill="none" stroke="var(--t-warn)" stroke-width="1.6"><path d="M8 2l6.5 11.5h-13zM8 6.5v3.5M8 12v.1"/></svg><div><b>Codex was refused 2 commands</b><p>A background run cannot stop and ask. Allow exactly these commands and run it again, or leave it as it is.</p><div class="ds-row" style="margin-top:10px"><button class="c-btn c-btn--sm c-btn--primary">Allow and run again</button><button class="c-btn c-btn--sm">Not now</button></div></div></div>
+      <div class="c-toast"><svg class="c-ico" viewBox="0 0 16 16" fill="none" stroke="var(--t-ok)" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M5.2 8.2l2 2 3.6-4"/></svg><div><b>Comment posted</b><span>On PR #418, line 42.</span></div><span class="undo">Undo</span></div>
+      <p class="ds-sub">Inline for what is wrong now. Toast for what just finished somewhere you were not looking. A sheet only when the work cannot continue.</p>
+    </div>
+  </div>
+  <p class="ds-cap"><b>InlineAlert</b> · <b>Toaster</b> · <b>Sheet</b> · a critical alert never uses a timer</p>
+
+  <h3 class="ds-h3">Row density</h3>
+  <p class="ds-note">Cloudscape: comfortable is the default, compact is a setting kept across pages. Carbon publishes five row heights from 24 to 64. We use three.</p>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-list">
+        <div class="c-dense" style="--h:32px"><span class="nm">Compact · 32</span><span class="c-glyph g-ok">Passed</span><span class="num">1:42</span></div>
+        <div class="c-dense" style="--h:40px"><span class="nm">Default · 40</span><span class="c-glyph g-live">Running</span><span class="num">0:58</span></div>
+        <div class="c-dense" style="--h:48px"><span class="nm">Roomy · 48</span><span class="c-glyph g-wait">Queued</span><span class="num">—</span></div>
+      </div>
+      <p class="ds-sub">Set in Settings, Appearance. Tables of runs and spans default to 40; the compact option is for people reading hundreds of spans.</p>
+    </div>
+  </div>
+  <p class="ds-cap"><b>Density</b>(.compact | .default | .roomy) · an environment value read by <b>RunRow</b>, <b>SpanRow</b>, <b>EntryRow</b></p>
+
+  <h3 class="ds-h3">Menu bar</h3>
+  <div class="ds-pair" data-pair>
+    <div class="ds-pane theme-paper">
+      <div class="c-menubar">
+        <div class="c-menubar-h"><b>Afterward</b><span class="c-badge is-live pulse"><i></i>3 running</span></div>
+        <div class="c-menubar-r"><span class="rail" style="--lane:var(--t-l1)"></span><span class="nm">wt/schema-infer<small>Codex · 0:58 · $0.22</small></span></div>
+        <div class="c-menubar-r"><span class="rail" style="--lane:var(--t-l2)"></span><span class="nm">review-bot<small>Claude Code · 2:10 · $0.41</small></span></div>
+        <div class="c-menubar-r"><span class="rail" style="--lane:var(--t-l3)"></span><span class="nm">lint-pass<small>Cursor · 0:12 · $0.03</small></span></div>
+        <div class="c-menubar-f"><span>1 needs you</span><button class="c-btn c-btn--sm">Open Afterward</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="ds-cap"><b>MenuBarPanel</b> · the same "Needs you" count as the apps · live agents use the cyan dot</p>
+</div>
+
+<div class="ds-block" id="ds-screens">
+  <h2 class="ds-h">Two more screens</h2>
+  <p class="ds-lead">Both flows already exist in code. These show them in the shared system.</p>
+
+  <h3 class="ds-h3">Afterward: Today</h3>
+  <p class="ds-note">Glean's home page: one sentence says what matters, three tiles back it up, then what needs you beside what happened today.</p>
+  <div class="mock-wrap floor-paper">
+    <div class="mock theme-paper" role="img" aria-label="Afterward Today mock: a summary sentence, three tiles, what needs you and today so far">
+      <div class="tb"><div class="dots"><i></i><i></i><i></i></div><span class="ttl">Afterward</span><div class="sp"><span class="c-kbd">⌘K</span></div></div>
+      <div class="bd">
+        <div class="sb">
+          <div class="ni on"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.8V8l2.2 1.4"/></svg>Today</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h8M2 12h5"/></svg>Traces</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M2.5 13V7M8 13V3M13.5 13V9.5"/></svg>Insights</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M3 5h10l-1 8H4zM6 5V3h4v2"/></svg>Cleanup</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.6 2.4-3.8 5-3.8s4.4 1.2 5 3.8"/></svg>Agents</div>
+          <div class="fill"></div><div class="foot">Stored on this Mac.<br>Nothing is uploaded.</div>
+        </div>
+        <div class="pg">
+          <div><div class="crumb">Today · Thursday</div><h3 class="mock-title" style="max-width:34ch">Your agents worked 2h 14m and spent $6.82. You can reclaim 129.95 GB.</h3></div>
+          <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="c-card c-kpi"><span>Spent today</span><b>$6.82<em>−$1.10</em></b><div class="c-week"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:36%"></i><i class="today" style="height:70%"></i></div></div>
+            <div class="c-card c-kpi"><span>Working time</span><b>2h 14m</b><span class="ds-sub">3h 6m of waiting stripped</span></div>
+            <div class="c-card c-kpi"><span>Reclaimable</span><b style="color:var(--t-warn)">129.95 GB</b><span class="ds-sub">3 items, all snapshot-first</span></div>
+          </div>
+          <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+            <div class="c-card"><div class="lbl">Needs you</div>
+              <div class="c-dense" style="--h:44px"><span class="nm">Codex was refused 2 commands<small style="display:block;font:12px var(--t-sans);color:var(--t-muted)">wt/schema-infer</small></span><button class="c-btn c-btn--sm c-btn--primary">Review</button></div>
+              <div class="c-dense" style="--h:44px"><span class="nm">Daily budget at 80%<small style="display:block;font:12px var(--t-sans);color:var(--t-muted)">$32 of $40</small></span><button class="c-btn c-btn--sm">Open budgets</button></div></div>
+            <div class="c-card"><div class="lbl">Today so far</div>
+              <div class="c-dense" style="--h:40px"><span class="nm">38 sessions</span><span class="c-glyph g-ok">36 clean</span></div>
+              <div class="c-dense" style="--h:40px"><span class="nm">Cache hit</span><span class="num">74%</span></div>
+              <div class="c-dense" style="--h:40px"><span class="nm">Slowest span</span><span class="num">ai.streamText 1.46s</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="ds-h3">Factory: Decide</h3>
+  <p class="ds-note">The decision queue: one card at a time, the rest listed on the left. Each card names who is waiting, says what they suggest and settles it with a button. Return accepts, S skips, J and K move.</p>
+  <div class="mock-wrap floor-dark">
+    <div class="mock islands theme-obsidian" role="img" aria-label="Factory Decide mock: a queue of four decisions with one card open">
+      <div class="tb"><div class="dots"><i></i><i></i><i></i></div><span class="ttl">Afterward Factory</span><div class="sp"><span class="c-badge"><i></i>$12.40 of $40 today</span><span class="c-kbd">⌘K</span></div></div>
+      <div class="bd">
+        <div class="sb">
+          <div class="ni"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>Overview</div>
+          <div class="ni on"><svg viewBox="0 0 16 16"><path d="M3 3h10v7H8l-3 3v-3H3z"/></svg>Decide<span class="ct">4</span></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M2 3h3v10H2zM6.5 3h3v6h-3zM11 3h3v8h-3z"/></svg>Pipeline</div>
+          <div class="ni"><svg viewBox="0 0 16 16"><path d="M2 5l6 4 6-4M2 5v7h12V5"/></svg>Review<span class="ct">1</span></div>
+          <div class="fill"></div>
+          <div class="ni"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>Settings</div>
+        </div>
+        <div class="pg" style="display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-content:start">
+          <div class="c-list" style="align-self:start">
+            <div class="c-dense sel" style="--h:48px"><span class="nm">Rebase wt/parse-pdf?<small style="display:block;font:12px var(--t-sans);color:var(--t-muted)">Claude Code</small></span></div>
+            <div class="c-dense" style="--h:48px"><span class="nm">Raise today's budget<small style="display:block;font:12px var(--t-sans);color:var(--t-muted)">Codex</small></span></div>
+            <div class="c-dense" style="--h:48px"><span class="nm">Split PR #418<small style="display:block;font:12px var(--t-sans);color:var(--t-muted)">Cursor</small></span></div>
+            <div class="c-dense" style="--h:48px"><span class="nm">Skip flaky test?<small style="display:block;font:12px var(--t-sans);color:var(--t-muted)">Claude Code</small></span></div>
+          </div>
+          <div class="stack">
+            <div class="c-card">
+              <div class="ds-row" style="justify-content:space-between"><span class="c-badge"><i style="--d:var(--t-l1)"></i>Claude Code is waiting</span><span class="ds-sub">1 of 4</span></div>
+              <h3 class="mock-title" style="font-size:17px;line-height:23px;margin-top:10px">Rebase wt/parse-pdf onto main before opening the PR?</h3>
+              <p style="margin:6px 0 0;color:var(--t-muted);max-width:56ch">main moved by 3 commits. The rebase touches 2 of your 6 files, and all 18 tests passed again on a trial run in a scratch worktree.</p>
+              <div class="c-code" style="margin-top:12px"><span class="dim">Files that change on rebase</span>
+parse_pdf.py   <span class="dim">+4 −1</span>
+render.py      <span class="dim">+2 −0</span></div>
+              <div class="ds-row" style="margin-top:14px"><button class="c-btn c-btn--primary">Rebase and continue <span class="c-kbd">⏎</span></button><button class="c-btn">Skip <span class="c-kbd">S</span></button><span class="ds-sub" style="margin-left:auto"><span class="c-kbd">J</span> <span class="c-kbd">K</span> move</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ds-block" id="ds-sources">
+  <h2 class="ds-h">What we borrowed, and from where</h2>
+  <p class="ds-lead">Picked from <a class="ds-link" href="https://designsystems.surf/design-systems" rel="noopener">designsystems.surf</a>, which lists about 90 systems. We read the ones closest to dense developer tools. Everything in this table was read on the page named.</p>
+  <div class="ds-tw"><table class="ds-t">
+    <thead><tr><th>System</th><th>Rule</th><th>Where it lands</th></tr></thead>
+    <tbody>
+      <tr><td><a class="ds-link" href="https://cloudscape.design/patterns/resource-management/delete/delete-with-additional-confirmation/" rel="noopener">Cloudscape</a>, delete</td><td>Three tiers: one click, a simple confirmation, and typing a word for high severity. Always a modal for the last two.</td><td>Cleanup confirmation, tiered by regret</td></tr>
+      <tr><td><a class="ds-link" href="https://cloudscape.design/patterns/general/empty-states/" rel="noopener">Cloudscape</a>, empty states</td><td>No resources and no matches are different states. Always show a count. Use a hyphen for empty values.</td><td>EmptyState(.none, .noResults)</td></tr>
+      <tr><td><a class="ds-link" href="https://cloudscape.design/patterns/general/loading-and-refreshing/" rel="noopener">Cloudscape</a>, loading</td><td>Skeleton rows for tables. Keep data visible while refreshing. Show when it last updated.</td><td>SkeletonRows, "Updated 12:04"</td></tr>
+      <tr><td><a class="ds-link" href="https://cloudscape.design/patterns/general/density-settings/" rel="noopener">Cloudscape</a>, density</td><td>Comfortable by default. Compact is a setting that applies everywhere.</td><td>Density environment value</td></tr>
+      <tr><td><a class="ds-link" href="https://cloudscape.design/patterns/general/service-dashboard/dashboard-items/" rel="noopener">Cloudscape</a>, dashboard items</td><td>One goal per tile. No more than two kinds of chart in a tile. Link out for long lists.</td><td>Today's three tiles; logs stay on Traces</td></tr>
+      <tr><td><a class="ds-link" href="https://primer.style/product/ui-patterns/loading/" rel="noopener">Primer</a>, loading</td><td>Under 1s show nothing. 1–3s indeterminate. 3–10s determinate. Over 10s, a background task. Status in an always-present <code>role="status"</code>.</td><td>ScanProgress, background scans</td></tr>
+      <tr><td><a class="ds-link" href="https://primer.style/product/ui-patterns/data-visualization/" rel="noopener">Primer</a>, data visualisation</td><td>At most 5 lines, 10 bars, 5 slices. Legend for more than one series. 3:1 for marks. More than colour to tell series apart.</td><td>Chart limits, hatched "Other"</td></tr>
+      <tr><td><a class="ds-link" href="https://primer.style/product/components/state-label/" rel="noopener">Primer</a>, state labels</td><td>Pull requests are Draft, Open, Merged or Closed, each with its own icon.</td><td>PR status glyphs in Factory</td></tr>
+      <tr><td><a class="ds-link" href="https://carbondesignsystem.com/building-blocks/core/patterns/status-indicators" rel="noopener">Carbon</a>, status</td><td>At least two of colour, shape and symbol. Plain shape plus label where space is tight. Signed values for change.</td><td>StatusGlyph in dense rows, +6 and −$0.12</td></tr>
+      <tr><td><a class="ds-link" href="https://carbondesignsystem.com/building-blocks/core/components/data-table" rel="noopener">Carbon</a>, data table</td><td>Row heights 24, 32, 40 (default), 48, 64. Header and toolbar match the row size.</td><td>Three densities: 32, 40, 48</td></tr>
+      <tr><td><a class="ds-link" href="https://carbondesignsystem.com/building-blocks/core/patterns/notifications" rel="noopener">Carbon</a>, notifications</td><td>Inline stays until resolved. A toast with an action stays until dismissed. No timer on critical messages. One action, two words at most.</td><td>Four kinds of message</td></tr>
+    </tbody>
+  </table></div>
+  <p class="ds-note">Not read, so not used: Apple's Human Interface Guidelines (the pages load with JavaScript and came back empty); Atlassian's Lozenge, Inline edit and Empty state pages; and Cloudscape's status indicator, split panel and key-value pages. Worth reading by hand before the inspector and menu-bar designs are final.</p>
+</div>
+
+<div class="ds-block" id="ds-content">
+  <h2 class="ds-h">Writing</h2>
+  <p class="ds-lead">Words are part of the interface. The same rules in both apps, so a person who learns one already knows the other.</p>
+  <table class="ds-t">
+    <thead><tr><th>Rule</th><th>Do</th><th>Not</th></tr></thead>
+    <tbody>
+      <tr><td>Buttons name the outcome</td><td>Snapshot and clean up · Approve and run · Connect Claude Code</td><td>Submit · Confirm · OK</td></tr>
+      <tr><td>The toast repeats the verb</td><td>Cleanup done. Freed 129.95 GB.</td><td>Success!</td></tr>
+      <tr><td>Errors say what and what next</td><td>Today's budget of $40 is spent. Raise daily_usd in .factory/budgets.yml to run more.</td><td>Oops, something went wrong.</td></tr>
+      <tr><td>Empty means start</td><td>No traces yet. Run Claude Code once and its spans appear here.</td><td>Nothing to see.</td></tr>
+      <tr><td>Name things by what people recognise</td><td>Needs you · Running · Queue · Reclaimable</td><td>Pending-review state · Active cell</td></tr>
+      <tr><td>Short times and exact money</td><td>now · 5m · 3h · 1:42 · $0.31</td><td>a few minutes ago · about thirty cents</td></tr>
+      <tr><td>Privacy is stated plainly</td><td>Stored on this Mac. Nothing is uploaded.</td><td>Your data is safe with us.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="ds-block" id="ds-swift">
+  <h2 class="ds-h">Building it in Swift</h2>
+  <p class="ds-lead">There is no single Storybook for SwiftUI, but the pieces exist. Glean already has the core: a separate <code>Previews</code> package of <code>#Preview</code> blocks on demo data. The plan is to make that pattern shared, add visual regression, and keep this page as the readable reference.</p>
+
+  <div class="ds-flow">
+    <div><b>1. Tokens</b><p>One <code>tokens.json</code> per theme. A script generates <code>Tokens.swift</code> and CSS. Forkhand already does this with <code>design-tokens.py</code>.</p><code>brand/tokens/app.tokens.json</code></div>
+    <div><b>2. Shared package</b><p>One Swift package holds tokens and components. Both apps import it. Today each app owns its own.</p><code>AfterwardDesign</code></div>
+    <div><b>3. Preview catalog</b><p>Every component gets a <code>#Preview</code> in paper and obsidian, with demo data. This is the day-to-day "Storybook".</p><code>Previews/Package.swift</code></div>
+    <div><b>4. Snapshot tests</b><p>Render each preview to PNG in both themes and diff in CI. A change that moves a pixel shows up in review.</p><code>swift-snapshot-testing</code></div>
+  </div>
+
+  <h3 class="ds-h3">Tools compared</h3>
+  <div class="ds-tw"><table class="ds-t">
+    <thead><tr><th>Tool</th><th>What it does</th><th>Fit for our Mac apps</th></tr></thead>
+    <tbody>
+      <tr><td>Xcode <code>#Preview</code></td><td>Live canvas for any view, with traits such as dark mode and Dynamic Type.</td><td>Use now. Already how Glean's catalog works. Closest thing to Storybook, minus written docs.</td></tr>
+      <tr><td><a class="ds-link" href="https://github.com/pointfreeco/swift-snapshot-testing" rel="noopener">swift-snapshot-testing</a></td><td>Reference images for views, compared in unit tests.</td><td>Use. Works for macOS views and runs in CI. The regression layer.</td></tr>
+      <tr><td><a class="ds-link" href="https://github.com/BarredEwe/Prefire" rel="noopener">Prefire</a></td><td>Turns <code>#Preview</code> blocks into snapshot tests and a browsable playbook.</td><td>Try. Saves writing test code per component. Check its macOS support before committing; its docs lean toward iOS.</td></tr>
+      <tr><td><a class="ds-link" href="https://github.com/EmergeTools/SnapshotPreviews-iOS" rel="noopener">SnapshotPreviews</a></td><td>Gallery of previews plus snapshotting.</td><td>Skip for now. The gallery works on macOS but its snapshotting does not.</td></tr>
+      <tr><td><a class="ds-link" href="https://github.com/playbook-ui/playbook-ios" rel="noopener">Playbook</a></td><td>Storybook-style scenario browser.</td><td>Skip. Built around iOS and UIKit-era requirements.</td></tr>
+      <tr><td><a class="ds-link" href="https://github.com/psharanda/NativeBook" rel="noopener">NativeBook</a></td><td>Shows native views inside the web Storybook UI.</td><td>Watch. Aimed at iOS; adds a build chain we do not need yet.</td></tr>
+      <tr><td><a class="ds-link" href="https://forums.swift.org/t/uiatlas-1-0-turn-swiftui-previews-and-snapshots-into-searchable-catalogs/88429" rel="noopener">UIAtlas</a></td><td>Builds a searchable static HTML catalog from previews and snapshots.</td><td>Watch. New, and I have not tried it. It would replace the hand-built specimens on this page.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="ds-note">Based on a quick search of each project's own pages. I did not install any of them, so the macOS notes are what their docs say, not something I tested.</p>
+
+  <h3 class="ds-h3">What a component looks like</h3>
+<pre class="ds-code"><span class="c">// AfterwardDesign/Sources/Components/Badge.swift</span>
+<span class="k">public struct</span> Badge: View {
+    <span class="k">public enum</span> Tone { <span class="k">case</span> live, ok, you, bad, neutral, warn, done }
+    <span class="k">let</span> text: String, tone: Tone
+    <span class="k">public var</span> body: <span class="k">some</span> View {
+        HStack(spacing: 6) {
+            Circle().fill(tone.dot).frame(width: 6, height: 6)
+            Text(text).font(.app(.caption, weight: .medium))
+        }
+        .padding(.horizontal, 8).frame(height: 20)
+        .overlay(RoundedRectangle(cornerRadius: Radius.chip).strokeBorder(Color.line))
+    }
+}
+
+<span class="c">// Previews/Sources/Badge+Preview.swift</span>
+#Preview(<span class="s">"Badge · paper"</span>)    { BadgeGallery().theme(.paper) }
+#Preview(<span class="s">"Badge · obsidian"</span>) { BadgeGallery().theme(.obsidian) }</pre>
+  <p class="ds-note">The HTML specimens on this page are hand-built references. They can drift from the Swift. The snapshot tests are what keep the real components honest, and a later step can embed those PNGs here.</p>
+</div>
+
+<div class="ds-block" id="ds-decide">
+  <h2 class="ds-h">Decisions to make</h2>
+  <p class="ds-lead">The two apps and the brand kit disagree in four places. These are my recommendations; each changes shipped code, so none are applied yet.</p>
+  <div class="ds-decide">
+    <div><b>Accent colour</b><p>Move Glean's cobalt <code>#2545F5</code> and Forkhand's blue <code>#2563EB</code> to brand Indigo <code>#4F46E5</code>. One accent across the website, the brand kit and both apps.</p></div>
+    <div><b>Agent colour</b><p>Move Forkhand's agent orange <code>#FF7A3D</code> to cyan. The brand already defines cyan as the live signal, and orange collides with amber warnings. Keep orange only if agents need to stay distinct from "live".</p></div>
+    <div><b>Radii</b><p>Glean uses 10 / 20 / 28; Forkhand uses 6 / 7 / 10 / 12. Adopt Forkhand's. The larger radii suit a screenshot on a website, not dense tables.</p></div>
+    <div><b>Display font token</b><p><code>tokens.css</code> still names Plus Jakarta Sans for display, while the website sets Instrument Sans. Decide whether Plus Jakarta is the logo font only, and update the token.</p></div>
+    <div><b>Light mode for Factory</b><p>Forkhand defines a light theme but the app is dark-only in practice. Ship paper as an option so the two apps really share both themes.</p></div>
+  </div>
+</div>
+
+<h2 class="ds-divider" id="archive">Archive<span>128 earlier artboards across 13 generations. Kept for reference.</span></h2>
+<nav class="ds-archive-nav" aria-label="Archive generations">
 <a href="#g-v13">Keeper v2 — latest</a>
 <a href="#g-v11">Glacier — every other screen</a>
 <a href="#g-v10">Glacier — the whole app</a>
@@ -113,8 +812,9 @@ section .sub{color:var(--ink2); font-size:13px; margin:0 0 20px}
 <a href="#g-v4">Today variants</a>
 <a href="#g-v1">Streamlined app + Explorations</a>
 </nav>
-</header>
-<main>
+</div>
+</div>
+
   <div class="filter">
     <input id="q" type="text" placeholder="Filter by title or file name…" autocomplete="off" />
     <span class="chip" id="visible-count">loading…</span>
@@ -362,6 +1062,45 @@ function applyFilter(){
 }
 q.addEventListener('input', applyFilter);
 applyFilter();
+</script>
+
+<script>
+// Design system specimens: render each pair in paper and obsidian from one markup.
+(function(){
+  document.querySelectorAll('[data-bars]').forEach(function(el){
+    var n=24, k=[.46,.26,.15,.07,.04,.02];
+    for(var d=0; d<n; d++){
+      var col=document.createElement('div'), tot=0.35+0.65*Math.abs(Math.sin(d*1.7+1))*(0.6+0.4*Math.abs(Math.cos(d*0.9)));
+      k.forEach(function(w,i){var s=document.createElement('i'); s.style.height=(tot*w*100*0.96)+'%'; if(i<5) s.style.setProperty('--c','var(--t-l'+(i+1)+')'); else s.className='hatch'; col.appendChild(s);});
+      el.appendChild(col);
+    }
+  });
+  document.querySelectorAll('.ds-pair[data-pair]').forEach(function(pair){
+    var a = pair.firstElementChild, b = a.cloneNode(true);
+    b.classList.remove('theme-paper'); b.classList.add('theme-obsidian');
+    b.setAttribute('inert',''); b.setAttribute('aria-hidden','true');
+    pair.appendChild(b);
+  });
+  var tokens = [
+    ['Page','--t-bg','The panel everything sits on'],['Canvas','--t-canvas','Behind panels and the sidebar'],
+    ['Card','--t-card','Cards inside a panel'],['Inset','--t-inset','Wells: fields, editors, tracks'],
+    ['Popover','--t-pop','Menus, toasts, palette'],['Selected','--t-hover','Hovered and selected rows'],
+    ['Line','--t-line','Borders and hairlines'],['Line strong','--t-line3','Field and button outlines'],
+    ['Text','--t-fg','Primary text'],['Muted','--t-muted','Secondary text'],['Faint','--t-faint','Meta, placeholders'],
+    ['Indigo','--t-primary','Filled button, focus ring'],['Indigo text','--t-primary-text','Links, selected tab'],
+    ['Cyan','--t-live','Live: running, arriving'],['Amber','--t-warn','Reclaimable, warnings'],
+    ['Green','--t-ok','Passed'],['Red','--t-bad','Failed, destructive'],['Violet','--t-done','Merged']
+  ];
+  document.querySelectorAll('[data-swatches]').forEach(function(grid){
+    var cs = getComputedStyle(grid);
+    tokens.forEach(function(t){
+      var v = cs.getPropertyValue(t[1]).trim().toUpperCase();
+      var d = document.createElement('div'); d.className = 'ds-sw';
+      d.innerHTML = '<i style="background:var(' + t[1] + ')"></i><div><b>' + t[0] + '</b><span>' + v + '</span><em>' + t[2] + '</em></div>';
+      grid.appendChild(d);
+    });
+  });
+})();
 </script>
 </main>
 </body></html>

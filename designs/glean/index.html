@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Glean · All design pages</title>
+<style>
+:root{--bg:#fafaf7;--card:#fff;--sec:#eeede6;--fg:#141413;--muted:#4a4a48;--line:#e2e1da;--primary:#4c58e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:32px 24px 64px}
+h1{margin:0;font-size:24px}h2{margin:48px 0 16px;font-size:17px}p{margin:4px 0;color:var(--muted)}
+a{color:inherit}a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:24px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.thumb{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:8px;container-type:inline-size}
+.thumb iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;pointer-events:none;transform-origin:0 0;transform:scale(calc(100cqw / 1280px))}
+h2.t{margin:12px 0 0;font-size:15px}h2.t a{text-decoration:none}h2.t a:hover{color:var(--primary)}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+nav a{font-size:12px;text-decoration:none;color:var(--muted);background:var(--sec);border-radius:6px;padding:2px 8px}nav a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+<main>
+<h1>Glean design pages</h1>
+<p>The app now ships as Afterward. <a href="../index.html">Design system and artboard archive</a></p>
+<div class="grid">
+<article>
+  <a class="thumb" href="glean-today-enriched.html" tabindex="-1" aria-hidden="true"><iframe src="glean-today-enriched.html" loading="lazy" tabindex="-1" title=""></iframe></a>
+  <h2 class="t"><a href="glean-today-enriched.html">Today: three richer variants</a></h2>
+  <p>What happened, where it went, and what to do now. Newest.</p>
+  <nav aria-label="Today richer variants sections"><a href="glean-today-enriched.html#a">A. What happened</a><a href="glean-today-enriched.html#b">B. Where it went</a><a href="glean-today-enriched.html#c">C. What now</a></nav>
+</article>
+<article>
+  <a class="thumb" href="glean-today-variants.html" tabindex="-1" aria-hidden="true"><iframe src="glean-today-variants.html" loading="lazy" tabindex="-1" title=""></iframe></a>
+  <h2 class="t"><a href="glean-today-variants.html">Today: four variants</a></h2>
+  <p>Variant B, Triage, is the chosen direction.</p>
+  <nav aria-label="Today: four variants sections"><a href="glean-today-variants.html#v-b">B. Triage</a><a href="glean-today-variants.html#v-sum">Compare</a><a href="glean-today-variants.html#v-a">A. Pulse</a><a href="glean-today-variants.html#v-c">C. Budget</a><a href="glean-today-variants.html#v-d">D. Inspect</a><a href="glean-today-variants.html#v-acct">Account menu</a></nav>
+</article>
+<article>
+  <a class="thumb" href="glean-tracing.html" tabindex="-1" aria-hidden="true"><iframe src="glean-tracing.html" loading="lazy" tabindex="-1" title=""></iframe></a>
+  <h2 class="t"><a href="glean-tracing.html">Tracing for local models</a></h2>
+  <p>Trace list, one trace, memory and model performance.</p>
+  <nav aria-label="Tracing for local models sections"><a href="glean-tracing.html#l-list">Traces</a><a href="glean-tracing.html#l-trace">One trace</a><a href="glean-tracing.html#l-mem">Memory</a><a href="glean-tracing.html#l-model">Models</a><a href="glean-tracing.html#l-data">Data sources</a></nav>
+</article>
+<article>
+  <a class="thumb" href="glean-sessions.html" tabindex="-1" aria-hidden="true"><iframe src="glean-sessions.html" loading="lazy" tabindex="-1" title=""></iframe></a>
+  <h2 class="t"><a href="glean-sessions.html">Sessions</a></h2>
+  <p>Sessions list and the open trace.</p>
+  <nav aria-label="Sessions sections"><a href="glean-sessions.html#t-list">List</a><a href="glean-sessions.html#t-trace">Open trace</a><a href="glean-sessions.html#t-learn">Research</a></nav>
+</article>
+<article>
+  <a class="thumb" href="glean-cleanup.html" tabindex="-1" aria-hidden="true"><iframe src="glean-cleanup.html" loading="lazy" tabindex="-1" title=""></iframe></a>
+  <h2 class="t"><a href="glean-cleanup.html">Cleanup and agents</a></h2>
+  <p>Smart scan, apps, files, containers, automations, workspaces, live.</p>
+  <nav aria-label="Cleanup and agents sections"><a href="glean-cleanup.html#c-scan">Smart scan</a><a href="glean-cleanup.html#c-apps">Apps</a><a href="glean-cleanup.html#c-models">Files and models</a><a href="glean-cleanup.html#c-cont">Containers</a><a href="glean-cleanup.html#c-auto">Automations</a><a href="glean-cleanup.html#c-agents">Agents</a><a href="glean-cleanup.html#c-ws">Workspaces</a><a href="glean-cleanup.html#c-live">Live</a></nav>
+</article>
+<article>
+  <a class="thumb" href="glean-screens.html" tabindex="-1" aria-hidden="true"><iframe src="glean-screens.html" loading="lazy" tabindex="-1" title=""></iframe></a>
+  <h2 class="t"><a href="glean-screens.html">Screens redesign</a></h2>
+  <p>First pass at Traces, Cost, Smart scan and Agents.</p>
+  <nav aria-label="Screens redesign sections"><a href="glean-screens.html#s-traces">Traces</a><a href="glean-screens.html#s-cost">Cost</a><a href="glean-screens.html#s-clean">Smart scan</a><a href="glean-screens.html#s-agents">Agents</a></nav>
+</article>
+<article>
+  <a class="thumb" href="glean-today.html" tabindex="-1" aria-hidden="true"><iframe src="glean-today.html" loading="lazy" tabindex="-1" title=""></iframe></a>
+  <h2 class="t"><a href="glean-today.html">Today and design system v2</a></h2>
+  <p>The old screen, findings, and the v2 rules.</p>
+  <nav aria-label="Today and design system v2 sections"><a href="glean-today.html#gl-sys">Design system v2</a><a href="glean-today.html#gl-new">Today redesigned</a><a href="glean-today.html#gl-now">As it was</a><a href="glean-today.html#gl-find">Findings</a></nav>
+</article>
+</div>
+<h2>Earlier mocks</h2>
+<nav aria-label="Earlier mocks"><a href="../next/Today.html">Today</a><a href="../next/Traces.html">Traces</a><a href="../next/Trace.html">Trace detail</a><a href="../index.html#archive">Artboard archive, 128 boards</a></nav>
+</main>
+</body>
+</html>
